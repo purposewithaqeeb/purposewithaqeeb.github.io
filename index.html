@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purpose: podcast, blog and short stories</title>
+<meta name="description" content="Purpose is a podcast, a blog and a home for short stories about finding meaning in life, work and faith.">
+<style>
+  :root {
+    --marigold: #f7b52c;
+    --plum: #351440;
+    --plum-soft: #6a4a75;
+    --lilac: #efe6f4;
+    --white: #ffffff;
+    --display: Rockwell, "Rockwell Nova", "Roboto Slab", Georgia, serif;
+    --body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --edge: clamp(1.25rem, 5vw, 4.5rem);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--plum);
+    font: 1.125rem/1.6 var(--body);
+  }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  :focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
+
+  /* Top of the page */
+  .hero { background: var(--marigold); overflow: hidden; }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding: 1.5rem var(--edge);
+  }
+  .name { font: 700 1.6rem/1 var(--display); text-decoration: none; }
+  .top nav { display: flex; gap: 1.5rem; }
+  .hero-text { padding: clamp(2rem, 6vw, 5rem) var(--edge) 2.5rem; }
+  .hero h1 {
+    max-width: 15ch;
+    font-size: clamp(2.9rem, 9.5vw, 7.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+  }
+  .hero-text p { max-width: 36rem; margin-top: 1.75rem; font-size: 1.25rem; }
+  .button {
+    display: inline-block;
+    margin-top: 1.75rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: 0.3rem;
+    background: var(--plum);
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .button:hover { background: #4c2459; }
+  .hero-wave { display: block; width: 100%; height: clamp(6rem, 16vw, 12rem); }
+  .hero-wave rect { transform-origin: bottom; animation: rise 0.9s cubic-bezier(.2,.8,.2,1) backwards; }
+  @keyframes rise { from { transform: scaleY(0); } }
+
+  /* Episodes and posts */
+  .library { padding: clamp(3.5rem, 8vw, 6.5rem) var(--edge); }
+  .library-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin-bottom: 2rem;
+  }
+  h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.015em; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .filters button {
+    padding: 0.55rem 1.1rem;
+    border: 2px solid var(--plum);
+    border-radius: 0.3rem;
+    background: transparent;
+    color: var(--plum);
+    font: 600 1rem/1.3 var(--body);
+    cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] { background: var(--plum); color: var(--white); }
+
+  .entry { border-top: 2px solid var(--plum); }
+  .entry:last-child { border-bottom: 2px solid var(--plum); }
+  .entry[hidden] { display: none; }
+  .entry summary {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr) 10rem;
+    align-items: center;
+    gap: 1rem 2.5rem;
+    padding: 1.6rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .entry summary::-webkit-details-marker { display: none; }
+  .entry summary:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
+  .mark { display: block; width: 100%; height: 3.5rem; }
+  .entry h3 { font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.15; }
+  .kind { color: var(--plum-soft); text-align: right; }
+  .entry-body {
+    max-width: 40rem;
+    margin-left: 13.5rem;
+    padding-bottom: 2rem;
+  }
+  .entry-body p + p { margin-top: 0.9rem; }
+  .entry-body .origin { color: var(--plum-soft); font-size: 1rem; }
+  .empty { padding: 1.6rem 0; border-block: 2px solid var(--plum); font-size: 1.25rem; }
+
+  /* About */
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 1.5rem 4rem;
+    padding: clamp(3.5rem, 8vw, 6.5rem) var(--edge);
+    background: var(--lilac);
+  }
+  .about-text { max-width: 38rem; }
+  .about-text p + p { margin-top: 1rem; }
+  .about-text h3 { margin: 2.25rem 0 0.5rem; font-size: 1.4rem; }
+
+  footer { padding: 2rem var(--edge); background: var(--plum); color: var(--white); }
+  footer :focus-visible { outline-color: var(--marigold); }
+
+  @media (max-width: 46rem) {
+    .entry summary { grid-template-columns: 6rem minmax(0, 1fr); gap: 0.4rem 1.25rem; }
+    .mark { grid-row: 1 / 3; }
+    .kind { grid-column: 2; text-align: left; }
+    .entry-body { margin-left: 0; }
+    .about { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-wave rect { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="top">
+    <a class="name" href="#">Purpose</a>
+    <nav aria-label="Main">
+      <a href="#library">Listen, watch, read</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+  <div class="hero-text">
+    <h1 id="question">Knocked down. What now?</h1>
+    <p>I'm Aqeeb. Purpose is my podcast, blog and home for short stories about finding meaning in life, work and faith. Each one starts with a question.</p>
+    <a class="button open-featured" href="#featured">Read my answer</a>
+  </div>
+  <svg class="hero-wave" id="hero-wave" aria-hidden="true" preserveAspectRatio="none"></svg>
+</header>
+
+<main>
+  <section class="library" id="library" aria-labelledby="library-title">
+    <div class="library-head">
+      <h2 id="library-title">Listen, watch, read</h2>
+      <div class="filters" role="group" aria-label="Choose what to show">
+        <button type="button" data-show="all" aria-pressed="true">All</button>
+        <button type="button" data-show="podcast" aria-pressed="false">Podcast</button>
+        <button type="button" data-show="blog" aria-pressed="false">Blog</button>
+        <button type="button" data-show="story" aria-pressed="false">Short stories</button>
+      </div>
+    </div>
+
+    <!-- To add something new, copy one <details> block and change its text.
+         data-kind is "podcast", "blog" or "story" and sets which button shows it.
+         data-medium is "audio", "video" or "text" and sets the picture beside the title. -->
+    <div id="entries">
+      <details class="entry" data-kind="blog" data-medium="text" id="featured">
+        <summary>
+          <svg class="mark" aria-hidden="true"></svg>
+          <h3>Knocked down. What now?</h3>
+          <span class="kind">Blog</span>
+        </summary>
+        <div class="entry-body">
+          <p>Fifty kilos. That's about what I weighed when I turned up for my first rugby practice.</p>
+          <p>New players had to hold the tackle bags. I hid my face behind mine, shut my eyes and hoped. Eighty kilos came running.</p>
+          <p>Then there was only sky. My chin was bleeding, and I was sent off the field. Many of the others laughed. A few cheered me on.</p>
+          <p>I had two choices: walk away or walk back. I walked back. I never reached the top level, but the player who flattened me that day became my training partner for two years.</p>
+          <p>Fear had been knocking me down long before anyone on that field did. That was the first time I got up and went looking for it.</p>
+          <p class="origin">From <a href="https://aqeebimtiaz.medium.com/learn-the-art-of-discipline-through-sports-part-1-e108f57d4360">my December 2018 post on Medium</a></p>
+        </div>
+      </details>
+
+      <details class="entry" data-kind="blog" data-medium="text">
+        <summary>
+          <svg class="mark" aria-hidden="true"></svg>
+          <h3>What did your friends see first?</h3>
+          <span class="kind">Blog</span>
+        </summary>
+        <div class="entry-body">
+          <p>At my school in Sri Lanka, friends came from four faiths. Ten of us would fight over one rice parcel, mostly for the golden egg.</p>
+          <p>We turned up at each other's religious services, often when there was a maths lesson to miss. Sometimes even the teachers weren't sure who belonged where.</p>
+          <p>My lunch often didn't survive morning assembly. I was angry about the food and secretly happy about the reason: to them, I was one of their own.</p>
+          <p>I wrote about this in April 2019, when fear and hatred were pulling people apart. At school, we had learned to see the heart first.</p>
+          <p class="origin">From a post I wrote in April 2019</p>
+        </div>
+      </details>
+
+      <details class="entry" data-kind="blog" data-medium="text">
+        <summary>
+          <svg class="mark" aria-hidden="true"></svg>
+          <h3>What if you can't quit yet?</h3>
+          <span class="kind">Blog</span>
+        </summary>
+        <div class="entry-body">
+          <p>There was a time when I worked in sales and wanted something different. I also had bills to pay, so walking out wasn't an option.</p>
+          <p>I looked for a side door instead. I studied for a trainer qualification and joined a Toastmasters club. Before long I was training people and speaking in public.</p>
+          <p>Today I work in sales again, with both of those skills behind me.</p>
+          <p>If you can't make the leap yet, learn one thing where you stand. You never know which door it will open.</p>
+          <p class="origin">From <a href="https://aqeebimtiaz.medium.com/create-your-purpose-quadrants-of-potentials-9c24c7c38664">my August 2022 post on Medium</a>, which draws on Jay Shetty's book Think Like a Monk</p>
+        </div>
+      </details>
+
+      <details class="entry" data-kind="blog" data-medium="text">
+        <summary>
+          <svg class="mark" aria-hidden="true"></svg>
+          <h3>Does a slow start matter?</h3>
+          <span class="kind">Blog</span>
+        </summary>
+        <div class="entry-body">
+          <p>Imagine your life is 50 overs of cricket.</p>
+          <p>At the 2019 World Cup, Sri Lanka came out swinging, then lost wickets in the middle. New Zealand began so quietly you could have looked away, and kept building. England started well and kept their heads.</p>
+          <p>You've probably met all three. The star everyone talks about at fifteen. The quiet one nobody notices until they're flying. The one with a gift who also does the work.</p>
+          <p>Nobody wins it in the first over. The innings is made in the middle, in the years of responsibility, sacrifice and learning. If your start was slow, keep batting.</p>
+          <p class="origin">From <a href="https://aqeebimtiaz.medium.com/cycle-of-life-from-the-game-of-cricket-6f02996d3643">my July 2019 post on Medium</a></p>
+        </div>
+      </details>
+
+      <details class="entry" data-kind="blog" data-medium="text">
+        <summary>
+          <svg class="mark" aria-hidden="true"></svg>
+          <h3>What does winning an argument cost?</h3>
+          <span class="kind">Blog</span>
+        </summary>
+        <div class="entry-body">
+          <p>You're arguing with your best friend. Ten minutes ago it was about the problem. Now it's about who wins.</p>
+          <p>That's ego talking. It promises you peace as soon as everything goes your way. It never mentions what happens if it doesn't.</p>
+          <p>Ego dresses well, too. It turns up in your good habits: the food you eat, the way you travel, the exercise you do. The moment they make you feel better than someone else, it has you.</p>
+          <p>So say sorry first. It takes strength to lose an argument and keep a friend.</p>
+          <p class="origin">From <a href="https://aqeebimtiaz.medium.com/the-mystery-of-e-in-ego-and-the-beauty-to-let-go-9d34c527fa56">my December 2018 post on Medium</a></p>
+        </div>
+      </details>
+
+      <details class="entry" data-kind="blog" data-medium="text">
+        <summary>
+          <svg class="mark" aria-hidden="true"></svg>
+          <h3>What matters when everything stops?</h3>
+          <span class="kind">Blog</span>
+        </summary>
+        <div class="entry-body">
+          <p>In April 2020 the world shut its doors. Factories stopped. The air cleared. Rich or poor, we stayed home.</p>
+          <p>In the quiet, the price tags changed. A nurse was worth more than a football star. A farmer was worth more than an entertainer. Family was worth more than money.</p>
+          <p>I went back to Buddhist, Christian, Muslim and Hindu teachings and heard the same advice in four voices: want less, stay humble, and look after each other and the planet we share.</p>
+          <p>The doors are open again. Do you remember the new prices?</p>
+          <p class="origin">From <a href="https://aqeebimtiaz.medium.com/reality-check-to-life-during-a-global-crisis-covid-19-e21d8b0beb74">my April 2020 post on Medium</a></p>
+        </div>
+      </details>
+    </div>
+    <p class="empty" id="empty" role="status" hidden></p>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">I'm Aqeeb</h2>
+    <div class="about-text">
+      <p>I went to school in Sri Lanka, where friends of four faiths fought over the same lunch.</p>
+      <p>I was also the kid who stayed away from things I wanted to try, because I was afraid of losing and being rejected. Then I turned up for rugby practice, and on the first day a player much bigger than me knocked me to the ground. <a class="open-featured" href="#featured">What I did next</a> changed how I deal with fear.</p>
+      <p>Later I found my way from sales into training and public speaking. Purpose is where I share what I'm still learning, in my own voice.</p>
+      <h3>Where to find me</h3>
+      <p>You can read my earlier posts <a href="https://aqeebimtiaz.medium.com/">on Medium</a>. Links to the podcast and videos will appear here.</p>
+    </div>
+  </section>
+</main>
+
+<footer><a href="#">Back to the top</a></footer>
+
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+
+  function addRect(svg, x, y, width, height, fill) {
+    const rect = document.createElementNS(NS, "rect");
+    for (const [key, value] of Object.entries({ x, y, width, height, fill })) rect.setAttribute(key, value);
+    svg.append(rect);
+    return rect;
+  }
+
+  // Each letter becomes one bar, so every title has its own shape. Spaces become short bars.
+  function barHeights(text) {
+    return [...text.toLowerCase()].map(c => /[a-z0-9]/.test(c) ? 25 + (c.charCodeAt(0) * 37) % 76 : 8);
+  }
+
+  const heroWave = document.getElementById("hero-wave");
+  const heroBars = barHeights(document.getElementById("question").textContent);
+  heroWave.setAttribute("viewBox", `0 0 ${heroBars.length * 10} 100`);
+  heroBars.forEach((h, i) => {
+    addRect(heroWave, i * 10 + 1.5, 100 - h, 7, h, "#351440").style.animationDelay = `${i * 22}ms`;
+  });
+
+  // Audio gets a sound wave, video gets a screen, writing gets lines of text (one per word).
+  document.querySelectorAll(".entry").forEach(entry => {
+    const svg = entry.querySelector(".mark");
+    const title = entry.querySelector("h3").textContent;
+    svg.setAttribute("preserveAspectRatio", "none");
+    if (entry.dataset.medium === "video") {
+      svg.setAttribute("preserveAspectRatio", "xMinYMid meet");
+      svg.setAttribute("viewBox", "0 0 160 90");
+      addRect(svg, 0, 0, 160, 90, "#351440");
+      const play = document.createElementNS(NS, "path");
+      play.setAttribute("d", "M64 24 L104 45 L64 66 Z");
+      play.setAttribute("fill", "#f7b52c");
+      svg.append(play);
+    } else if (entry.dataset.medium === "audio") {
+      const bars = barHeights(title);
+      svg.setAttribute("viewBox", `0 0 ${bars.length * 10} 100`);
+      bars.forEach((h, i) => addRect(svg, i * 10 + 2, (100 - h) / 2, 6, h, "#351440"));
+    } else {
+      const words = title.split(" ");
+      const longest = Math.max(...words.map(w => w.length));
+      const step = 100 / words.length;
+      svg.setAttribute("viewBox", "0 0 100 100");
+      words.forEach((w, i) => addRect(svg, 0, i * step + step * 0.2, w.length / longest * 100, step * 0.6, "#f7b52c"));
+    }
+  });
+
+  const buttons = document.querySelectorAll(".filters button");
+  function show(kind) {
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.show === kind)));
+    let shown = 0;
+    document.querySelectorAll(".entry").forEach(e => {
+      e.hidden = kind !== "all" && e.dataset.kind !== kind;
+      if (!e.hidden) shown++;
+    });
+    const empty = document.getElementById("empty");
+    empty.hidden = shown > 0;
+    empty.textContent = shown > 0 ? "" : emptyText[kind];
+  }
+  // Shown until the first podcast episode or short story is added.
+  const emptyText = {
+    podcast: "The first podcast episode will appear here. Until then, start with the blog.",
+    story: "The first short story will appear here. Until then, start with the blog."
+  };
+  buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.show)));
+
+  document.querySelectorAll(".open-featured").forEach(link => link.addEventListener("click", () => {
+    show("all");
+    document.getElementById("featured").open = true;
+  }));
+</script>
+</body>
+</html>
