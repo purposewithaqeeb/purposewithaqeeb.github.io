@@ -6,61 +6,118 @@
 <title>Purpose: podcast, blog and short stories</title>
 <meta name="description" content="Purpose is a podcast, a blog and a home for short stories about finding meaning in life, work and faith.">
 <style>
+  /* Colours. The light set comes first, then the same names for dark mode. */
   :root {
-    --marigold: #f7b52c;
-    --plum: #351440;
-    --plum-soft: #6a4a75;
-    --lilac: #efe6f4;
-    --white: #ffffff;
+    color-scheme: light;
+    --page: #ffffff;
+    --ink: #351440;
+    --soft: #6a4a75;
+    --rule: #351440;
+    --hero: #f7b52c;
+    --hero-title: #351440;
+    --hero-text: #351440;
+    --wave: #351440;
+    --panel: #efe6f4;
+    --button: #351440;
+    --button-hover: #4c2459;
+    --button-text: #ffffff;
+    --lines: #f7b52c;
+    --screen: #351440;
+    --foot: #351440;
     --display: Rockwell, "Rockwell Nova", "Roboto Slab", Georgia, serif;
     --body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
     --edge: clamp(1.25rem, 5vw, 4.5rem);
   }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --page: #1d0c25;
+      --ink: #f4ecf8;
+      --soft: #cdb8d8;
+      --rule: #7d5f8a;
+      --hero: #351440;
+      --hero-title: #f7b52c;
+      --hero-text: #f4ecf8;
+      --wave: #f7b52c;
+      --panel: #2b1135;
+      --button: #f7b52c;
+      --button-hover: #ffc859;
+      --button-text: #351440;
+      --screen: #532a61;
+      --foot: #14071a;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #1d0c25;
+    --ink: #f4ecf8;
+    --soft: #cdb8d8;
+    --rule: #7d5f8a;
+    --hero: #351440;
+    --hero-title: #f7b52c;
+    --hero-text: #f4ecf8;
+    --wave: #f7b52c;
+    --panel: #2b1135;
+    --button: #f7b52c;
+    --button-hover: #ffc859;
+    --button-text: #351440;
+    --screen: #532a61;
+    --foot: #14071a;
+  }
 
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--white);
-    color: var(--plum);
+    background: var(--page);
+    color: var(--ink);
     font: 1.125rem/1.6 var(--body);
+    overflow-wrap: break-word;
   }
   h1, h2, h3, p { margin: 0; }
   h1, h2, h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; }
   a { color: inherit; text-underline-offset: 0.2em; }
-  :focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Everything you can press is at least 44px tall. */
+  .top a, footer a, .button, .filters button, .next { display: inline-flex; align-items: center; min-height: 44px; }
 
   /* Top of the page */
-  .hero { background: var(--marigold); overflow: hidden; }
+  .hero { background: var(--hero); color: var(--hero-text); overflow: hidden; }
   .top {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.5rem 2rem;
-    padding: 1.5rem var(--edge);
+    gap: 0 2rem;
+    padding: 1rem var(--edge);
   }
   .name { font: 700 1.6rem/1 var(--display); text-decoration: none; }
-  .top nav { display: flex; gap: 1.5rem; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   .hero-text { padding: clamp(2rem, 6vw, 5rem) var(--edge) 2.5rem; }
   .hero h1 {
     max-width: 15ch;
-    font-size: clamp(2.9rem, 9.5vw, 7.5rem);
+    color: var(--hero-title);
+    font-size: min(clamp(2.9rem, 9.5vw, 7.5rem), 14vw);
     line-height: 0.98;
     letter-spacing: -0.025em;
   }
   .hero-text p { max-width: 36rem; margin-top: 1.75rem; font-size: 1.25rem; }
   .button {
-    display: inline-block;
     margin-top: 1.75rem;
     padding: 0.8rem 1.4rem;
+    border: 0;
     border-radius: 0.3rem;
-    background: var(--plum);
-    color: var(--white);
+    background: var(--button);
+    color: var(--button-text);
     font-weight: 600;
     text-decoration: none;
   }
-  .button:hover { background: #4c2459; }
+  .button:hover { background: var(--button-hover); }
+  .button:focus-visible { outline-color: var(--hero-title); }
   .hero-wave { display: block; width: 100%; height: clamp(6rem, 16vw, 12rem); }
   .hero-wave rect { transform-origin: bottom; animation: rise 0.9s cubic-bezier(.2,.8,.2,1) backwards; }
   @keyframes rise { from { transform: scaleY(0); } }
@@ -70,49 +127,78 @@
   .library-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: end;
+    align-items: center;
     justify-content: space-between;
     gap: 1.25rem 2rem;
     margin-bottom: 2rem;
   }
   h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.015em; }
-  .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .filters { display: flex; flex-wrap: wrap; border: 2px solid var(--rule); border-radius: 0.3rem; }
   .filters button {
-    padding: 0.55rem 1.1rem;
-    border: 2px solid var(--plum);
-    border-radius: 0.3rem;
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0.4rem 1.1rem;
+    border: 0;
     background: transparent;
-    color: var(--plum);
-    font: 600 1rem/1.3 var(--body);
-    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
   }
-  .filters button[aria-pressed="true"] { background: var(--plum); color: var(--white); }
+  .filters button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .filters button[aria-pressed="true"] { background: var(--button); color: var(--button-text); text-decoration: none; }
+  .filters button:focus-visible { outline-color: var(--ink); }
 
-  .entry { border-top: 2px solid var(--plum); }
-  .entry:last-child { border-bottom: 2px solid var(--plum); }
-  .entry[hidden] { display: none; }
+  .entry { border-top: 2px solid var(--rule); scroll-margin-top: 0.5rem; }
+  .entry:last-child { border-bottom: 2px solid var(--rule); }
   .entry summary {
     display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr) 10rem;
+    grid-template-columns: 11rem minmax(0, 40rem) minmax(4rem, 1fr) 1.5rem;
     align-items: center;
-    gap: 1rem 2.5rem;
+    gap: 0.7rem 2.5rem;
     padding: 1.6rem 0;
     cursor: pointer;
     list-style: none;
   }
   .entry summary::-webkit-details-marker { display: none; }
+  /* The arrow points down when a story is closed and up when it is open. */
+  .entry summary::after {
+    content: "";
+    grid-area: 1 / 4;
+    justify-self: center;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: solid currentColor;
+    border-width: 0 3px 3px 0;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 0.2s;
+  }
+  .entry[open] summary::after { transform: translateY(25%) rotate(-135deg); }
   .entry summary:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
-  .mark { display: block; width: 100%; height: 3.5rem; }
-  .entry h3 { font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.15; }
-  .kind { color: var(--plum-soft); text-align: right; }
+  .mark { grid-area: 1 / 1 / 3 / 2; align-self: start; display: block; width: 100%; height: 3.5rem; }
+  .entry h3 { grid-area: 1 / 2; font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.15; }
+  .kind { grid-area: 1 / 3; color: var(--soft); text-align: right; }
+  .lead { grid-area: 2 / 2; }
   .entry-body {
     max-width: 40rem;
-    margin-left: 13.5rem;
-    padding-bottom: 2rem;
+    margin: -0.7rem 0 0 13.5rem;
+    padding-bottom: 1.75rem;
   }
   .entry-body p + p { margin-top: 0.9rem; }
-  .entry-body .origin { color: var(--plum-soft); font-size: 1rem; }
-  .empty { padding: 1.6rem 0; border-block: 2px solid var(--plum); font-size: 1.25rem; }
+  .entry-body .origin { color: var(--soft); font-size: 1rem; }
+  .next {
+    margin-top: 0.9rem;
+    padding: 0.4rem 0;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .next:hover { text-decoration-thickness: 3px; }
+  .empty { padding: 1.6rem 0; border-block: 2px solid var(--rule); font-size: 1.25rem; }
+  .empty .button { margin-top: 1rem; font-size: 1.125rem; }
+  .empty .button:focus-visible { outline-color: var(--ink); }
 
   /* About */
   .about {
@@ -120,25 +206,33 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     gap: 1.5rem 4rem;
     padding: clamp(3.5rem, 8vw, 6.5rem) var(--edge);
-    background: var(--lilac);
+    background: var(--panel);
   }
   .about-text { max-width: 38rem; }
   .about-text p + p { margin-top: 1rem; }
   .about-text h3 { margin: 2.25rem 0 0.5rem; font-size: 1.4rem; }
 
-  footer { padding: 2rem var(--edge); background: var(--plum); color: var(--white); }
-  footer :focus-visible { outline-color: var(--marigold); }
+  footer { padding: 1.25rem var(--edge); background: var(--foot); color: #ffffff; }
 
   @media (max-width: 46rem) {
-    .entry summary { grid-template-columns: 6rem minmax(0, 1fr); gap: 0.4rem 1.25rem; }
-    .mark { grid-row: 1 / 3; }
-    .kind { grid-column: 2; text-align: left; }
-    .entry-body { margin-left: 0; }
+    .filters { width: 100%; }
+    .filters button { padding-inline: clamp(0.3rem, 2.4vw, 1.1rem); }
+    .entry summary { grid-template-columns: min(4rem, 18vw) minmax(0, 1fr) min(1.25rem, 6vw); gap: 0.3rem min(1rem, 4vw); padding: 1.4rem 0; }
+    .entry h3 { font-size: min(1.45rem, 7vw); }
+    .mark { height: 100%; min-height: 3rem; max-height: 4.5rem; align-self: center; }
+    .entry summary::after { grid-area: 1 / 3 / 3 / 4; }
+    .kind { grid-area: 2 / 2; text-align: left; font-size: 1rem; }
+    .lead { grid-area: 3 / 1 / 4 / 4; margin-top: 0.6rem; }
+    .entry-body { margin: -0.5rem 0 0; }
     .about { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-contrast: more) {
+    :root, :root[data-theme] { --soft: var(--ink); --rule: var(--ink); }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .hero-wave rect { animation: none; }
+    .entry summary::after { transition: none; }
   }
 </style>
 </head>
@@ -173,6 +267,7 @@
     </div>
 
     <!-- To add something new, copy one <details> block and change its text.
+         The "lead" line is always visible. The rest appears when someone opens the story.
          data-kind is "podcast", "blog" or "story" and sets which button shows it.
          data-medium is "audio", "video" or "text" and sets the picture beside the title. -->
     <div id="entries">
@@ -180,10 +275,10 @@
         <summary>
           <svg class="mark" aria-hidden="true"></svg>
           <h3>Knocked down. What now?</h3>
+          <span class="lead">Fifty kilos. That's about what I weighed when I turned up for my first rugby practice.</span>
           <span class="kind">Blog</span>
         </summary>
         <div class="entry-body">
-          <p>Fifty kilos. That's about what I weighed when I turned up for my first rugby practice.</p>
           <p>New players had to hold the tackle bags. I hid my face behind mine, shut my eyes and hoped. Eighty kilos came running.</p>
           <p>Then there was only sky. My chin was bleeding, and I was sent off the field. Many of the others laughed. A few cheered me on.</p>
           <p>I had two choices: walk away or walk back. I walked back. I never reached the top level, but the player who flattened me that day became my training partner for two years.</p>
@@ -196,10 +291,10 @@
         <summary>
           <svg class="mark" aria-hidden="true"></svg>
           <h3>What did your friends see first?</h3>
+          <span class="lead">At my school in Sri Lanka, friends came from four faiths. Ten of us would fight over one rice parcel, mostly for the golden egg.</span>
           <span class="kind">Blog</span>
         </summary>
         <div class="entry-body">
-          <p>At my school in Sri Lanka, friends came from four faiths. Ten of us would fight over one rice parcel, mostly for the golden egg.</p>
           <p>We turned up at each other's religious services, often when there was a maths lesson to miss. Sometimes even the teachers weren't sure who belonged where.</p>
           <p>My lunch often didn't survive morning assembly. I was angry about the food and secretly happy about the reason: to them, I was one of their own.</p>
           <p>I wrote about this in April 2019, when fear and hatred were pulling people apart. At school, we had learned to see the heart first.</p>
@@ -211,10 +306,10 @@
         <summary>
           <svg class="mark" aria-hidden="true"></svg>
           <h3>What if you can't quit yet?</h3>
+          <span class="lead">There was a time when I worked in sales and wanted something different. I also had bills to pay, so walking out wasn't an option.</span>
           <span class="kind">Blog</span>
         </summary>
         <div class="entry-body">
-          <p>There was a time when I worked in sales and wanted something different. I also had bills to pay, so walking out wasn't an option.</p>
           <p>I looked for a side door instead. I studied for a trainer qualification and joined a Toastmasters club. Before long I was training people and speaking in public.</p>
           <p>Today I work in sales again, with both of those skills behind me.</p>
           <p>If you can't make the leap yet, learn one thing where you stand. You never know which door it will open.</p>
@@ -226,10 +321,10 @@
         <summary>
           <svg class="mark" aria-hidden="true"></svg>
           <h3>Does a slow start matter?</h3>
+          <span class="lead">Imagine your life is 50 overs of cricket.</span>
           <span class="kind">Blog</span>
         </summary>
         <div class="entry-body">
-          <p>Imagine your life is 50 overs of cricket.</p>
           <p>At the 2019 World Cup, Sri Lanka came out swinging, then lost wickets in the middle. New Zealand began so quietly you could have looked away, and kept building. England started well and kept their heads.</p>
           <p>You've probably met all three. The star everyone talks about at fifteen. The quiet one nobody notices until they're flying. The one with a gift who also does the work.</p>
           <p>Nobody wins it in the first over. The innings is made in the middle, in the years of responsibility, sacrifice and learning. If your start was slow, keep batting.</p>
@@ -241,10 +336,10 @@
         <summary>
           <svg class="mark" aria-hidden="true"></svg>
           <h3>What does winning an argument cost?</h3>
+          <span class="lead">You're arguing with your best friend. Ten minutes ago it was about the problem. Now it's about who wins.</span>
           <span class="kind">Blog</span>
         </summary>
         <div class="entry-body">
-          <p>You're arguing with your best friend. Ten minutes ago it was about the problem. Now it's about who wins.</p>
           <p>That's ego talking. It promises you peace as soon as everything goes your way. It never mentions what happens if it doesn't.</p>
           <p>Ego dresses well, too. It turns up in your good habits: the food you eat, the way you travel, the exercise you do. The moment they make you feel better than someone else, it has you.</p>
           <p>So say sorry first. It takes strength to lose an argument and keep a friend.</p>
@@ -256,10 +351,10 @@
         <summary>
           <svg class="mark" aria-hidden="true"></svg>
           <h3>What matters when everything stops?</h3>
+          <span class="lead">In April 2020 the world shut its doors. Factories stopped. The air cleared. Rich or poor, we stayed home.</span>
           <span class="kind">Blog</span>
         </summary>
         <div class="entry-body">
-          <p>In April 2020 the world shut its doors. Factories stopped. The air cleared. Rich or poor, we stayed home.</p>
           <p>In the quiet, the price tags changed. A nurse was worth more than a football star. A farmer was worth more than an entertainer. Family was worth more than money.</p>
           <p>I went back to Buddhist, Christian, Muslim and Hindu teachings and heard the same advice in four voices: want less, stay humble, and look after each other and the planet we share.</p>
           <p>The doors are open again. Do you remember the new prices?</p>
@@ -267,7 +362,11 @@
         </div>
       </details>
     </div>
-    <p class="empty" id="empty" role="status" hidden></p>
+    <div class="empty" id="empty" hidden>
+      <p id="empty-text"></p>
+      <button class="button" id="show-blog" type="button">Show the blog</button>
+    </div>
+    <p class="unseen" id="status" role="status"></p>
   </section>
 
   <section class="about" id="about" aria-labelledby="about-title">
@@ -287,11 +386,13 @@
 <script>
   const NS = "http://www.w3.org/2000/svg";
 
-  function addRect(svg, x, y, width, height, fill) {
-    const rect = document.createElementNS(NS, "rect");
-    for (const [key, value] of Object.entries({ x, y, width, height, fill })) rect.setAttribute(key, value);
-    svg.append(rect);
-    return rect;
+  // The fill is a colour name from the top of the page, so drawings follow light and dark mode.
+  function addShape(svg, tag, fill, attributes) {
+    const shape = document.createElementNS(NS, tag);
+    for (const [key, value] of Object.entries(attributes)) shape.setAttribute(key, value);
+    shape.style.fill = `var(${fill})`;
+    svg.append(shape);
+    return shape;
   }
 
   // Each letter becomes one bar, so every title has its own shape. Spaces become short bars.
@@ -303,57 +404,85 @@
   const heroBars = barHeights(document.getElementById("question").textContent);
   heroWave.setAttribute("viewBox", `0 0 ${heroBars.length * 10} 100`);
   heroBars.forEach((h, i) => {
-    addRect(heroWave, i * 10 + 1.5, 100 - h, 7, h, "#351440").style.animationDelay = `${i * 22}ms`;
+    addShape(heroWave, "rect", "--wave", { x: i * 10 + 1.5, y: 100 - h, width: 7, height: h }).style.animationDelay = `${i * 22}ms`;
   });
 
   // Audio gets a sound wave, video gets a screen, writing gets lines of text (one per word).
-  document.querySelectorAll(".entry").forEach(entry => {
+  const entries = [...document.querySelectorAll(".entry")];
+  const titleOf = entry => entry.querySelector("h3").textContent;
+  entries.forEach(entry => {
     const svg = entry.querySelector(".mark");
-    const title = entry.querySelector("h3").textContent;
+    const title = titleOf(entry);
     svg.setAttribute("preserveAspectRatio", "none");
     if (entry.dataset.medium === "video") {
       svg.setAttribute("preserveAspectRatio", "xMinYMid meet");
       svg.setAttribute("viewBox", "0 0 160 90");
-      addRect(svg, 0, 0, 160, 90, "#351440");
-      const play = document.createElementNS(NS, "path");
-      play.setAttribute("d", "M64 24 L104 45 L64 66 Z");
-      play.setAttribute("fill", "#f7b52c");
-      svg.append(play);
+      addShape(svg, "rect", "--screen", { x: 0, y: 0, width: 160, height: 90 });
+      addShape(svg, "path", "--lines", { d: "M64 24 L104 45 L64 66 Z" });
     } else if (entry.dataset.medium === "audio") {
       const bars = barHeights(title);
       svg.setAttribute("viewBox", `0 0 ${bars.length * 10} 100`);
-      bars.forEach((h, i) => addRect(svg, i * 10 + 2, (100 - h) / 2, 6, h, "#351440"));
+      bars.forEach((h, i) => addShape(svg, "rect", "--wave", { x: i * 10 + 2, y: (100 - h) / 2, width: 6, height: h }));
     } else {
       const words = title.split(" ");
       const longest = Math.max(...words.map(w => w.length));
       const step = 100 / words.length;
       svg.setAttribute("viewBox", "0 0 100 100");
-      words.forEach((w, i) => addRect(svg, 0, i * step + step * 0.2, w.length / longest * 100, step * 0.6, "#f7b52c"));
+      words.forEach((w, i) => addShape(svg, "rect", "--lines", { x: 0, y: i * step + step * 0.2, width: w.length / longest * 100, height: step * 0.6 }));
     }
   });
 
-  const buttons = document.querySelectorAll(".filters button");
-  function show(kind) {
-    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.show === kind)));
-    let shown = 0;
-    document.querySelectorAll(".entry").forEach(e => {
-      e.hidden = kind !== "all" && e.dataset.kind !== kind;
-      if (!e.hidden) shown++;
-    });
-    const empty = document.getElementById("empty");
-    empty.hidden = shown > 0;
-    empty.textContent = shown > 0 ? "" : emptyText[kind];
+  // Opens a story and brings it to the top of the screen.
+  function openEntry(entry) {
+    entry.open = true;
+    entry.querySelector("summary").focus({ preventScroll: true });
+    entry.scrollIntoView();
   }
+
+  // The end of each story leads to the next one that is showing.
+  entries.forEach(entry => {
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "next";
+    entry.querySelector(".entry-body").append(next);
+  });
+  function linkNext() {
+    const showing = entries.filter(e => !e.hidden);
+    showing.forEach((entry, i) => {
+      const next = entry.querySelector(".next"), target = showing[i + 1];
+      next.hidden = !target;
+      if (!target) return;
+      next.textContent = `Next question: ${titleOf(target)}`;
+      next.onclick = () => openEntry(target);
+    });
+  }
+
   // Shown until the first podcast episode or short story is added.
   const emptyText = {
     podcast: "The first podcast episode will appear here. Until then, start with the blog.",
     story: "The first short story will appear here. Until then, start with the blog."
   };
+  const buttons = [...document.querySelectorAll(".filters button")];
+  function show(kind) {
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.show === kind)));
+    entries.forEach(e => { e.hidden = kind !== "all" && e.dataset.kind !== kind; });
+    const count = entries.filter(e => !e.hidden).length;
+    document.getElementById("empty").hidden = count > 0;
+    document.getElementById("empty-text").textContent = count > 0 ? "" : emptyText[kind];
+    document.getElementById("status").textContent = count > 0 ? `Showing ${count}` : emptyText[kind];
+    linkNext();
+  }
   buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.show)));
+  document.getElementById("show-blog").addEventListener("click", () => {
+    show("blog");
+    buttons.find(b => b.dataset.show === "blog").focus();
+  });
+  linkNext();
 
-  document.querySelectorAll(".open-featured").forEach(link => link.addEventListener("click", () => {
+  document.querySelectorAll(".open-featured").forEach(link => link.addEventListener("click", event => {
+    event.preventDefault();
     show("all");
-    document.getElementById("featured").open = true;
+    openEntry(document.getElementById("featured"));
   }));
 </script>
 </body>
