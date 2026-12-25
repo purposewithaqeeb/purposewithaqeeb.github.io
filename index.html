@@ -163,6 +163,35 @@
   </section>
 
 <style>
+  .four { padding: clamp(3.5rem, 7vw, 6rem) var(--edge); background: var(--panel); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2rem 4rem; align-items: center; }
+  .four-intro p { margin-top: 1.1rem; max-width: 30rem; font-size: 1.15rem; }
+  /* Four boxes, and the place in the middle where they meet. */
+  .boxes { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .boxes a { color: #351440; text-decoration: none; }
+  .boxes strong { display: block; font: 800 clamp(1.45rem, 2.6vw, 2.2rem)/1 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
+  .boxes a:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+  .boxes a:focus-visible { outline-color: var(--ink); z-index: 1; }
+  .box { display: flex; flex-direction: column; gap: 0.45rem; min-height: clamp(14rem, 25vw, 18rem); padding: clamp(0.9rem, 2vw, 1.5rem); background: var(--hue); border-radius: 0.35rem; }
+  .box.low { justify-content: flex-end; }
+  .boxes .meet { position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; display: grid; place-content: center; width: clamp(7.6rem, 16vw, 11rem); aspect-ratio: 1; padding: 0.7rem; border: 0.5rem solid var(--panel); border-radius: 50%; background: #351440; color: #fff; text-align: center; }
+  .meet strong { font-size: clamp(1.25rem, 2vw, 1.7rem); }
+  @media (max-width: 64rem) { .four { grid-template-columns: minmax(0, 1fr); } }
+</style>
+  <section class="four" id="four-boxes" aria-labelledby="four-title">
+    <div class="four-intro">
+      <h2 id="four-title">The Four Boxes</h2>
+      <p>Five short stories about one street. Four neighbours have one box each. In the last story, the boxes meet.</p>
+    </div>
+    <div class="boxes">
+      <a class="box" href="#malinis-birds" style="--hue:#f5a3bb"><strong>What I love</strong><span>Malini and the terrible birds</span></a>
+      <a class="box" href="#nothing-much" style="--hue:#83cbc0"><strong>What I'm good at</strong><span>Sunil, who does nothing much</span></a>
+      <a class="box low" href="#the-chair" style="--hue:#bda6ea"><strong>What the world needs</strong><span>Fathima and the red chair</span></a>
+      <a class="box low" href="#four-tins" style="--hue:#f7b52c"><strong>What I can be paid for</strong><span>Kumar and the fourth tin</span></a>
+      <a class="meet" href="#thursdays"><strong>Where they meet</strong></a>
+    </div>
+  </section>
+
+<style>
   .notebook { padding: clamp(3rem, 6vw, 5rem) var(--edge); background: light-dark(#351440, #532a61); color: #fff; --button: #f7b52c; --button-text: #351440; --ink: #fff; }
   .notebook .library-head { margin-bottom: 1.5rem; }
   .notebook ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 2.5rem; }
@@ -236,6 +265,81 @@
       <p><strong>Aqeeb:</strong> In my essay, I give leaders one question to ask themselves. Would I be proud if my child worked under a leader like me? Here's one for the rest of us. If your desk could talk, what would it say about you? This story is fiction, based on my essay, Behind the Desk. The characters are computer voices, and so is mine. It's a copy of my real voice, made with my permission. If someone at work makes you feel unsafe, keep a record, and tell someone you trust. It is not your fault. This is Purpose.</p>
     </details>
     <p class="origin">Fiction. The cast are computer voices, and the host is a computer copy of my own voice, made with my permission. Based on <a href="https://aqee.substack.com/p/behind-the-desk">my June 2026 essay on Substack</a>. <a href="cartoons/#desk">Watch the cartoon</a></p>
+  </article>
+  <!-- The Four Boxes: five stories that belong together. The boxes section above links to each one. -->
+  <article data-slug="malinis-birds" data-kind="story" data-date="The Four Boxes, 1 of 5" data-art="birds" data-hue="#f5a3bb" data-ask="What do you love enough to do badly?">
+    <h3>What would you do badly, forever?</h3>
+    <p class="lead">Malini paints birds. They are not good birds.</p>
+    <p>Her crow looks like an umbrella. Her owl looks like a man who has just been told the price of something. Her nephew once guessed "potato", and it was a flamingo.</p>
+    <p>She paints every Sunday from six in the morning until the rice burns. She has burned a great deal of rice.</p>
+    <p>For her birthday, her sister pays for a class. The teacher is kind. He shows her how to measure a wing. By the third week Malini has painted one correct sparrow. She looks at it for a long time. It looks like everybody's sparrow.</p>
+    <p>She doesn't go back for the fourth week.</p>
+    <p>"But don't you want to get better?" her sister asks.</p>
+    <p>Malini thinks about it, brush in her mouth, green on her chin.</p>
+    <p class="big">"I want it to be Sunday."</p>
+    <p>Every house on the street owns one of her birds. When she visits, people run to hang it up. She knows. She has seen the clean square on the wall where the calendar was a minute ago.</p>
+    <p>She goes home and starts on a peacock. It is going to be terrible. She can hardly wait.</p>
+    <p class="origin">Fiction. The first of five stories in The Four Boxes. This box is <a href="#four-boxes">what I love</a>.</p>
+  </article>
+  <article data-slug="nothing-much" data-kind="story" data-date="The Four Boxes, 2 of 5" data-art="fan" data-hue="#83cbc0" data-ask="What do people thank you for that you call nothing?">
+    <h3>What do you call nothing?</h3>
+    <p class="lead">Sunil has fixed eleven fans, six radios and a talking doll that would not stop talking. Ask him what he does and he says, "Nothing much."</p>
+    <p>One evening his granddaughter Tara sits at his table with her homework. She has to write about somebody's talents. She has a clean page and a sharp pencil.</p>
+    <p>"What are you good at, Seeya?"</p>
+    <p>"Nothing much," says Sunil. He is repairing her pencil sharpener at the time.</p>
+    <p>Tara writes down <em>nothing much</em>, looks at it, and puts on her shoes.</p>
+    <p>She starts at number 2. Mrs Silva says he fixed the fan the night the baby had a fever. At number 5 they say the radio, the week before Grandfather died, so he could hear the cricket. At number 9 a man she has never met says, "He taught me to solder. I have a shop now."</p>
+    <p>She comes home after dark with four pages, both sides.</p>
+    <p>Sunil reads them standing up. Then he reads them sitting down. He takes off his glasses and cleans them, though they are not dirty.</p>
+    <p>"It was only a loose wire," he says at last. "Most of the time, it's only a loose wire."</p>
+    <p class="big">"Yes, Seeya. But you're the one who knows which."</p>
+    <p class="origin">Fiction. The second of five stories in The Four Boxes. This box is <a href="#four-boxes">what I'm good at</a>. Seeya means grandfather in Sinhala.</p>
+  </article>
+  <article data-slug="the-chair" data-kind="story" data-date="The Four Boxes, 3 of 5" data-art="chair" data-hue="#bda6ea" data-ask="What small thing is missing where you live?">
+    <h3>What's missing from your street?</h3>
+    <p class="lead">There is no seat at the bus stop. Everybody on the street knows this. They have known it for nineteen years.</p>
+    <p>Fathima knows it from her kitchen window. She watches the old man from number 9 lean on the pole. She watches a woman with two bags and a baby put down one bag, then pick it up, then put down the other.</p>
+    <p>Somebody should write a letter, people say. Somebody did, in 2011.</p>
+    <p>On Monday, Fathima carries out a red plastic chair. It has a crack in one arm. She puts it by the pole and goes back in, feeling foolish.</p>
+    <p>On Tuesday it is still there. The old man is sitting in it like a king.</p>
+    <p>On Wednesday it is gone.</p>
+    <p>She stands at the window with her tea. Well, she thinks. That's people.</p>
+    <p>On Thursday the chair is back. Someone has mended the arm. Beside it is a blue one she has never seen before, and a wooden stool, and an umbrella tied to the pole with string.</p>
+    <p class="big">Nobody had been waiting for a letter. They had been waiting for a chair.</p>
+    <p>The bus is late. For the first time in nineteen years, nobody minds.</p>
+    <p class="origin">Fiction. The third of five stories in The Four Boxes. This box is <a href="#four-boxes">what the world needs</a>.</p>
+  </article>
+  <article data-slug="four-tins" data-kind="story" data-date="The Four Boxes, 4 of 5" data-art="tins" data-hue="#f7b52c" data-ask="What would you write on the fourth tin?">
+    <h3>What is your work worth?</h3>
+    <p class="lead">Kumar drives a three-wheeler and keeps his money in four tins. Rent. School. Fuel. The fourth tin has no label.</p>
+    <p>He is not ashamed of the tins. A man on the radio said to follow your dreams, and Kumar laughed so hard he missed a turning. His dreams don't take passengers at five in the morning. He does.</p>
+    <p>Rent is a good word, he thinks. Rent is a roof with his children under it.</p>
+    <p>One night he picks up a woman outside the hospital. She gives an address and nothing else. Kumar has driven for sixteen years. He knows about silences, the way a fisherman knows about water. He turns off the radio. He takes the smooth road, which is longer, and stops the meter where the short road would have ended.</p>
+    <p>At her gate she stays in her seat a little while. He lets her.</p>
+    <p>"Thank you for not talking," she says. She pays double and won't hear about it.</p>
+    <p>At home he does the tins. Rent. School. Fuel. There is one note left over, and he holds it for some time.</p>
+    <p>Anybody can be paid for the road, he thinks.</p>
+    <p class="big">This one was for the way he drove it.</p>
+    <p>He drops it in the fourth tin. Then he looks for a pen.</p>
+    <p class="origin">Fiction. The fourth of five stories in The Four Boxes. This box is <a href="#four-boxes">what I can be paid for</a>.</p>
+  </article>
+  <article data-slug="thursdays" data-kind="story" data-date="The Four Boxes, 5 of 5" data-art="lane" data-hue="#f58d70" data-ask="Who on your street has the box you're missing?">
+    <h3>What if the boxes touched?</h3>
+    <p class="lead">On Thursday at seven the power goes out, and the whole street comes outside to check that it's everybody.</p>
+    <p>It's everybody.</p>
+    <p>Kumar turns his three-wheeler around so the headlight shines down the road. Fathima carries out the chairs, because there are chairs now. Sunil brings a table, since he was in the middle of a fan. Malini brings nothing. Then she goes back and brings a peacock.</p>
+    <p>"Is that a pineapple?" says Kumar.</p>
+    <p>"Yes," says Malini, who is in a good mood.</p>
+    <p>A boy asks Sunil if he can look at a torch. Then somebody has a kettle. Then somebody has a radio that hasn't spoken since the wedding. A queue forms, and people sit in it. Fathima makes tea on a gas ring and asks each person what else is broken. They don't all say kettles.</p>
+    <p>At nine the lights come back. Everyone says "Ah!" and nobody goes in.</p>
+    <p>"Same time next week?" says somebody.</p>
+    <p>"I could bring people from the station," says Kumar. "Half fare. The parts have to be paid for, no? Put out a tin."</p>
+    <p>"We need a sign," says Fathima.</p>
+    <p>They all look at Malini.</p>
+    <p>The sign has a bird on it. Strangers slow down to work out what it is, and by then they've stopped.</p>
+    <p>None of the four would tell you they had found their purpose.</p>
+    <p class="big">They would tell you it was Thursday.</p>
+    <p class="origin">Fiction. The last of five stories in <a href="#four-boxes">The Four Boxes</a>. They grew out of an exercise in my May 2020 post, Create Your Purpose, which drew on Jay Shetty's Find Your Purpose program and the model many people call ikigai.</p>
   </article>
   <article data-slug="stairs" data-kind="story" data-date="December 2026" data-pic="art/stairs.jpg" data-hue="#f58d70" data-ask="Who do you know who takes the stairs?">
     <h3>Who takes the stairs?</h3>
@@ -457,6 +561,39 @@
       <g fill="#fff6e3"><path d="M190 118h42l-8 112h-26zM262 128h38l-8 98h-22z"/><circle cx="211" cy="262" r="19"/><circle cx="281" cy="256" r="17"/></g><g fill="#351440"><path d="M506 132h38l-8 98h-22zM574 122h42l-8 114h-26z"/><circle cx="525" cy="260" r="17"/><circle cx="595" cy="268" r="19"/></g>
       <path d="M0 482Q400 452 800 482V600H0Z" fill="#8d2f58"/><path d="M0 482Q400 452 800 482V500Q400 470 0 500Z" fill="#b34a72"/>${cup(252)}${cup(540)}
       <g transform="translate(396 530)"><ellipse cy="10" rx="66" ry="13" fill="#351440" opacity=".3"/><ellipse rx="62" ry="15" fill="#fffaf0"/><path d="M-34-26a34 24 0 0 1 68 0v18q-34 14-68 0z" fill="#e59a3e"/><path d="M0-50a34 24 0 0 1 34 24v18q-14 7-34 7z" fill="#c4752a"/><path d="M-20-32q8-10 18-11" stroke="#ffe0a3" stroke-width="5" stroke-linecap="round" fill="none"/></g>`,
+    // The Four Boxes: Malini's wall, Sunil's table, Fathima's chair, Kumar's tins, and the street on Thursday.
+    birds: () => `<rect width="800" height="600" fill="#e8799b"/><path d="M0 470H800V600H0Z" fill="#8d2f58"/><path d="M0 460H800V474H0Z" fill="#fff6e3"/>
+      ${[[70, 70, 210, 250, "#fff6e3", -4], [305, 45, 230, 280, "#bfe6f0", 2], [560, 85, 185, 225, "#ffe89a", 5]].map(([x, y, w, h, c, r]) => `<g transform="rotate(${r} ${x + w / 2} ${y + h / 2})"><rect x="${x + 8}" y="${y + 10}" width="${w}" height="${h}" fill="#351440" opacity=".28"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#351440"/><rect x="${x + 14}" y="${y + 14}" width="${w - 28}" height="${h - 28}" fill="${c}"/></g>`).join("")}
+      <g transform="rotate(-4 175 195)"><path d="M100 200Q175 90 250 200Q231 184 213 200Q194 184 175 200Q156 184 138 200Q119 184 100 200Z" fill="#351440"/><path d="M175 195V262Q175 280 192 276" stroke="#351440" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="196" cy="160" r="8" fill="#fff"/><circle cx="198" cy="161" r="4" fill="#351440"/><path d="M243 172L272 178L246 190Z" fill="#f7b52c"/></g>
+      <g transform="rotate(2 420 185)"><ellipse cx="415" cy="182" rx="66" ry="52" fill="#ee6a4c" transform="rotate(-18 415 182)"/><path d="M455 150Q492 118 470 92Q450 78 442 98" stroke="#ee6a4c" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="447" cy="94" r="6" fill="#351440"/><path d="M436 100L416 112L440 114Z" fill="#351440"/><path d="M400 230L392 290M430 228L444 290M392 290h-18M444 290h18" stroke="#ee6a4c" stroke-width="7" stroke-linecap="round"/><path d="M372 172Q396 204 432 186" stroke="#b83a24" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+      <g transform="rotate(5 652 197)"><path d="M604 160L618 118L640 142H664L686 118L700 160V220Q700 266 652 266T604 220Z" fill="#8d5a2e"/><circle cx="632" cy="176" r="23" fill="#fff"/><circle cx="674" cy="176" r="19" fill="#fff"/><circle cx="636" cy="180" r="9" fill="#351440"/><circle cx="670" cy="174" r="9" fill="#351440"/><path d="M646 194L660 194L652 212Z" fill="#f7b52c"/><path d="M626 238Q652 222 680 240" stroke="#5a3214" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+      <g><path d="M355 455L322 340" stroke="#c98436" stroke-width="12" stroke-linecap="round"/><path d="M326 352L306 318Q322 296 336 344Z" fill="#3f8e92"/><path d="M392 455L398 338" stroke="#ffe0a3" stroke-width="12" stroke-linecap="round"/><path d="M390 346Q388 306 402 304Q416 312 406 346Z" fill="#c8401f"/><path d="M426 455L466 352" stroke="#c98436" stroke-width="12" stroke-linecap="round"/><path d="M460 360Q468 322 486 322Q492 342 474 366Z" fill="#f7b52c"/><path d="M334 418H450L438 540H346Z" fill="#fff6e3"/><path d="M400 418H450L438 540H404Z" fill="#e3bccb"/><path d="M340 470Q392 488 444 468" stroke="#3f8e92" stroke-width="9" fill="none"/></g>
+      <path d="M560 530Q548 480 610 484Q700 470 716 520Q716 556 640 556Q566 560 560 530Z" fill="#c98436"/><circle cx="600" cy="512" r="15" fill="#3f8e92"/><circle cx="645" cy="506" r="16" fill="#c8401f"/><circle cx="686" cy="520" r="13" fill="#f7b52c"/>`,
+    fan: () => `<rect width="800" height="600" fill="#33807c"/><circle cx="400" cy="250" r="250" fill="#83cbc0" opacity=".35"/><path d="M0 456H800V600H0Z" fill="#8e4a1d"/><path d="M0 456H800V478H0Z" fill="#c9762f"/>
+      <ellipse cx="400" cy="500" rx="150" ry="20" fill="#351440" opacity=".35"/><path d="M382 350H418V478H382Z" fill="#fff6e3"/><path d="M402 350H418V478H402Z" fill="#d9c7ae"/><path d="M296 496Q300 462 360 462H440Q500 462 504 496Z" fill="#fff6e3"/><circle cx="372" cy="482" r="7" fill="#c8401f"/><circle cx="400" cy="482" r="7" fill="#351440"/><circle cx="428" cy="482" r="7" fill="#351440"/>
+      <circle cx="400" cy="220" r="158" fill="#1f5f63"/><g fill="#f7b52c">${[0, 120, 240].map(a => `<path transform="rotate(${a} 400 220)" d="M400 220Q340 170 362 100Q402 66 448 104Q462 160 400 220Z"/>`).join("")}</g><circle cx="400" cy="220" r="30" fill="#fff6e3"/><circle cx="400" cy="220" r="11" fill="#351440"/>
+      <g fill="none" stroke="#fff6e3"><circle cx="400" cy="220" r="158" stroke-width="13"/><circle cx="400" cy="220" r="112" stroke-width="4" opacity=".8"/><circle cx="400" cy="220" r="68" stroke-width="4" opacity=".8"/>${times(12, i => `<path transform="rotate(${i * 30} 400 220)" d="M400 188V64" stroke-width="4" opacity=".8"/>`)}</g>
+      <path d="M418 440Q560 420 520 500T690 520" stroke="#351440" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M690 520l26-16M690 520l30 2M690 520l24 18" stroke="#f58d70" stroke-width="6" stroke-linecap="round"/>
+      <g transform="translate(190 520) rotate(-24)"><rect x="-96" y="-18" width="92" height="36" rx="13" fill="#c8401f"/><path d="M-88-6H-14" stroke="#8d2612" stroke-width="6" stroke-linecap="round"/><path d="M-4-6H96L112-10V10L96 6H-4Z" fill="#d6dbe6"/></g>
+      ${[[590, 566], [628, 556], [120, 566]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#d6dbe6"/><path d="M${x - 7} ${y - 3}l14 6" stroke="#351440" stroke-width="4"/>`).join("")}`,
+    chair: () => `<rect width="800" height="600" fill="url(#gWall)"/><circle cx="620" cy="150" r="66" fill="#ffe7ae"/>${cloud(80, 130, .7)}${cloud(520, 210, .55)}
+      <g fill="#5b3f96"><path d="M0 330h110v170H0zM120 280h130v220H120zM560 300h120v200H560zM690 340h110v160H690z"/><path d="M110 284L185 226L260 284ZM550 304L620 250L690 304Z"/></g><g fill="#ffd772"><path d="M146 318h28v36h-28zM196 318h28v36h-28zM586 336h26v34h-26zM632 336h26v34h-26zM30 368h26v34H30zM724 376h26v34h-26z"/></g>
+      <path d="M0 490H800V600H0Z" fill="#4c2f7d"/><path d="M0 482H800V498H0Z" fill="#c9b5ef"/><path d="M60 560H190M290 560H420M520 560H650" stroke="#c9b5ef" stroke-width="9" opacity=".7"/>
+      <path d="M494 120h13v372h-13z" fill="#351440"/><rect x="448" y="92" width="106" height="78" rx="10" fill="#351440"/><rect x="457" y="101" width="88" height="60" rx="5" fill="#f7b52c"/><g fill="#351440"><rect x="472" y="113" width="58" height="29" rx="6"/><circle cx="485" cy="146" r="6"/><circle cx="517" cy="146" r="6"/></g><g fill="#f7b52c"><path d="M478 119h13v11h-13zM495 119h13v11h-13zM512 119h12v11h-12z"/></g>
+      <ellipse cx="350" cy="512" rx="135" ry="15" fill="#1f0d38" opacity=".45"/><path d="M272 386L256 508M428 386L444 508" stroke="#a62b1c" stroke-width="17" stroke-linecap="round"/><path d="M296 390L288 498M404 390L412 498" stroke="#8d1c12" stroke-width="15" stroke-linecap="round"/>
+      <path d="M270 218Q350 194 430 218L418 372H282Z" fill="#d8432f"/><path d="M306 238h15v106h-15zM342 232h16v112h-16zM379 238h15v106h-15z" fill="#8d1c12"/><path d="M250 366H450Q458 398 434 402H266Q242 398 250 366Z" fill="#ee6a4c"/><path d="M248 306Q236 306 240 322L256 374M452 306Q464 306 460 322L444 374M244 308H284M416 308H456" stroke="#d8432f" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M432 298l10 9-8 9 10 9" stroke="#fff6e3" stroke-width="4" fill="none"/>`,
+    tins: () => `<rect width="800" height="600" fill="#5a1f49"/><path d="M0 0H800V430H0Z" fill="#7c2f55"/><g stroke="#8d3a62" stroke-width="5"><path d="M0 110H800M0 230H800M0 350H800M130 0V110M400 0V110M670 0V110M265 110V230M535 110V230M130 230V350M400 230V350M670 230V350"/></g>
+      <path d="M0 430H800V462H0Z" fill="#c98436"/><path d="M0 462H800V486H0Z" fill="#8e4a1d"/><path d="M0 486H800V600H0Z" fill="#431636"/>
+      ${[[70, "#3f8e92", "Rent"], [240, "#c8401f", "School"], [410, "#6a5fb8", "Fuel"], [580, "#f7b52c", ""]].map(([x, c, t]) => `<g transform="translate(${x} 0)"><ellipse cx="75" cy="432" rx="82" ry="11" fill="#351440" opacity=".4"/><path d="M0 232V420Q75 444 150 420V232Z" fill="${c}"/><path d="M112 232V431Q134 428 150 420V232Z" fill="#351440" opacity=".24"/><ellipse cx="75" cy="232" rx="75" ry="19" fill="#d6dbe6"/><ellipse cx="75" cy="232" rx="62" ry="13" fill="#351440"/>${t ? `<path d="M14 296Q75 312 136 296V366Q75 382 14 366Z" fill="#fff6e3"/><text x="75" y="350" text-anchor="middle" font-family="Rokkitt, Rockwell, Georgia, serif" font-weight="800" font-size="36" fill="#351440">${t}</text>` : ""}</g>`).join("")}
+      <g transform="rotate(-14 655 170)"><path d="M604 118H706V236H604Z" fill="#7dbb82"/><path d="M614 128H696V236H614Z" fill="none" stroke="#3f8244" stroke-width="4"/><circle cx="655" cy="172" r="21" fill="#3f8244"/></g><path d="M593 232A62 13 0 0 0 717 232L730 232A75 19 0 0 1 580 232Z" fill="#d6dbe6"/><path d="M580 234A75 19 0 0 0 730 234V262H580Z" fill="#f7b52c"/><path d="M692 250V262H730V234Q718 246 692 250Z" fill="#351440" opacity=".24"/>
+      <g transform="translate(345 540) rotate(-9)"><path d="M-120-11H70V11H-120Z" fill="#fff6e3"/><path d="M70-11L104 0L70 11Z" fill="#351440"/><path d="M-120-13H-60V13H-120Z" fill="#c8401f"/></g>${[[560, 545], [606, 556], [150, 552]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="25" ry="12" fill="#c46f0f"/><ellipse cx="${x}" cy="${y - 6}" rx="25" ry="12" fill="#f7b52c"/>`).join("")}`,
+    lane: () => `<rect width="800" height="600" fill="url(#gNight)"/><g fill="#fff6d3">${times(40, i => `<circle cx="${(i * 197) % 800}" cy="${(i * 83) % 210}" r="${1.4 + i % 4 * .8}"/>`)}</g><g fill="#2a1f66"><path d="M0 230h150v230H0zM165 180h140v280H165zM320 240h150v220H320zM485 190h140v270H485zM640 230h160v230H640z"/><path d="M155 184L235 116L315 184ZM475 194L555 130L635 194Z"/></g><g fill="#40358a"><path d="M30 268h34v44H30zM90 268h34v44H90zM196 222h32v42h-32zM246 222h32v42h-32zM350 276h34v42h-34zM408 276h34v42h-34zM516 232h32v42h-32zM566 232h32v42h-32zM676 268h34v44h-34zM736 268h34v44h-34z"/></g>
+      <path d="M0 450H800V600H0Z" fill="#3a2f80"/><path d="M196 412L800 292V600H640Z" fill="#fff1bd" opacity=".3"/>
+      <g><ellipse cx="116" cy="520" rx="128" ry="14" fill="#1f1450" opacity=".6"/><path d="M14 300Q20 262 62 262H142Q172 264 184 312L200 398V476H8V330Z" fill="#c8401f"/><path d="M14 300Q20 262 62 262H142Q172 264 184 312L188 330H10Z" fill="#351440"/><path d="M122 334H182L194 400H122Z" fill="#a9b8f0"/><path d="M28 344H104V430H28Z" fill="#5a1626"/><path d="M8 440H200V462H8Z" fill="#f7b52c"/><circle cx="197" cy="418" r="15" fill="#fff6d3"/>${[52, 168].map(x => `<circle cx="${x}" cy="488" r="32" fill="#1d0c25"/><circle cx="${x}" cy="488" r="13" fill="#d6dbe6"/>`).join("")}</g>
+      ${[[350, "#a8683f", "#1d0c25", "#f5a3bb"], [462, "#8a5232", "#d8d3e2", "#83cbc0"], [574, "#c08a5e", "#6a5fb8", "#6a5fb8"], [686, "#7d4a2c", "#1d0c25", "#f7b52c"]].map(([x, s, hr, sh], i) => `<g transform="translate(${x} 0)"><path d="M-46 478Q-46 392 0 392T46 478Z" fill="${sh}"/><path d="M-13 366H13V400Q0 410-13 400Z" fill="${s}"/><circle cx="0" cy="344" r="33" fill="${s}"/>${i === 2 ? `<path d="M-38 392Q-46 304 0 304T38 392Q18 402 25 358Q20 326 0 326T-25 358Q-18 402-38 392Z" fill="${hr}"/>` : `<path d="M-35 344Q-40 306 0 306T35 344Q20 324 0 326T-35 344Z" fill="${hr}"/>`}<circle cx="-11" cy="346" r="4" fill="#351440"/><circle cx="11" cy="346" r="4" fill="#351440"/><path d="M-11 358Q0 369 11 358" stroke="#351440" stroke-width="4" fill="none" stroke-linecap="round"/></g>`).join("")}
+      <path d="M296 456H744V480H296Z" fill="#dd8f4b"/><path d="M296 474H744V486H296Z" fill="#8e4a1d"/><path d="M326 486H346V572H326ZM694 486H714V572H694Z" fill="#8e4a1d"/>
+      <g><path d="M448 426Q430 434 434 450Q438 458 452 458H480Q494 456 494 440L500 426Z" fill="#d6dbe6"/><path d="M448 424Q474 396 500 424Z" fill="#8f97ac"/><path d="M496 432L518 420" stroke="#d6dbe6" stroke-width="9" stroke-linecap="round"/><path d="M606 424H664V456H606Z" fill="#c8401f"/><circle cx="622" cy="440" r="9" fill="#fff6e3"/><path d="M638 434H656M638 444H656" stroke="#fff6e3" stroke-width="4"/><path d="M656 424L676 394" stroke="#d6dbe6" stroke-width="4"/></g>
+      <g transform="rotate(-2 520 525)"><rect x="396" y="496" width="248" height="70" rx="6" fill="#fff6e3"/><text x="560" y="542" text-anchor="middle" font-family="Rokkitt, Rockwell, Georgia, serif" font-weight="800" font-size="31" fill="#351440">Thursdays</text><g transform="translate(6 0)"><path d="M414 540Q440 506 460 540Q440 552 414 540Z" fill="#3f8e92"/><circle cx="447" cy="529" r="3.500" fill="#fff"/><path d="M458 532l12 4-12 5zM416 538l-10-14M416 540l-14-2" stroke="#f7b52c" stroke-width="4" fill="#f7b52c"/></g></g>`,
     night: () => `<rect width="800" height="600" fill="url(#gNight)"/><g fill="#fff6d3">${times(54, i => `<circle cx="${(i * 197) % 800}" cy="${(i * 83) % 290}" r="${1.4 + i % 4 * .8}"/>`)}</g><circle cx="505" cy="128" r="106" fill="#fff1c9" opacity=".14"/><circle cx="505" cy="128" r="70" fill="#fff1c9"/><circle cx="484" cy="112" r="12" fill="#f0d99b"/><circle cx="526" cy="146" r="17" fill="#f0d99b"/><circle cx="520" cy="96" r="7" fill="#f0d99b"/>
       <g fill="#4a3f96"><path d="M118 210h38l8 290h-54zM206 170h42l9 330h-60z"/><path d="M60 500V356l56-40v40l56-40v40l56-40v40l56-40v184z"/></g><path d="M116 232h42M203 194h47" stroke="#6d62b8" stroke-width="12"/>
       <path d="M0 440Q200 400 420 436T800 420V520H0Z" fill="#3a2f80"/>
