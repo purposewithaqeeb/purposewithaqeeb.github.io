@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Purpose: podcast, blog and short stories</title>
 <meta name="description" content="Purpose is a podcast, a blog and a home for short stories about finding meaning in life, work and faith.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Purpose, by Aqeeb">
+<meta property="og:title" content="Purpose: podcast, blog and short stories">
+<meta property="og:description" content="Pick a question, stay for a story, and leave with an answer of your own.">
+<meta property="og:image" content="https://purposewithaqeeb.github.io/art/desk.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Rokkitt:wght@600;800&display=swap">
 <style>
   /* Colours: light first, dark second. --hue changes with each question. */
@@ -467,8 +473,12 @@
   .script p:last-child { padding-bottom: 1.2rem; }
   .r-in audio, .r-in video { width: 100%; margin-top: 1.25rem; }
   .share { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; padding-block: 1.4rem; border-block: 2px solid var(--rule); }
-  .r-in .share p { flex: 1 1 15rem; margin: 0; font-size: 1.05rem; }
+  .r-in .share > p { flex: 1 1 15rem; margin: 0; font-size: 1.05rem; }
   .share input { flex: 1 1 100%; min-height: 44px; padding: 0.4rem 0.7rem; border: 2px solid var(--rule); background: transparent; font-size: 1rem; }
+  .send { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+  .send b { flex: 1 1 100%; }
+  .r-in .send p { flex: 1 1 100%; max-width: none; margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+  .send p:empty { display: none; }
   .turn { margin-top: 2.5rem; padding: 1.5rem; background: var(--hue); color: #351440; border-radius: 0.35rem; --button: #351440; --button-text: #fff; --ink: #351440; }
   .turn label { display: block; font: 800 1.9rem/1.05 var(--display); }
   .turn textarea { display: block; width: 100%; min-height: 8rem; margin-top: 0.9rem; padding: 0.8rem 0.9rem; border: 2px solid #351440; border-radius: 0.25rem; background: #fff; color: #351440; resize: vertical; }
@@ -508,6 +518,8 @@
   const times = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
   // The address people share. Change it if the site moves.
   const HOME = "https://purposewithaqeeb.github.io/";
+  // Social posts always point to the public site. "?story=" is used because some networks drop the part after "#".
+  const PUBLIC = "https://purposewithaqeeb.github.io/";
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ---------- Drawings, each 800 by 600 with the subject in the middle ---------- */
@@ -746,7 +758,10 @@
     const text = s.el.cloneNode(true);
     text.querySelector("h3").remove();
     box.innerHTML = `<h2 id="r-title" tabindex="-1">${esc(s.title)}</h2><div class="text">${text.innerHTML}</div>
-      <div class="share"><p>I'm Aqeeb. I write about finding meaning in life, work and faith. <a href="#about">More about me</a></p><button class="btn" id="copy-link" type="button"></button></div>
+      <div class="share"><p>I'm Aqeeb. I write about finding meaning in life, work and faith. <a href="#about">More about me</a></p><button class="btn" id="copy-link" type="button"></button>
+        <div class="send" role="group" aria-labelledby="send-title"><b id="send-title">Share with your friends</b>
+          <a class="btn line" id="to-facebook" target="_blank" rel="noopener">Facebook</a><a class="btn line" id="to-linkedin" target="_blank" rel="noopener">LinkedIn</a><button class="btn line" type="button" data-paste="Instagram">Instagram</button><button class="btn line" type="button" data-paste="TikTok">TikTok</button><button class="btn line" id="to-more" type="button" hidden>More apps</button>
+          <p id="send-note" role="status"></p></div></div>
       <div class="turn"><label for="answer">${esc(s.ask || "What's your answer?")}</label><textarea id="answer" placeholder="Write your answer"></textarea><p id="kept" role="status">${canSave ? "Your answer stays in this browser. I can't see it." : NOSAVE}</p></div>
       ${next === s ? "" : `<div class="go">Next question<a href="#${esc(next.slug)}">${esc(next.title)}</a></div>`}`;
     $("r-aloud").hidden = !synth || !window.SpeechSynthesisUtterance || !!box.querySelector("audio, video");
@@ -761,6 +776,21 @@
         const i = document.createElement("input"); i.readOnly = true; i.value = link; i.setAttribute("aria-label", "Link to this story");
         b.replaceWith(i); i.focus(); i.select();
       }
+    };
+    const post = `${PUBLIC}?story=${s.slug}`, note = $("send-note");
+    $("to-facebook").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(post);
+    $("to-linkedin").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(post);
+    // Instagram and TikTok have no share link for websites, so copy the link and offer to open the app.
+    const PASTE = { Instagram: ["https://www.instagram.com/", "paste it in a message or a story link sticker"], TikTok: ["https://www.tiktok.com/", "paste it in a message"] };
+    box.querySelectorAll("[data-paste]").forEach(b => b.onclick = async () => {
+      const app = b.dataset.paste, [url, how] = PASTE[app], go = `<a href="${url}" target="_blank" rel="noopener">Open ${app}</a> and ${how}.`;
+      try { await navigator.clipboard.writeText(post); note.innerHTML = `Link copied. ${go}`; }
+      catch { note.innerHTML = `Copy this link: ${esc(post)} ${go}`; }
+    });
+    $("to-more").hidden = !navigator.share;
+    $("to-more").onclick = async () => {
+      try { await navigator.share({ title: s.title, url: post }); }
+      catch (err) { if (err.name !== "AbortError") note.textContent = "Your browser couldn't open its share menu. Try another button."; }
     };
     if (!reader.open) reader.showModal();
     document.documentElement.style.overflow = "hidden";
@@ -801,6 +831,8 @@
     }
   }
   addEventListener("hashchange", route);
+  const shared = new URLSearchParams(location.search).get("story");
+  if (shared && !location.hash && stories.some(s => s.slug === shared)) try { history.replaceState(null, "", location.pathname + "#" + shared); } catch { location.hash = shared; }
   route();
 }
 </script>
