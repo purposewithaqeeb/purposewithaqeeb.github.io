@@ -5,259 +5,152 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Purpose: podcast, blog and short stories</title>
 <meta name="description" content="Purpose is a podcast, a blog and a home for short stories about finding meaning in life, work and faith.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Rokkitt:wght@600;800&display=swap">
 <style>
-  /* Colours. The light set comes first, then the same names for dark mode. */
+  /* Colours: light first, dark second. --hue changes with each question. */
   :root {
-    color-scheme: light;
-    --page: #ffffff;
-    --ink: #351440;
-    --soft: #6a4a75;
-    --rule: #351440;
-    --hero: #f7b52c;
-    --hero-title: #351440;
-    --hero-text: #351440;
-    --wave: #351440;
-    --panel: #efe6f4;
-    --button: #351440;
-    --button-hover: #4c2459;
-    --button-text: #ffffff;
-    --lines: #f7b52c;
-    --screen: #351440;
-    --foot: #351440;
-    --display: Rockwell, "Rockwell Nova", "Roboto Slab", Georgia, serif;
-    --body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    --edge: clamp(1.25rem, 5vw, 4.5rem);
+    color-scheme: light dark; --hue: #f7b52c;
+    --page: light-dark(#ffffff, #1d0c25); --ink: light-dark(#351440, #f4ecf8); --soft: light-dark(#6a4a75, #cdb8d8);
+    --rule: light-dark(#351440, #7d5f8a); --panel: light-dark(#efe6f4, #2b1135);
+    --button: light-dark(#351440, #f7b52c); --button-text: light-dark(#ffffff, #351440);
+    --display: Rokkitt, Rockwell, "Roboto Slab", Georgia, serif;
+    --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+    --edge: max(1.15rem, 5vw, calc((100vw - 82rem) / 2));
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --page: #1d0c25;
-      --ink: #f4ecf8;
-      --soft: #cdb8d8;
-      --rule: #7d5f8a;
-      --hero: #351440;
-      --hero-title: #f7b52c;
-      --hero-text: #f4ecf8;
-      --wave: #f7b52c;
-      --panel: #2b1135;
-      --button: #f7b52c;
-      --button-hover: #ffc859;
-      --button-text: #351440;
-      --screen: #532a61;
-      --foot: #14071a;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --page: #1d0c25;
-    --ink: #f4ecf8;
-    --soft: #cdb8d8;
-    --rule: #7d5f8a;
-    --hero: #351440;
-    --hero-title: #f7b52c;
-    --hero-text: #f4ecf8;
-    --wave: #f7b52c;
-    --panel: #2b1135;
-    --button: #f7b52c;
-    --button-hover: #ffc859;
-    --button-text: #351440;
-    --screen: #532a61;
-    --foot: #14071a;
-  }
-
-  * { box-sizing: border-box; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
   [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--page);
-    color: var(--ink);
-    font: 1.125rem/1.6 var(--body);
-    overflow-wrap: break-word;
-  }
-  h1, h2, h3, p { margin: 0; }
-  h1, h2, h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 var(--body); overflow-wrap: break-word; overflow-x: clip; }
+  h1, h2, h3, p, ol { margin: 0; padding: 0; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: -0.015em; text-wrap: balance; }
+  h2 { font-size: clamp(2.5rem, 6vw, 4.25rem); }
   a { color: inherit; text-underline-offset: 0.2em; }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  button, textarea, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  svg { display: block; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-  /* Everything you can press is at least 44px tall. */
-  .top a, footer a, .button, .filters button, .next { display: inline-flex; align-items: center; min-height: 44px; }
-
-  /* Top of the page */
-  .hero { background: var(--hero); color: var(--hero-text); overflow: hidden; }
-  .top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0 2rem;
-    padding: 1rem var(--edge);
-  }
-  .name { font: 700 1.6rem/1 var(--display); text-decoration: none; }
-  .top nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-  .hero-text { padding: clamp(2rem, 6vw, 5rem) var(--edge) 2.5rem; }
-  .hero h1 {
-    max-width: 15ch;
-    color: var(--hero-title);
-    font-size: min(clamp(2.9rem, 9.5vw, 7.5rem), 14vw);
-    line-height: 0.98;
-    letter-spacing: -0.025em;
-  }
-  .hero-text p { max-width: 36rem; margin-top: 1.75rem; font-size: 1.25rem; }
-  .button {
-    margin-top: 1.75rem;
-    padding: 0.8rem 1.4rem;
-    border: 0;
-    border-radius: 0.3rem;
-    background: var(--button);
-    color: var(--button-text);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .button:hover { background: var(--button-hover); }
-  .button:focus-visible { outline-color: var(--hero-title); }
-  .hero-wave { display: block; width: 100%; height: clamp(6rem, 16vw, 12rem); }
-  .hero-wave rect { transform-origin: bottom; animation: rise 0.9s cubic-bezier(.2,.8,.2,1) backwards; }
-  @keyframes rise { from { transform: scaleY(0); } }
-
-  /* Episodes and posts */
-  .library { padding: clamp(3.5rem, 8vw, 6.5rem) var(--edge); }
-  .library-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem 2rem;
-    margin-bottom: 2rem;
-  }
-  h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.015em; }
-  .filters { display: flex; flex-wrap: wrap; border: 2px solid var(--rule); border-radius: 0.3rem; }
-  .filters button {
-    flex: 1 1 auto;
-    justify-content: center;
-    padding: 0.4rem 1.1rem;
-    border: 0;
-    background: transparent;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-  .filters button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-  .filters button[aria-pressed="true"] { background: var(--button); color: var(--button-text); text-decoration: none; }
-  .filters button:focus-visible { outline-color: var(--ink); }
-
-  .entry { border-top: 2px solid var(--rule); scroll-margin-top: 0.5rem; }
-  .entry:last-child { border-bottom: 2px solid var(--rule); }
-  .entry summary {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 40rem) minmax(4rem, 1fr) 1.5rem;
-    align-items: center;
-    gap: 0.7rem 2.5rem;
-    padding: 1.6rem 0;
-    cursor: pointer;
-    list-style: none;
-  }
-  .entry summary::-webkit-details-marker { display: none; }
-  /* The arrow points down when a story is closed and up when it is open. */
-  .entry summary::after {
-    content: "";
-    grid-area: 1 / 4;
-    justify-self: center;
-    width: 0.8rem;
-    height: 0.8rem;
-    border: solid currentColor;
-    border-width: 0 3px 3px 0;
-    transform: translateY(-25%) rotate(45deg);
-    transition: transform 0.2s;
-  }
-  .entry[open] summary::after { transform: translateY(25%) rotate(-135deg); }
-  .entry summary:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
-  .mark { grid-area: 1 / 1 / 3 / 2; align-self: start; display: block; width: 100%; height: 3.5rem; }
-  .entry h3 { grid-area: 1 / 2; font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.15; }
-  .kind { grid-area: 1 / 3; color: var(--soft); text-align: right; }
-  .lead { grid-area: 2 / 2; }
-  .entry-body {
-    max-width: 40rem;
-    margin: -0.7rem 0 0 13.5rem;
-    padding-bottom: 1.75rem;
-  }
-  .entry-body p + p { margin-top: 0.9rem; }
-  .entry-body .origin { color: var(--soft); font-size: 1rem; }
-  .next {
-    margin-top: 0.9rem;
-    padding: 0.4rem 0;
-    border: 0;
-    background: none;
-    font-weight: 600;
-    text-align: left;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-  .next:hover { text-decoration-thickness: 3px; }
-  .empty { padding: 1.6rem 0; border-block: 2px solid var(--rule); font-size: 1.25rem; }
-  .empty .button { margin-top: 1rem; font-size: 1.125rem; }
-  .empty .button:focus-visible { outline-color: var(--ink); }
-
-  /* About */
-  .about {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-    gap: 1.5rem 4rem;
-    padding: clamp(3.5rem, 8vw, 6.5rem) var(--edge);
-    background: var(--panel);
-  }
-  .about-text { max-width: 38rem; }
-  .about-text p + p { margin-top: 1rem; }
-  .about-text h3 { margin: 2.25rem 0 0.5rem; font-size: 1.4rem; }
-
-  footer { padding: 1.25rem var(--edge); background: var(--foot); color: #ffffff; }
-
-  @media (max-width: 46rem) {
-    .filters { width: 100%; }
-    .filters button { padding-inline: clamp(0.3rem, 2.4vw, 1.1rem); }
-    .entry summary { grid-template-columns: min(4rem, 18vw) minmax(0, 1fr) min(1.25rem, 6vw); gap: 0.3rem min(1rem, 4vw); padding: 1.4rem 0; }
-    .entry h3 { font-size: min(1.45rem, 7vw); }
-    .mark { height: 100%; min-height: 3rem; max-height: 4.5rem; align-self: center; }
-    .entry summary::after { grid-area: 1 / 3 / 3 / 4; }
-    .kind { grid-area: 2 / 2; text-align: left; font-size: 1rem; }
-    .lead { grid-area: 3 / 1 / 4 / 4; margin-top: 0.6rem; }
-    .entry-body { margin: -0.5rem 0 0; }
-    .about { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (prefers-contrast: more) {
-    :root, :root[data-theme] { --soft: var(--ink); --rule: var(--ink); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .hero-wave rect { animation: none; }
-    .entry summary::after { transition: none; }
-  }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 48px; padding: 0.5rem 1.25rem; border: 2px solid var(--button); border-radius: 0.35rem; background: var(--button); color: var(--button-text); font-weight: 700; text-decoration: none; line-height: 1.2; }
+  .btn.line { background: transparent; color: var(--ink); border-color: currentColor; }
+  .btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .btn:focus-visible { outline-color: var(--ink); }
+  .btn svg, .icon svg { width: 1.1em; height: 1.1em; flex: none; fill: currentColor; }
+  .icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border: 2px solid currentColor; border-radius: 50%; background: transparent; }
+  .icon:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+  .wave { display: flex; align-items: flex-end; gap: 0.28em; }
+  .wave i { flex: 1; height: 100%; background: currentColor; transform-origin: bottom; transition: transform 0.55s cubic-bezier(.3,1.5,.5,1); }
+  @media (prefers-contrast: more) { :root { --soft: var(--ink); --rule: var(--ink); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
+<!-- Shared gradients for the drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gSky" x2="0" y2="1"><stop stop-color="#3f93cf"/><stop offset="1" stop-color="#bfe6f0"/></linearGradient>
+  <linearGradient id="gBall" x2="0" y2="1"><stop stop-color="#fff6e3"/><stop offset="1" stop-color="#e8b98e"/></linearGradient>
+  <radialGradient id="gTable"><stop stop-color="#8d3a58"/><stop offset="1" stop-color="#5a1f49"/></radialGradient>
+  <radialGradient id="gEgg" cx=".38" cy=".32"><stop stop-color="#ffe89a"/><stop offset=".6" stop-color="#f7b52c"/><stop offset="1" stop-color="#dd8413"/></radialGradient>
+  <linearGradient id="gWall" x2="0" y2="1"><stop stop-color="#7155ae"/><stop offset="1" stop-color="#a48ad8"/></linearGradient>
+  <linearGradient id="gGlow" x2="0" y2="1"><stop stop-color="#fff1bd"/><stop offset="1" stop-color="#f7b52c"/></linearGradient>
+  <linearGradient id="gSpill" x2="0" y2="1"><stop stop-color="#ffd772"/><stop offset="1" stop-color="#ffd772" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gEve" x2="0" y2="1"><stop stop-color="#3f9d9b"/><stop offset="1" stop-color="#ffe7ae"/></linearGradient>
+  <linearGradient id="gWood"><stop stop-color="#ffe0a3"/><stop offset="1" stop-color="#c98436"/></linearGradient>
+  <linearGradient id="gNight" x2="0" y2="1"><stop stop-color="#1f1450"/><stop offset="1" stop-color="#6d62b8"/></linearGradient>
+  <linearGradient id="gCup"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#e3bccb"/></linearGradient>
+  <clipPath id="cLeft"><ellipse cx="275" cy="205" rx="195" ry="140"/></clipPath>
+</defs></svg>
 
-<header class="hero">
+<style>
+  .hero { --hero: light-dark(var(--hue), #351440); --hero-title: light-dark(#351440, var(--hue)); --hero-text: light-dark(#351440, #f4ecf8); position: relative; background: var(--hero); color: var(--hero-text); transition: background 0.5s; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); overflow: hidden; }
+  .top { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding: 0.9rem 2rem 0 var(--edge); }
+  .top a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .top nav, footer nav { display: flex; flex-wrap: wrap; gap: 0 1.1rem; font-weight: 600; }
+  .name { font: 800 2rem/1 var(--display); text-decoration: none; letter-spacing: -0.02em; }
+  .hero-text { grid-column: 1; padding: clamp(1.5rem, 3vw, 3rem) 2rem clamp(9rem, 15vw, 13rem) var(--edge); }
+  /* Every question sits invisibly in the same cell, so the page never jumps when the question changes. */
+  .hero h1 { display: grid; align-items: end; color: var(--hero-title); font-size: clamp(3rem, 6.8vw, 6.4rem); line-height: 0.88; letter-spacing: -0.03em; transition: color 0.5s; }
+  .hero h1 > span { grid-area: 1 / 1; }
+  .hero h1 .size { visibility: hidden; }
+  .word { display: inline-block; white-space: nowrap; }
+  .hero-text > p { max-width: 34rem; margin-top: 1.4rem; font-size: 1.15rem; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 1.5rem; }
+  .step { display: flex; gap: 0.6rem; }
+  .hero .btn:focus-visible { outline-color: var(--hero-text); }
+  .art { grid-column: 2; grid-row: 1 / 3; position: relative; }
+  .art svg, .art img { object-fit: cover; position: absolute; inset: 0; width: 100%; height: 100%; animation: arrive 0.6s cubic-bezier(.2,.8,.2,1); }
+  @keyframes arrive { from { transform: scale(1.07); opacity: 0; } }
+  #wave { position: absolute; inset: auto 0 0; height: clamp(6rem, 12vw, 10.5rem); padding-inline: 0.3em; color: var(--hero-title); }
+  /* Bars over the picture take the question's colour so they stand out. */
+  #wave i:nth-child(n+24) { background: var(--hue); }
+  @media (max-width: 52rem) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .top { padding-right: var(--edge); flex-wrap: nowrap; gap: 0.75rem; }
+    .top .name { font-size: 1.7rem; }
+    .top nav { flex-wrap: nowrap; gap: 0 0.85rem; font-size: clamp(0.9rem, 4vw, 1.05rem); }
+    .hero-text { padding: 1.5rem var(--edge) 1.6rem; }
+    .hero h1 { font-size: clamp(2.9rem, 14.5vw, 5.8rem); }
+    #wave { gap: 2px; height: 3.6rem; }
+    #wave i { background: var(--hue); }
+    .art { grid-column: 1; grid-row: auto; height: clamp(20rem, 82vw, 32rem); }
+  }
+</style>
+<header class="hero" id="top">
   <div class="top">
-    <a class="name" href="#">Purpose</a>
-    <nav aria-label="Main">
-      <a href="#library">Listen, watch, read</a>
-      <a href="#about">About</a>
-    </nav>
+    <a class="name" href="#top">Purpose</a>
+    <nav aria-label="Main"><a href="#library">Questions</a><a href="cartoons/">Cartoons</a><a href="#about">About</a></nav>
   </div>
   <div class="hero-text">
-    <h1 id="question">Knocked down. What now?</h1>
+    <h1 id="question"><span>What if your desk could talk?</span></h1>
     <p>I'm Aqeeb. Purpose is my podcast, blog and home for short stories about finding meaning in life, work and faith. Each one starts with a question.</p>
-    <a class="button open-featured" href="#featured">Read my answer</a>
+    <div class="acts">
+      <a class="btn" id="read" href="#desk-talks">Listen to the episode</a>
+      <div class="step">
+      <button class="icon" id="prev" type="button" aria-label="Previous question"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 2l3 3-6 5 6 5-3 3-9-8z"/></svg></button>
+      <button class="icon" id="next" type="button" aria-label="Next question"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2L4 5l6 5-6 5 3 3 9-8z"/></svg></button>
+      </div>
+    </div>
+    <p class="unseen" id="said" role="status"></p>
   </div>
-  <svg class="hero-wave" id="hero-wave" aria-hidden="true" preserveAspectRatio="none"></svg>
+  <div class="art" id="art" aria-hidden="true"></div>
+  <div class="wave" id="wave" aria-hidden="true"></div>
 </header>
 
 <main>
+<style>
+  .library { padding: clamp(3.5rem, 7vw, 6rem) var(--edge); }
+  .library-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.4rem 2rem; margin-bottom: 2rem; }
+  .filters { display: flex; border: 2px solid var(--rule); border-radius: 0.35rem; overflow: hidden; }
+  .filters button { flex: 1 1 auto; min-height: 46px; padding: 0.4rem 1.1rem; border: 0; background: transparent; font-weight: 700; line-height: 1.2; }
+  .filters button:hover { text-decoration: underline; }
+  .filters button[aria-pressed="true"] { background: var(--button); color: var(--button-text); }
+  .filters button:focus-visible { outline-offset: -5px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .card { display: grid; grid-template-rows: 17rem 1fr; background: var(--hue); color: #351440; text-decoration: none; border-radius: 0.35rem; overflow: hidden; }
+  .card .pic { overflow: hidden; position: relative; }
+  .card .pic svg, .card .pic img { object-fit: cover; position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
+  .card:hover .pic > * { transform: scale(1.05); }
+  .card:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+  .card:focus-visible { outline-color: var(--ink); }
+  .card .words { display: flex; flex-direction: column; padding: 1.35rem 1.4rem 1.2rem; }
+  .card h3 { font-size: 2.15rem; }
+  .card p { margin-top: 0.7rem; }
+  .card .foot { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-top: auto; padding-top: 1.1rem; font-size: 0.94rem; font-weight: 600; }
+  @media (min-width: 64.01rem) {
+    .card.wide { grid-column: span 2; grid-template: 1fr / 1.15fr 1fr; min-height: 25rem; }
+    .card.wide h3 { font-size: clamp(2.6rem, 4vw, 3.9rem); }
+    .card.wide .words { padding: 1.9rem 1.8rem 1.4rem; }
+    .card.wide p { font-size: 1.3rem; line-height: 1.45; }
+    .card.full { grid-column: 1 / -1; }
+  }
+  @media (max-width: 64rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) { .grid { grid-template-columns: minmax(0, 1fr); } .card { grid-template-rows: 12.5rem 1fr; } .filters { width: 100%; } .filters button { padding-inline: 0.35rem; font-size: 0.97rem; } }
+</style>
   <section class="library" id="library" aria-labelledby="library-title">
     <div class="library-head">
-      <h2 id="library-title">Listen, watch, read</h2>
+      <h2 id="library-title">Pick a question</h2>
+      <!-- Shown by itself as soon as there is more than one kind of writing below. -->
       <div class="filters" role="group" aria-label="Choose what to show">
         <button type="button" data-show="all" aria-pressed="true">All</button>
         <button type="button" data-show="podcast" aria-pressed="false">Podcast</button>
@@ -265,225 +158,512 @@
         <button type="button" data-show="story" aria-pressed="false">Short stories</button>
       </div>
     </div>
-
-    <!-- To add something new, copy one <details> block and change its text.
-         The "lead" line is always visible. The rest appears when someone opens the story.
-         data-kind is "podcast", "blog" or "story" and sets which button shows it.
-         data-medium is "audio", "video" or "text" and sets the picture beside the title. -->
-    <div id="entries">
-      <details class="entry" data-kind="blog" data-medium="text" id="featured">
-        <summary>
-          <svg class="mark" aria-hidden="true"></svg>
-          <h3>Knocked down. What now?</h3>
-          <span class="lead">Fifty kilos. That's about what I weighed when I turned up for my first rugby practice.</span>
-          <span class="kind">Blog</span>
-        </summary>
-        <div class="entry-body">
-          <p>New players had to hold the tackle bags. I hid my face behind mine, shut my eyes and hoped. Eighty kilos came running.</p>
-          <p>Then there was only sky. My chin was bleeding, and I was sent off the field. Many of the others laughed. A few cheered me on.</p>
-          <p>I had two choices: walk away or walk back. I walked back. I never reached the top level, but the player who flattened me that day became my training partner for two years.</p>
-          <p>Fear had been knocking me down long before anyone on that field did. That was the first time I got up and went looking for it.</p>
-          <p class="origin">From <a href="https://aqeebimtiaz.medium.com/learn-the-art-of-discipline-through-sports-part-1-e108f57d4360">my December 2018 post on Medium</a></p>
-        </div>
-      </details>
-
-      <details class="entry" data-kind="blog" data-medium="text">
-        <summary>
-          <svg class="mark" aria-hidden="true"></svg>
-          <h3>What did your friends see first?</h3>
-          <span class="lead">At my school in Sri Lanka, friends came from four faiths. Ten of us would fight over one rice parcel, mostly for the golden egg.</span>
-          <span class="kind">Blog</span>
-        </summary>
-        <div class="entry-body">
-          <p>We turned up at each other's religious services, often when there was a maths lesson to miss. Sometimes even the teachers weren't sure who belonged where.</p>
-          <p>My lunch often didn't survive morning assembly. I was angry about the food and secretly happy about the reason: to them, I was one of their own.</p>
-          <p>I wrote about this in April 2019, when fear and hatred were pulling people apart. At school, we had learned to see the heart first.</p>
-          <p class="origin">From a post I wrote in April 2019</p>
-        </div>
-      </details>
-
-      <details class="entry" data-kind="blog" data-medium="text">
-        <summary>
-          <svg class="mark" aria-hidden="true"></svg>
-          <h3>What if you can't quit yet?</h3>
-          <span class="lead">There was a time when I worked in sales and wanted something different. I also had bills to pay, so walking out wasn't an option.</span>
-          <span class="kind">Blog</span>
-        </summary>
-        <div class="entry-body">
-          <p>I looked for a side door instead. I studied for a trainer qualification and joined a Toastmasters club. Before long I was training people and speaking in public.</p>
-          <p>Today I work in sales again, with both of those skills behind me.</p>
-          <p>If you can't make the leap yet, learn one thing where you stand. You never know which door it will open.</p>
-          <p class="origin">From <a href="https://aqeebimtiaz.medium.com/create-your-purpose-quadrants-of-potentials-9c24c7c38664">my August 2022 post on Medium</a>, which draws on Jay Shetty's book Think Like a Monk</p>
-        </div>
-      </details>
-
-      <details class="entry" data-kind="blog" data-medium="text">
-        <summary>
-          <svg class="mark" aria-hidden="true"></svg>
-          <h3>Does a slow start matter?</h3>
-          <span class="lead">Imagine your life is 50 overs of cricket.</span>
-          <span class="kind">Blog</span>
-        </summary>
-        <div class="entry-body">
-          <p>At the 2019 World Cup, Sri Lanka came out swinging, then lost wickets in the middle. New Zealand began so quietly you could have looked away, and kept building. England started well and kept their heads.</p>
-          <p>You've probably met all three. The star everyone talks about at fifteen. The quiet one nobody notices until they're flying. The one with a gift who also does the work.</p>
-          <p>Nobody wins it in the first over. The innings is made in the middle, in the years of responsibility, sacrifice and learning. If your start was slow, keep batting.</p>
-          <p class="origin">From <a href="https://aqeebimtiaz.medium.com/cycle-of-life-from-the-game-of-cricket-6f02996d3643">my July 2019 post on Medium</a></p>
-        </div>
-      </details>
-
-      <details class="entry" data-kind="blog" data-medium="text">
-        <summary>
-          <svg class="mark" aria-hidden="true"></svg>
-          <h3>What does winning an argument cost?</h3>
-          <span class="lead">You're arguing with your best friend. Ten minutes ago it was about the problem. Now it's about who wins.</span>
-          <span class="kind">Blog</span>
-        </summary>
-        <div class="entry-body">
-          <p>That's ego talking. It promises you peace as soon as everything goes your way. It never mentions what happens if it doesn't.</p>
-          <p>Ego dresses well, too. It turns up in your good habits: the food you eat, the way you travel, the exercise you do. The moment they make you feel better than someone else, it has you.</p>
-          <p>So say sorry first. It takes strength to lose an argument and keep a friend.</p>
-          <p class="origin">From <a href="https://aqeebimtiaz.medium.com/the-mystery-of-e-in-ego-and-the-beauty-to-let-go-9d34c527fa56">my December 2018 post on Medium</a></p>
-        </div>
-      </details>
-
-      <details class="entry" data-kind="blog" data-medium="text">
-        <summary>
-          <svg class="mark" aria-hidden="true"></svg>
-          <h3>What matters when everything stops?</h3>
-          <span class="lead">In April 2020 the world shut its doors. Factories stopped. The air cleared. Rich or poor, we stayed home.</span>
-          <span class="kind">Blog</span>
-        </summary>
-        <div class="entry-body">
-          <p>In the quiet, the price tags changed. A nurse was worth more than a football star. A farmer was worth more than an entertainer. Family was worth more than money.</p>
-          <p>I went back to Buddhist, Christian, Muslim and Hindu teachings and heard the same advice in four voices: want less, stay humble, and look after each other and the planet we share.</p>
-          <p>The doors are open again. Do you remember the new prices?</p>
-          <p class="origin">From <a href="https://aqeebimtiaz.medium.com/reality-check-to-life-during-a-global-crisis-covid-19-e21d8b0beb74">my April 2020 post on Medium</a></p>
-        </div>
-      </details>
-    </div>
-    <div class="empty" id="empty" hidden>
-      <p id="empty-text"></p>
-      <button class="button" id="show-blog" type="button">Show the blog</button>
-    </div>
+    <div class="grid" id="grid"></div>
     <p class="unseen" id="status" role="status"></p>
   </section>
 
+<style>
+  .notebook { padding: clamp(3rem, 6vw, 5rem) var(--edge); background: light-dark(#351440, #532a61); color: #fff; --button: #f7b52c; --button-text: #351440; --ink: #fff; }
+  .notebook .library-head { margin-bottom: 1.5rem; }
+  .notebook ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 2.5rem; }
+  .notebook li { border-top: 2px solid #a582b3; padding-top: 0.9rem; }
+  .notebook a { font: 800 1.5rem/1.1 var(--display); }
+  .notebook li button { min-height: 44px; margin-top: 0.3rem; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+  .notebook li p { margin-top: 0.5rem; white-space: pre-wrap; }
+</style>
+  <!-- Appears once a visitor has written an answer. It is kept only in their own browser. -->
+  <section class="notebook" id="notebook" aria-labelledby="nb-title" hidden>
+    <div class="library-head">
+      <div><h2 id="nb-title">Your answers</h2><p>Kept in this browser. Only someone using it can see them.</p></div>
+      <button class="btn" id="copy-all" type="button">Copy my answers</button>
+    </div>
+    <ul id="nb-list"></ul>
+  </section>
+
+<style>
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.5rem 4rem; align-items: start; padding: clamp(3.5rem, 7vw, 6rem) var(--edge); background: light-dark(#f7b52c, #351440); }
+  .about h2 { font-size: clamp(3.4rem, 9vw, 7rem); line-height: 0.88; color: light-dark(#351440, #f7b52c); }
+  .about p { max-width: 38rem; font-size: 1.15rem; }
+  .about p + p { margin-top: 1.1rem; }
+  .about p:first-child { font: 800 clamp(1.8rem, 3.4vw, 2.6rem)/1.08 var(--display); text-wrap: balance; }
+  .about .btn { margin-top: 1.7rem; }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; padding: 1.5rem var(--edge); background: light-dark(#351440, #14071a); color: #fff; }
+  @media (max-width: 52rem) { .about { grid-template-columns: minmax(0, 1fr); } }
+</style>
   <section class="about" id="about" aria-labelledby="about-title">
     <h2 id="about-title">I'm Aqeeb</h2>
-    <div class="about-text">
+    <div>
       <p>I went to school in Sri Lanka, where friends of four faiths fought over the same lunch.</p>
-      <p>I was also the kid who stayed away from things I wanted to try, because I was afraid of losing and being rejected. Then I turned up for rugby practice, and on the first day a player much bigger than me knocked me to the ground. <a class="open-featured" href="#featured">What I did next</a> changed how I deal with fear.</p>
+      <p>I was also the kid who stayed away from things I wanted to try, because I was afraid of losing and being rejected. Then I turned up for rugby practice, and on the first day a player much bigger than me knocked me to the ground. <a href="#knocked-down">What I did next</a> changed how I deal with fear.</p>
       <p>Later I found my way from sales into training and public speaking. Purpose is where I share what I'm still learning, in my own voice.</p>
-      <h3>Where to find me</h3>
-      <p>You can read my earlier posts <a href="https://aqeebimtiaz.medium.com/">on Medium</a>. Links to the podcast and videos will appear here.</p>
+      <a class="btn" href="https://aqeebimtiaz.medium.com/">Read my earlier posts on Medium</a>
     </div>
   </section>
 </main>
+<footer><a class="name" href="#top">Purpose</a><nav aria-label="Footer"><a href="#library">Questions</a><a href="cartoons/">Cartoons</a><a href="#about">About</a><a href="#top">Back to the top</a></nav></footer>
 
-<footer><a href="#">Back to the top</a></footer>
+<!-- THE WRITING
+     To add something new, copy one <article> and change its text.
+     The first one opens the page at the top, so it comes last in the list.
+     data-slug  the end of its link, such as #my-new-post (letters, digits and hyphens)
+     data-kind  "podcast", "blog" or "story": sets which button shows it
+     data-art   a drawing from the script below. Leave it out and the title's sound wave becomes the picture.
+     data-pic   or a picture file, such as art/desk.jpg, in place of a drawing
+     data-hue   its colour (keep it light enough for dark text)
+     data-date  shown on its card
+     data-ask   the question put to the reader at the end
+     For an episode, put <audio controls src="episode-1.mp3"></audio> or a <video> in the body. -->
+<div id="writing" hidden>
+  <article data-slug="desk-talks" data-kind="podcast" data-date="Episode 1, 4 minutes" data-pic="art/desk.jpg" data-hue="#f7b52c" data-ask="What would your desk say about you?">
+    <h3>What if your desk could talk?</h3>
+    <p class="lead">Eleven years, four dying plants and six bosses. I waited until everyone had gone home, and gave the desk a microphone.</p>
+    <audio controls preload="metadata" src="episode-1.mp3" aria-label="Episode 1: What if your desk could talk?"></audio>
+    <p>An audio story about power, silence and favourites at work, told by the one who never leaves the office.</p>
+    <p class="big">It was never the furniture.</p>
+    <details class="script"><summary>Read the episode</summary>
+      <p><strong>Aqeeb:</strong> This is Purpose, and I'm Aqeeb. Every episode starts with a question. Today's is this. What if your desk could talk? I wrote an essay called Behind the Desk, about power, silence and favourites at work. Then I started wondering who sees all of it. So I waited until everyone had gone home. And I put a microphone in front of the one who never leaves.</p>
+      <p><strong>The desk:</strong> Is it on? Oh. Good evening. I'm a desk. Third floor, by the window. Eleven years in this office. I have held nine laptops, four dying plants, and six bosses. Nobody ever asks the desk. That's a mistake. I'm in every meeting. The first one shouted.</p>
+      <p><strong>First boss:</strong> If you can't handle pressure, this place is not for you!</p>
+      <p><strong>The desk:</strong> He thumped me when he said it. I still have the dent. People went quiet when he walked past. He thought that was respect. The second never shouted. He had two voices. One for the room.</p>
+      <p><strong>Second boss:</strong> We win as a team!</p>
+      <p><strong>The desk:</strong> And one for the corridor.</p>
+      <p><strong>Second boss, quietly:</strong> Keep my name out of it.</p>
+      <p><strong>The desk:</strong> The third had a favourite. Dev. Better projects, softer deadlines, the good chair. Lucky Dev, you'd think. But I'm a desk. I see what hands do underneath. His shook. Being chosen can be a cage, too. And then there was Nimal, by the printer. In before the cleaners left. His work was always finished. His name was always forgotten. One Thursday they cut a cake for Dev's promotion. Nimal clapped. He clapped the longest. Then at five o'clock exactly, he switched off his lamp. He had never done that before. Nobody noticed. I noticed. The company thinks it lost him the day he resigned. No. It lost him that Thursday. The fourth boss never raised his voice, and never put anything in writing. He just left people out. A meeting you weren't told about. A little pause, after your name. One by one, the chairs around me went empty. I don't make jokes about the fifth. He sent messages at night. To a young woman who had come here to work. And he always ended them the same way.</p>
+      <p><strong>Fifth boss:</strong> Don't tell the others.</p>
+      <p><strong>The desk:</strong> Well. When somebody says, don't tell the others, that is usually when the others should know. She kept every message. She told one person. Then that person stood beside her while she told the next. I would like to say it was easy. It was not. But she came in through the front door with her head up. And he was the one looking at the floor. Then came the sixth. On her first morning, she did something very strange. She carried her chair round to the other side of me. The visitors' side. She sat down next to the newest person in the building, and said,</p>
+      <p><strong>Sixth boss:</strong> What would you fix first?</p>
+      <p><strong>The desk:</strong> And then she stopped talking. Eleven years. I had never heard that sound in there before. A boss, listening. Same desk. Same chair. Same window. So you see, it was never the furniture.</p>
+      <p><strong>Aqeeb:</strong> In my essay, I give leaders one question to ask themselves. Would I be proud if my child worked under a leader like me? Here's one for the rest of us. If your desk could talk, what would it say about you? This story is fiction, based on my essay, Behind the Desk. The characters are computer voices, and so is mine. It's a copy of my real voice, made with my permission. If someone at work makes you feel unsafe, keep a record, and tell someone you trust. It is not your fault. This is Purpose.</p>
+    </details>
+    <p class="origin">Fiction. The cast are computer voices, and the host is a computer copy of my own voice, made with my permission. Based on <a href="https://aqee.substack.com/p/behind-the-desk">my June 2026 essay on Substack</a>. <a href="cartoons/#desk">Watch the cartoon</a></p>
+  </article>
+  <article data-slug="stairs" data-kind="story" data-date="December 2026" data-pic="art/stairs.jpg" data-hue="#f58d70" data-ask="Who do you know who takes the stairs?">
+    <h3>Who takes the stairs?</h3>
+    <p class="lead">Nimal takes the stairs. Not for his health. The lift is always full by the time he gets there.</p>
+    <p>He comes in before the cleaners leave. They nod at each other, the only people who know what the floor looks like when it's clean.</p>
+    <p>Nimal's work is always finished. It is so reliably finished that people forget somebody does it.</p>
+    <p>Dev takes the lift. The boss holds the door for him. Somewhere between the ground floor and the fifth they talk about cricket, the weekend, a project nobody has announced. The doors open and Dev steps out with an opportunity. He thinks it was a conversation.</p>
+    <p>On Thursday there is cake. Well done, Dev. Nimal wrote part of the report that earned it. He knows which pages.</p>
+    <p>Everyone claps. Then everyone stops, and Nimal is still going, one second, two seconds, because when he stops he will have to do something else with his face.</p>
+    <p class="big">He clapped the longest.</p>
+    <p>At five o'clock he switches off his lamp. In six years he has never left at five o'clock. The car park is full of light. He stands in it for a while, like a man who has found a new room in his own house.</p>
+    <p>Nothing else happens. That's the trouble. He still says good morning. He still meets his deadlines. He only stops saying "we could try".</p>
+    <p>Four months later there is a letter on the boss's desk, and everybody is shocked. He never said anything! In the exit interview they ask him when he first thought about leaving.</p>
+    <p>Nimal thinks about it.</p>
+    <p>"What day was the cake?" he says.</p>
+    <p class="origin">Fiction, from the world of <a href="https://aqee.substack.com/p/behind-the-desk">my essay Behind the Desk</a>. <a href="cartoons/#stairs">Watch the cartoon</a></p>
+  </article>
+  <article data-slug="nine-forty-eight" data-kind="story" data-date="December 2026" data-pic="art/night.jpg" data-hue="#bda6ea" data-ask="Who would you pull your chair over for?">
+    <h3>Who's awake at 9:48?</h3>
+    <p class="lead">At 9:48 p.m. her phone lights up. "Still awake?" It's her manager.</p>
+    <p>She looks at it the way you look at a spider. If neither of you moves, perhaps nothing has happened.</p>
+    <p>"You looked nice today."</p>
+    <p>She had worn the green shirt. She has loved that shirt for two years. By morning it is at the back of the drawer, and it has done nothing wrong.</p>
+    <p>At work she becomes good at geography. Which chair is nearest the door. Which corridor has people in it. Who is already in the meeting room. She laughs at half volume. Nobody notices how much work this is, because her other work is still on time.</p>
+    <p>A week later: "Don't tell the others."</p>
+    <p>She reads it four times. The fourth time, it stops being an order and becomes information.</p>
+    <p class="big">It only works if she's quiet.</p>
+    <p>She doesn't feel brave. People will call it that afterwards. She feels sick, and she takes a screenshot.</p>
+    <p>Then she tells Priya, two desks away. Priya doesn't say "are you sure?" She doesn't say "he's always been nice to me". She pulls her chair over and says, "Show me." And then, "Do you want me to come with you?"</p>
+    <p>It takes longer than it should. There are forms. There are people who study the carpet. But there are two chairs on her side of the table, and by the end of the month there are five.</p>
+    <p>One night at 9:48 her phone lights up. She watches it for a second. It's Priya. "We're with you. Also, did you eat?"</p>
+    <p>In the morning she wears the green shirt.</p>
+    <p class="origin">Fiction, from the world of <a href="https://aqee.substack.com/p/behind-the-desk">my essay Behind the Desk</a>. If this is happening to you, it isn't your fault. Keep the messages and tell someone you trust. <a href="cartoons/#night">Watch the cartoon</a></p>
+  </article>
+  <article data-slug="behind-the-desk" data-kind="blog" data-date="June 2026" data-pic="art/bosses.jpg" data-hue="#83cbc0" data-ask="Are you silent because you are wise, or because you are afraid?">
+    <h3>Who's really behind the desk?</h3>
+    <p class="lead">Some offices run on work. Others run on power.</p>
+    <p>From the outside they look the same. There are values on the wall and smiling people on the website. The truth is told quietly, in private, between colleagues who trust each other.</p>
+    <p>We learn what a leader is long before our first job, from parents, then teachers. So we know a good one when we meet one. They leave us more confident than they found us. A bad one can take that confidence away without raising their voice.</p>
+    <p>The workload is rarely the most dangerous thing in an office. It's the person behind the desk: the one who shouts, the one with two faces, the one with a favourite, the one who quietly shuts you out, the one who crosses a line and asks you to keep it secret. And sometimes, thankfully, the one who protects the team and rewards honest work.</p>
+    <p>So here is a question for anyone with a title.</p>
+    <p class="big">Would I be proud if my child worked under a leader like me?</p>
+    <p>Behind every desk is a choice, to build people or to break them. One day you'll leave that chair. The people you led will know whether they grew under you, or only survived you.</p>
+    <p class="origin">A short version of <a href="https://aqee.substack.com/p/behind-the-desk">my June 2026 essay on Substack</a></p>
+  </article>
+  <article data-slug="knocked-down" data-kind="blog" data-date="December 2018" data-art="rugby" data-hue="#f7b52c" data-ask="What knocked you down, and what did you do next?">
+    <h3>Knocked down. What now?</h3>
+    <p class="lead">Fifty kilos. That's about what I weighed when I turned up for my first rugby practice.</p>
+    <p>New players had to hold the tackle bags. I hid my face behind mine, shut my eyes and hoped. Eighty kilos came running.</p>
+    <p>Then there was only sky. My chin was bleeding, and I was sent off the field. Many of the others laughed. A few cheered me on.</p>
+    <p class="big">I had two choices: walk away or walk back.</p>
+    <p>I walked back. I never reached the top level, but the player who flattened me that day became my training partner for two years.</p>
+    <p>Fear had been knocking me down long before anyone on that field did. That was the first time I got up and went looking for it.</p>
+    <p class="origin">From <a href="https://aqeebimtiaz.medium.com/learn-the-art-of-discipline-through-sports-part-1-e108f57d4360">my December 2018 post on Medium</a></p>
+  </article>
+  <article data-slug="friends" data-kind="blog" data-date="April 2019" data-art="lunch" data-hue="#f58d70" data-ask="Who saw your heart first?">
+    <h3>What did your friends see first?</h3>
+    <p class="lead">At my school in Sri Lanka, friends came from four faiths. Ten of us would fight over one rice parcel, mostly for the golden egg.</p>
+    <p>We turned up at each other's religious services, often when there was a maths lesson to miss. Sometimes even the teachers weren't sure who belonged where.</p>
+    <p>My lunch often didn't survive morning assembly. I was angry about the food and secretly happy about the reason: to them, I was one of their own.</p>
+    <p>I wrote about this in April 2019, when fear and hatred were pulling people apart.</p>
+    <p class="big">At school, we had learned to see the heart first.</p>
+    <p class="origin">From a post I wrote in April 2019</p>
+  </article>
+  <article data-slug="cant-quit" data-kind="blog" data-date="August 2022" data-art="door" data-hue="#bda6ea" data-ask="What one thing could you learn where you stand?">
+    <h3>What if you can't quit yet?</h3>
+    <p class="lead">There was a time when I worked in sales and wanted something different. I also had bills to pay, so walking out wasn't an option.</p>
+    <p>I looked for a side door instead. I studied for a trainer qualification and joined a Toastmasters club. Before long I was training people and speaking in public.</p>
+    <p>Today I work in sales again, with both of those skills behind me.</p>
+    <p class="big">If you can't make the leap yet, learn one thing where you stand.</p>
+    <p>You never know which door it will open.</p>
+    <p class="origin">From <a href="https://aqeebimtiaz.medium.com/create-your-purpose-quadrants-of-potentials-9c24c7c38664">my August 2022 post on Medium</a>, which draws on Jay Shetty's book Think Like a Monk</p>
+  </article>
+  <article data-slug="slow-start" data-kind="blog" data-date="July 2019" data-art="cricket" data-hue="#83cbc0" data-ask="What are you building in your middle overs?">
+    <h3>Does a slow start matter?</h3>
+    <p class="lead">Imagine your life is 50 overs of cricket.</p>
+    <p>At the 2019 World Cup, Sri Lanka came out swinging, then lost wickets in the middle. New Zealand began so quietly you could have looked away, and kept building. England started well and kept their heads.</p>
+    <p>You've probably met all three. The star everyone talks about at fifteen. The quiet one nobody notices until they're flying. The one with a gift who also does the work.</p>
+    <p class="big">Nobody wins it in the first over.</p>
+    <p>The innings is made in the middle, in the years of responsibility, sacrifice and learning. If your start was slow, keep batting.</p>
+    <p class="origin">From <a href="https://aqeebimtiaz.medium.com/cycle-of-life-from-the-game-of-cricket-6f02996d3643">my July 2019 post on Medium</a></p>
+  </article>
+  <article data-slug="winning" data-kind="blog" data-date="December 2018" data-art="argue" data-hue="#f5a3bb" data-ask="Who could you say sorry to first?">
+    <h3>What does winning an argument cost?</h3>
+    <p class="lead">You're arguing with your best friend. Ten minutes ago it was about the problem. Now it's about who wins.</p>
+    <p>That's ego talking. It promises you peace as soon as everything goes your way. It never mentions what happens if it doesn't.</p>
+    <p>Ego dresses well, too. It turns up in your good habits: the food you eat, the way you travel, the exercise you do. The moment they make you feel better than someone else, it has you.</p>
+    <p>So say sorry first.</p>
+    <p class="big">It takes strength to lose an argument and keep a friend.</p>
+    <p class="origin">From <a href="https://aqeebimtiaz.medium.com/the-mystery-of-e-in-ego-and-the-beauty-to-let-go-9d34c527fa56">my December 2018 post on Medium</a></p>
+  </article>
+  <article data-slug="everything-stops" data-kind="blog" data-date="April 2020" data-art="night" data-hue="#a9b8f0" data-ask="What was worth more to you then, and is it still?">
+    <h3>What matters when everything stops?</h3>
+    <p class="lead">In April 2020 the world shut its doors. Factories stopped. The air cleared. Rich or poor, we stayed home.</p>
+    <p>In the quiet, the price tags changed. A nurse was worth more than a football star. A farmer was worth more than an entertainer. Family was worth more than money.</p>
+    <p>I went back to Buddhist, Christian, Muslim and Hindu teachings and heard the same advice in four voices: want less, stay humble, and look after each other and the planet we share.</p>
+    <p class="big">The doors are open again. Do you remember the new prices?</p>
+    <p class="origin">From <a href="https://aqeebimtiaz.medium.com/reality-check-to-life-during-a-global-crisis-covid-19-e21d8b0beb74">my April 2020 post on Medium</a></p>
+  </article>
+</div>
+
+<style>
+  dialog { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--page); color: var(--ink); }
+  dialog[open] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.25fr); }
+  dialog::backdrop { background: #1d0c25; }
+  #r-art { position: relative; background: var(--hue); }
+  #r-art svg, #r-art img { object-fit: cover; position: absolute; inset: 0; width: 100%; height: 100%; }
+  #r-scroll { overflow-y: auto; overscroll-behavior: contain; }
+  .r-bar .name { margin-right: auto; font-size: 1.45rem; display: inline-flex; align-items: center; min-height: 48px; }
+  .r-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem clamp(1.15rem, 5vw, 4rem); background: var(--page); }
+  .r-in { max-width: 48rem; padding: 1rem clamp(1.15rem, 5vw, 4rem) 3.5rem; }
+  .r-in h2 { font-size: clamp(2.9rem, 6vw, 5rem); line-height: 0.92; outline: 0; }
+  .r-in p { margin-top: 1.15rem; font-size: 1.2rem; max-width: 36rem; }
+  .r-in .lead { font-size: 1.42rem; line-height: 1.45; font-weight: 600; }
+  .r-in .big { margin-block: 2rem 1.75rem; font: 800 clamp(2rem, 4.2vw, 3rem)/1.02 var(--display); letter-spacing: -0.015em; text-wrap: balance; color: light-dark(#351440, var(--hue)); }
+  .r-in .origin { color: var(--soft); font-size: 1rem; }
+  .r-in .now { background: color-mix(in srgb, var(--hue) 40%, transparent); box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--hue) 40%, transparent); }
+  .script { margin-top: 1.5rem; border-block: 2px solid var(--rule); }
+  .script summary { display: flex; align-items: center; min-height: 52px; font-weight: 700; cursor: pointer; }
+  .script summary::before { content: "+"; width: 1.4rem; font-size: 1.4rem; }
+  .script[open] summary::before { content: "\2212"; }
+  .r-in .script p { font-size: 1.08rem; }
+  .script p:last-child { padding-bottom: 1.2rem; }
+  .r-in audio, .r-in video { width: 100%; margin-top: 1.25rem; }
+  .share { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; padding-block: 1.4rem; border-block: 2px solid var(--rule); }
+  .r-in .share p { flex: 1 1 15rem; margin: 0; font-size: 1.05rem; }
+  .share input { flex: 1 1 100%; min-height: 44px; padding: 0.4rem 0.7rem; border: 2px solid var(--rule); background: transparent; font-size: 1rem; }
+  .turn { margin-top: 2.5rem; padding: 1.5rem; background: var(--hue); color: #351440; border-radius: 0.35rem; --button: #351440; --button-text: #fff; --ink: #351440; }
+  .turn label { display: block; font: 800 1.9rem/1.05 var(--display); }
+  .turn textarea { display: block; width: 100%; min-height: 8rem; margin-top: 0.9rem; padding: 0.8rem 0.9rem; border: 2px solid #351440; border-radius: 0.25rem; background: #fff; color: #351440; resize: vertical; }
+  .turn p { margin: 0.7rem 0 0; font-size: 1rem; }
+  .r-in .go { margin-top: 2.5rem; }
+  .go a { display: block; font: 800 clamp(1.7rem, 3.5vw, 2.4rem)/1.05 var(--display); padding-block: 0.4rem; text-decoration-thickness: 3px; }
+  /* The title's sound wave fills as you read, like the bar on a podcast player. */
+  #r-wave { grid-column: 1 / -1; height: 1.9rem; padding: 0.35rem 0.4rem 0; gap: 0.2em; background: light-dark(#351440, #14071a); color: #80608d; }
+  #r-wave i { transition: background 0.2s; }
+  #r-wave i.in { background: var(--hue); }
+  @media (max-width: 52rem) {
+    dialog[open] { display: block; overflow: hidden; }
+    #r-scroll { height: calc(100% - 1.9rem); }
+    #r-art { height: min(30vh, 62vw); }
+  }
+  .r-bar .name, .r-bar .btn { white-space: nowrap; }
+  @media (max-width: 30rem) { .r-bar { gap: 0.5rem; } .r-bar .name { font-size: 1.15rem; } .r-bar .btn { padding-inline: 0.8rem; } }
+  @media (max-height: 32rem) { .r-bar { position: static; } #r-wave { height: 0.8rem; padding-top: 0.15rem; } #r-scroll { max-height: calc(100vh - 0.8rem); } }
+</style>
+<dialog id="reader" aria-labelledby="r-title">
+  <div id="r-art" aria-hidden="true"></div>
+  <div id="r-scroll">
+    <div class="r-bar">
+      <a class="name" href="#top">Purpose, by Aqeeb</a>
+      <button class="btn line" id="r-aloud" type="button" aria-pressed="false">Read aloud</button>
+      <button class="icon" id="r-close" type="button" aria-label="Close and see all questions"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 2L10 7.5 15.500 2 18 4.500 12.500 10 18 15.500 15.500 18 10 12.500 4.500 18 2 15.500 7.500 10 2 4.500z"/></svg></button>
+    </div>
+    <div class="r-in" id="r-in"></div>
+  </div>
+  <div class="wave" id="r-wave" aria-hidden="true"></div>
+</dialog>
 
 <script>
-  const NS = "http://www.w3.org/2000/svg";
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const times = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+  // The address people share. Change it if the site moves.
+  const HOME = "https://purposewithaqeeb.github.io/";
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-  // The fill is a colour name from the top of the page, so drawings follow light and dark mode.
-  function addShape(svg, tag, fill, attributes) {
-    const shape = document.createElementNS(NS, tag);
-    for (const [key, value] of Object.entries(attributes)) shape.setAttribute(key, value);
-    shape.style.fill = `var(${fill})`;
-    svg.append(shape);
-    return shape;
-  }
+  /* ---------- Drawings, each 800 by 600 with the subject in the middle ---------- */
+  const cloud = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" fill="#fff3dc" d="M0 60a34 34 0 0 1 8-66a52 52 0 0 1 98-18a42 42 0 0 1 66 26a30 30 0 0 1 4 58z"/>`;
+  // A player leaning over you: x and y place his head, which always points to the middle; mood is 0 worried, 1 laughing, 2 cheering.
+  const player = (x, y, k, tone, hair, shirt, hoop, mood) => `<g transform="translate(${x} ${y}) rotate(${(Math.atan2(y - 285, x - 400) * 180 / Math.PI - 90).toFixed(0)}) scale(${k})">
+    <path d="M-190 380Q-185 118-70 92H70Q185 118 190 380Z" fill="${shirt}"/><path d="M-174 190Q0 150 174 190L182 238Q0 198-182 238ZM-187 290Q0 250 187 290L190 340Q0 300-190 340Z" fill="${hoop}"/><path d="M-52 92L0 142L52 92Z" fill="#fffaf0"/>
+    <path d="M-34 50H34V96L0 122L-34 96Z" fill="${tone}"/><path d="M-34 66Q0 92 34 66V80Q0 108-34 80Z" fill="#351440" opacity=".28"/>
+    <circle cx="-73" cy="4" r="16" fill="${tone}"/><circle cx="73" cy="4" r="16" fill="${tone}"/><path d="M-72-20Q-72-86 0-86T72-20Q74 40 38 68Q0 92-38 68Q-74 40-72-20Z" fill="${tone}"/><path d="M30-80Q72-72 72-20Q74 40 38 68Q20 80 0 80Q50 40 44-20Z" fill="#351440" opacity=".14"/>
+    <path d="M-77-8Q-88-104 0-106T77-8Q66-52 40-56Q0-44-40-58Q-66-50-77-8Z" fill="${hair}"/>
+    ${mood === 1 ? `<path d="M-46-8Q-32-24-18-8M18-8Q32-24 46-8" stroke="#351440" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-36 26H36Q32 64 0 64T-36 26Z" fill="#5a1626"/><path d="M-33 26H33L30 38H-30Z" fill="#fffaf0"/>`
+      : mood === 2 ? `<circle cx="-31" cy="-8" r="9" fill="#351440"/><circle cx="31" cy="-8" r="9" fill="#351440"/><path d="M-46-30Q-31-40-18-31M18-31Q31-40 46-30" stroke="#351440" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-27 32Q0 58 27 32" stroke="#351440" stroke-width="8" fill="none" stroke-linecap="round"/>`
+      : `<circle cx="-31" cy="-4" r="9" fill="#351440"/><circle cx="31" cy="-4" r="9" fill="#351440"/><path d="M-46-24L-20-34M46-24L20-34" stroke="#351440" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="42" rx="13" ry="16" fill="#5a1626"/>`}
+    <path d="M-6 8Q0 18 8 9" stroke="#351440" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/></g>`;
+  const palm = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#1f5f63"><path d="M-6 0Q4-90-12-170L-2-172Q18-90 10 0Z"/>${[-160, -125, -80, -35, 0, 25, 180].map(a => `<path transform="translate(-7 -170) rotate(${a})" d="M0 0Q45-24 92 10Q45 0 0 8Z"/>`).join("")}</g>`;
+  const cup = x => `<g transform="translate(${x} 455)"><ellipse cx="0" cy="66" rx="88" ry="15" fill="#351440" opacity=".28"/><ellipse cx="0" cy="58" rx="80" ry="13" fill="#fffaf0"/><path d="M52 2q44-4 34 26q-8 20-42 18" fill="none" stroke="#e3bccb" stroke-width="11"/><path d="M-56-14H56Q54 56 22 58H-22Q-54 56-56-14Z" fill="url(#gCup)"/><ellipse cx="0" cy="-14" rx="56" ry="11" fill="#9c4a24"/><path d="M-14-38q-14-16 0-32t0-32M14-38q-14-16 0-32t0-32" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" opacity=".75"/></g>`;
+  const skin = ["#8a5232", "#b0744a", "#6f3f28", "#c08a5e", "#9a6140"];
+  const house = (x, w, h, c, roof) => `<g transform="translate(${x} 500)"><rect y="${-h}" width="${w}" height="${h}" fill="${c}"/><rect x="${w - 16}" y="${-h}" width="16" height="${h}" fill="#1f1450" opacity=".3"/>${roof ? `<path d="M-10 ${-h}L${w / 2} ${-h - 58}L${w + 10} ${-h}Z" fill="#351440"/>` : `<rect x="-6" y="${-h - 12}" width="${w + 12}" height="14" fill="#351440"/>`}${times(Math.floor(h / 72), r => [0, 1].map(k => `<g transform="translate(${w * (k ? .56 : .14)} ${-h + 22 + r * 68})"><rect width="32" height="40" fill="url(#gGlow)"/>${(r + k + w) % 3 ? "" : `<circle cx="16" cy="23" r="8" fill="#351440"/><path d="M3 40q0-13 13-13t13 13z" fill="#351440"/>`}<path d="M16 0v40" stroke="#351440" stroke-width="2.5"/></g>`).join(""))}</g>`;
 
-  // Each letter becomes one bar, so every title has its own shape. Spaces become short bars.
-  function barHeights(text) {
-    return [...text.toLowerCase()].map(c => /[a-z0-9]/.test(c) ? 25 + (c.charCodeAt(0) * 37) % 76 : 8);
-  }
-
-  const heroWave = document.getElementById("hero-wave");
-  const heroBars = barHeights(document.getElementById("question").textContent);
-  heroWave.setAttribute("viewBox", `0 0 ${heroBars.length * 10} 100`);
-  heroBars.forEach((h, i) => {
-    addShape(heroWave, "rect", "--wave", { x: i * 10 + 1.5, y: 100 - h, width: 7, height: h }).style.animationDelay = `${i * 22}ms`;
-  });
-
-  // Audio gets a sound wave, video gets a screen, writing gets lines of text (one per word).
-  const entries = [...document.querySelectorAll(".entry")];
-  const titleOf = entry => entry.querySelector("h3").textContent;
-  entries.forEach(entry => {
-    const svg = entry.querySelector(".mark");
-    const title = titleOf(entry);
-    svg.setAttribute("preserveAspectRatio", "none");
-    if (entry.dataset.medium === "video") {
-      svg.setAttribute("preserveAspectRatio", "xMinYMid meet");
-      svg.setAttribute("viewBox", "0 0 160 90");
-      addShape(svg, "rect", "--screen", { x: 0, y: 0, width: 160, height: 90 });
-      addShape(svg, "path", "--lines", { d: "M64 24 L104 45 L64 66 Z" });
-    } else if (entry.dataset.medium === "audio") {
-      const bars = barHeights(title);
-      svg.setAttribute("viewBox", `0 0 ${bars.length * 10} 100`);
-      bars.forEach((h, i) => addShape(svg, "rect", "--wave", { x: i * 10 + 2, y: (100 - h) / 2, width: 6, height: h }));
-    } else {
-      const words = title.split(" ");
-      const longest = Math.max(...words.map(w => w.length));
-      const step = 100 / words.length;
-      svg.setAttribute("viewBox", "0 0 100 100");
-      words.forEach((w, i) => addShape(svg, "rect", "--lines", { x: 0, y: i * step + step * 0.2, width: w.length / longest * 100, height: step * 0.6 }));
-    }
-  });
-
-  // Opens a story and brings it to the top of the screen.
-  function openEntry(entry) {
-    entry.open = true;
-    entry.querySelector("summary").focus({ preventScroll: true });
-    entry.scrollIntoView();
-  }
-
-  // The end of each story leads to the next one that is showing.
-  entries.forEach(entry => {
-    const next = document.createElement("button");
-    next.type = "button";
-    next.className = "next";
-    entry.querySelector(".entry-body").append(next);
-  });
-  function linkNext() {
-    const showing = entries.filter(e => !e.hidden);
-    showing.forEach((entry, i) => {
-      const next = entry.querySelector(".next"), target = showing[i + 1];
-      next.hidden = !target;
-      if (!target) return;
-      next.textContent = `Next question: ${titleOf(target)}`;
-      next.onclick = () => openEntry(target);
-    });
-  }
-
-  // Shown until the first podcast episode or short story is added.
-  const emptyText = {
-    podcast: "The first podcast episode will appear here. Until then, start with the blog.",
-    story: "The first short story will appear here. Until then, start with the blog."
+  const ART = {
+    // Flat on your back: only sky, the ball still up there, faces leaning in, your own boots at the bottom.
+    rugby: () => `<rect width="800" height="600" fill="url(#gSky)"/><circle cx="400" cy="270" r="190" fill="#fff" opacity=".16"/>${cloud(318, 290, .8)}${cloud(60, 60, .8)}${cloud(650, 470, .7)}
+      <g transform="translate(404 236) rotate(-32) scale(.56)"><ellipse rx="102" ry="66" fill="url(#gBall)"/><path d="M-72-46.7A102 66 0 0 0-72 46.7Q-54 0-72-46.7ZM72-46.7A102 66 0 0 1 72 46.7Q54 0 72-46.7Z" fill="#351440"/><path d="M-63-14Q0-34 63-14M-63 16Q0 38 63 16" stroke="#c98a5e" stroke-width="4" fill="none"/><path d="M-30-9H30V13H-30Z" fill="#c8401f"/></g>
+      ${player(402, 66, .7, "#a8683f", "#2a1420", "#d8432f", "#fff1d6", 1)}${player(252, 148, .74, "#7d4a2c", "#1d0c25", "#351440", "#f7b52c", 2)}${player(552, 146, .74, "#c08a5e", "#3a1f18", "#351440", "#f7b52c", 1)}${player(236, 338, .8, "#b0744a", "#2a1420", "#d8432f", "#fff1d6", 1)}${player(568, 336, .84, "#8a5232", "#1d0c25", "#d8432f", "#fff1d6", 0)}
+      ${[-1, 1].map(d => `<g transform="translate(${400 + d * 62} 520) rotate(${d * 9})"><path d="M-38 20H38L46 130H-46Z" fill="#fffaf0"/><path d="M-41 56H41L43 78H-43Z" fill="#f7b52c"/><path d="M-46 34Q-52-60 0-64T46 34Q0 52-46 34Z" fill="#351440"/><path d="M-40-8Q0-30 40-8" stroke="#6c3f80" stroke-width="7" fill="none"/><path d="M-20 26L20 12M-20 10L20-4M20 26L-20 12" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/></g>`).join("")}`,
+    lunch: () => `<rect width="800" height="600" fill="url(#gTable)"/><g fill="none" stroke="#a8506a" stroke-width="3" opacity=".5"><path d="M0 95Q400 70 800 110M0 215Q400 235 800 205M0 395Q400 375 800 402M0 520Q400 540 800 510"/></g>
+      <g transform="translate(400 300) rotate(-8)"><path d="M-228-128Q0-170 232-120Q262 0 226 134Q0 166-232 128Q-258 0-228-128Z" fill="#2a0f33" opacity=".4" transform="translate(10 16)"/><path d="M-228-128Q0-170 232-120Q262 0 226 134Q0 166-232 128Q-258 0-228-128Z" fill="#4f9a4d"/><path d="M-228-128Q0-170 232-120Q250-60 247 0H-244Q-247-60-228-128Z" fill="#6db35a"/><path d="M-246 0H248" stroke="#cbe39a" stroke-width="7"/>${times(11, i => `<path d="M${-210 + i * 42} 0l26-126M${-210 + i * 42} 0l26 126" stroke="#3f8244" stroke-width="2.5" opacity=".7"/>`)}</g>
+      <path d="M262 305Q258 210 350 200Q420 170 480 212Q556 226 542 312Q552 398 452 408Q380 432 322 398Q262 384 262 305Z" fill="#f3cf74"/><path d="M262 305Q262 384 322 398Q380 432 452 408Q552 398 542 312Q520 380 440 384Q330 396 262 305Z" fill="#d9a647"/>
+      ${times(150, i => { const a = i * 2.4, edge = i % 2, r = edge ? 118 + (i * 13) % 26 : 20 + (i * 47) % 105, x = (402 + Math.cos(a) * r * 1.06).toFixed(0), y = (304 + Math.sin(a) * r * .8).toFixed(0); return `<ellipse cx="${x}" cy="${y}" rx="9" ry="3.6" fill="${["#fff3cf", "#f8dc92", "#c98f30"][i % 3]}" transform="rotate(${i * 53 % 180} ${x} ${y})"/>`; })}
+      <path d="M288 262q40-44 76-22q-6 46-52 52q-28-4-24-30z" fill="#c8401f"/><path d="M462 352q44-22 62 6q-18 44-62 34q-22-20 0-40z" fill="#5a8f2e"/><path d="M458 226q44-10 58 28q-22 24-52 8q-20-20-6-36z" fill="#e59422"/>
+      <path d="M330 372q26-26 58-10q4 26-28 34q-30-4-30-24z" fill="#8d3b1c"/><ellipse cx="407" cy="313" rx="44" ry="34" fill="#7a4a12" opacity=".45"/><ellipse cx="400" cy="298" rx="43" ry="34" transform="rotate(-18 400 298)" fill="url(#gEgg)" stroke="#c46f0f" stroke-width="3"/><path d="M376 290q8-14 24-17" stroke="#fffbe8" stroke-width="7" fill="none" stroke-linecap="round"/>
+      ${times(10, i => { const a = i * 36 + 14; return `<g transform="translate(400 300) rotate(${a}) translate(${[188, 214, 176, 206, 196][i % 5]} 0)"><path d="M18 14H420" stroke="#2a0f33" stroke-width="50" opacity=".28"/><path d="M20 0H400" stroke="${skin[i % 5]}" stroke-width="42" stroke-linecap="round"/><path d="M20-15L-24-20M18-5L-36-7M18 6L-34 7M22 16L-20 20M50 18L16 38" stroke="${skin[i % 5]}" stroke-width="12" stroke-linecap="round"/><path d="M128-32H420V32H128Z" fill="#fffaf0"/><path d="M128 14H420V32H128Z" fill="#dcc6dc"/><path d="M128-32h13v64h-13z" fill="#ecdcec"/></g>`; })}`,
+    door: () => `<rect width="800" height="600" fill="url(#gWall)"/><path d="M0 470H800V600H0Z" fill="#4c2f7d"/><path d="M0 456H800V472H0Z" fill="#c9b5ef"/>
+      <path d="M505 470H640L760 600H330Z" fill="url(#gSpill)"/>
+      <rect x="150" y="92" width="248" height="378" fill="#c9b5ef"/><rect x="168" y="110" width="212" height="360" fill="#351440"/><g fill="#4c2459"><path d="M188 132h78v140h-78zM282 132h78v140h-78zM188 294h78v152h-78zM282 294h78v152h-78z"/></g><circle cx="356" cy="284" r="9" fill="#cdb8d8"/>
+      <path d="M176 262L372 330M176 330L372 262" stroke="#8d7a9c" stroke-width="11"/><g transform="translate(274 300)"><path d="M-20-8v-22a20 20 0 0 1 40 0v22" fill="none" stroke="#e9def5" stroke-width="9"/><rect x="-32" y="-10" width="64" height="52" rx="7" fill="#f7b52c"/><path d="M12-10h13q7 0 7 7v38q0 7-7 7H12z" fill="#d98e18"/><circle cy="12" r="7" fill="#351440"/><path d="M-3 12h6l3 17h-12z" fill="#351440"/></g>
+      <rect x="490" y="212" width="166" height="258" fill="#c9b5ef"/><rect x="505" y="227" width="136" height="243" fill="url(#gGlow)"/><circle cx="573" cy="335" r="48" fill="#fffbe6"/><path d="M505 470L556 408H594L641 470Z" fill="#e88f3a"/><path d="M505 420Q540 385 573 400T641 408V430L594 412H556L505 470Z" fill="#5b9a4c"/>
+      <path d="M641 227L716 196V520L641 470Z" fill="#6a3a85"/><path d="M653 246L704 226V350L653 346ZM653 362L704 368V490L653 456Z" fill="#53296b"/><circle cx="701" cy="358" r="7" fill="#f7b52c"/>
+      <circle cx="573" cy="118" r="50" fill="#351440"/><circle cx="573" cy="118" r="41" fill="#fff6e3"/><path d="M573 118V90M573 118L588 144" stroke="#351440" stroke-width="6" stroke-linecap="round"/>
+      <g transform="translate(436 492)"><path d="M-52 48H66L20 82H-104Z" fill="#1f0d38" opacity=".45"/><path d="M-20-18v-16q0-8 8-8h28q8 0 8 8v16" fill="none" stroke="#5a2414" stroke-width="9"/><rect x="-56" y="-20" width="116" height="72" rx="8" fill="#b4532a"/><path d="M-56 8H60V44q0 8-8 8H-48q-8 0-8-8z" fill="#8e3b1d"/><rect x="-9" y="0" width="22" height="17" rx="3" fill="#f7b52c"/></g>`,
+    cricket: () => `<rect width="800" height="600" fill="url(#gEve)"/><circle cx="245" cy="262" r="92" fill="#fff6d3"/><path d="M0 268Q120 228 260 262T520 250T800 262V350H0Z" fill="#69b0a4"/><path d="M0 300Q180 272 380 296T800 288V360H0Z" fill="#33807c"/>
+      ${palm(110, 318, 1)}${palm(172, 322, .7)}${palm(660, 316, 1.1)}${palm(735, 322, .75)}
+      <path d="M0 330Q400 296 800 330V600H0Z" fill="#4d9b58"/><path d="M0 372Q400 334 800 372V420Q400 380 0 420ZM0 480Q400 438 800 480V552Q400 508 0 552Z" fill="#5fae63"/><path d="M0 338Q400 304 800 338" stroke="#fffaf0" stroke-width="5" fill="none"/>
+      <path d="M352 326H448L640 600H160Z" fill="#e4bd7c"/><path d="M236 512H564M205 556H595" stroke="#fffaf0" stroke-width="7"/><g fill="#fffaf0"><path d="M386 330h4v-22h-4zM398 330h4v-22h-4zM410 330h4v-22h-4z"/></g>
+      <path d="M345 520L560 566M400 520L615 566M455 520L670 566" stroke="#7a4a2a" stroke-width="20" opacity=".3"/>
+      ${[333, 388, 443].map(x => `<rect x="${x}" y="196" width="25" height="330" rx="9" fill="url(#gWood)"/><path d="M${x + 1} 236h23M${x + 1} 246h23" stroke="#c8401f" stroke-width="5"/>`).join("")}<path d="M342 184h52v13h-52zM404 184h54v13h-54z" fill="#a9632a"/><path d="M356 180h22v20h-22zM420 180h22v20h-22z" fill="#c98436"/>
+      <path d="M530 552L690 578L640 590L500 566Z" fill="#7a4a2a" opacity=".3"/><g transform="translate(548 560) rotate(-13)"><path d="M-13-400h26v150h-26z" fill="#c8401f"/>${times(7, i => `<path d="M-13 ${-386 + i * 19}l26 9" stroke="#8d2612" stroke-width="4"/>`)}<path d="M-13-262Q-42-246-42-212V-18Q-42 0-20 0H20Q42 0 42-18V-212Q42-246 13-262Z" fill="#ffe0a3"/><path d="M6-255Q42-246 42-212V-18Q42 0 20 0H4Z" fill="#dda658"/><path d="M-42-120H42V-88H-42Z" fill="#351440"/></g>
+      <ellipse cx="262" cy="558" rx="50" ry="11" fill="#7a4a2a" opacity=".4"/><circle cx="245" cy="520" r="40" fill="#c8301c"/><path d="M212 543A40 40 0 0 0 283 508Q264 548 212 543Z" fill="#8d1c12"/><path d="M226 484Q258 520 240 560" stroke="#ffe9d0" stroke-width="5" stroke-dasharray="6 5" fill="none"/>`,
+    argue: () => `<rect width="800" height="600" fill="#e8799b"/><path d="M400 0L520 0L400 300L560 600H240L400 300L280 0Z" fill="#ef93ae"/>
+      <path d="M190 290L150 405L290 320Z" fill="#351440"/><ellipse cx="275" cy="205" rx="195" ry="140" fill="#351440"/>
+      <path d="M612 290L655 405L510 320Z" fill="#f7b52c"/><ellipse cx="530" cy="215" rx="195" ry="140" fill="#f7b52c"/><g clip-path="url(#cLeft)"><ellipse cx="530" cy="215" rx="195" ry="140" fill="#d63d2e"/></g>
+      <path d="M402 98L384 160L416 176L388 236L420 250L400 322" fill="none" stroke="#fff6e3" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="#fff6e3"><path d="M190 118h42l-8 112h-26zM262 128h38l-8 98h-22z"/><circle cx="211" cy="262" r="19"/><circle cx="281" cy="256" r="17"/></g><g fill="#351440"><path d="M506 132h38l-8 98h-22zM574 122h42l-8 114h-26z"/><circle cx="525" cy="260" r="17"/><circle cx="595" cy="268" r="19"/></g>
+      <path d="M0 482Q400 452 800 482V600H0Z" fill="#8d2f58"/><path d="M0 482Q400 452 800 482V500Q400 470 0 500Z" fill="#b34a72"/>${cup(252)}${cup(540)}
+      <g transform="translate(396 530)"><ellipse cy="10" rx="66" ry="13" fill="#351440" opacity=".3"/><ellipse rx="62" ry="15" fill="#fffaf0"/><path d="M-34-26a34 24 0 0 1 68 0v18q-34 14-68 0z" fill="#e59a3e"/><path d="M0-50a34 24 0 0 1 34 24v18q-14 7-34 7z" fill="#c4752a"/><path d="M-20-32q8-10 18-11" stroke="#ffe0a3" stroke-width="5" stroke-linecap="round" fill="none"/></g>`,
+    night: () => `<rect width="800" height="600" fill="url(#gNight)"/><g fill="#fff6d3">${times(54, i => `<circle cx="${(i * 197) % 800}" cy="${(i * 83) % 290}" r="${1.4 + i % 4 * .8}"/>`)}</g><circle cx="505" cy="128" r="106" fill="#fff1c9" opacity=".14"/><circle cx="505" cy="128" r="70" fill="#fff1c9"/><circle cx="484" cy="112" r="12" fill="#f0d99b"/><circle cx="526" cy="146" r="17" fill="#f0d99b"/><circle cx="520" cy="96" r="7" fill="#f0d99b"/>
+      <g fill="#4a3f96"><path d="M118 210h38l8 290h-54zM206 170h42l9 330h-60z"/><path d="M60 500V356l56-40v40l56-40v40l56-40v40l56-40v184z"/></g><path d="M116 232h42M203 194h47" stroke="#6d62b8" stroke-width="12"/>
+      <path d="M0 440Q200 400 420 436T800 420V520H0Z" fill="#3a2f80"/>
+      ${house(-30, 118, 150, "#7a4aa0", 1)}${house(96, 108, 218, "#c25a6c", 0)}${house(212, 126, 156, "#4f7fb8", 1)}${house(346, 104, 236, "#e0884a", 0)}${house(458, 130, 160, "#9a5bb0", 1)}${house(596, 106, 224, "#3f8e92", 0)}${house(710, 120, 154, "#c25a6c", 1)}
+      <path d="M0 500H800V600H0Z" fill="#8f86d6"/><path d="M0 500H800V516H0Z" fill="#c8c2f2"/><path d="M40 560H150M230 560H340M420 560H530M610 560H720" stroke="#c8c2f2" stroke-width="9"/>
+      <g transform="translate(400 512)"><path d="M-4 0V-140Q-4-170 28-170" fill="none" stroke="#1f1450" stroke-width="9"/><path d="M14-172h34l8 18H6z" fill="#1f1450"/><path d="M8-154H54L120 40H-60Z" fill="#fff1bd" opacity=".22"/></g>`
   };
+
+  /* ---------- Each letter is a bar, and spaces are short bars ---------- */
+  const level = c => /[a-z0-9]/i.test(c) ? 25 + (c.toLowerCase().charCodeAt(0) * 37) % 76 : 8;
+  const bars = (title, n = title.length) => times(n, i => `<i style="transform:scaleY(${level(title[Math.floor(i * title.length / n)]) / 100})"></i>`);
+  const draw = s => s.pic ? `<img src="${esc(s.pic)}" alt="">` : ART[s.art] ? `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">${ART[s.art]()}</svg>`
+    : `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="#351440"/><circle cx="400" cy="300" r="210" fill="#4c2459"/><g fill="${esc(s.hue)}">${[...s.title].map((c, i) => { const w = 640 / s.title.length, h = level(c) * 3.4; return `<rect x="${80 + i * w}" y="${300 - h / 2}" width="${w * .7}" height="${h}"/>`; }).join("")}</g></svg>`;
+  const stories = [...document.querySelectorAll("#writing article")].map(el => ({
+    ...el.dataset, hue: el.dataset.hue || "#f7b52c", el, title: el.querySelector("h3").textContent.trim(), lead: el.querySelector(".lead").textContent
+  }));
+  const KIND = { podcast: "Podcast", blog: "Blog", story: "Short story" };
+  const kinds = new Set(stories.map(s => s.kind));
+
+  /* ---------- The question at the top ---------- */
+  const N = 44, wave = $("wave");
+  let at = 0;
+  wave.innerHTML = bars(stories[0].title, N);
+  // Words never break in the middle.
+  const words = t => t.split(" ").map(w => `<span class="word">${esc(w)}</span>`).join(" ");
+  const letterAt = i => Math.floor(i * stories[at].title.length / N);
+  const setBars = () => [...wave.children].forEach((b, i) => { b.style.transform = `scaleY(${level(stories[at].title[letterAt(i)]) / 100})`; });
+  function ask(i, say) {
+    at = (i + stories.length) % stories.length;
+    const s = stories[at];
+    document.querySelector(".hero").style.setProperty("--hue", s.hue);
+    $("question").innerHTML = `<span>${words(s.title)}</span>` + stories.map(x => `<span class="size" aria-hidden="true">${words(x.title)}</span>`).join("");
+    $("art").innerHTML = draw(s);
+    $("read").href = "#" + s.slug;
+    $("read").textContent = { podcast: "Listen to the episode", story: "Read the story" }[s.kind] || "Read my answer";
+    setBars();
+    if (say) $("said").textContent = s.title;
+  }
+  ask(0);
+  $("prev").onclick = () => ask(at - 1, true);
+  $("next").onclick = () => ask(at + 1, true);
+  /* ---------- Answers, kept in this browser only ---------- */
+  let answers = {}, removed = null, canSave = true;
+  try { localStorage.setItem("purpose-test", "1"); localStorage.removeItem("purpose-test"); } catch { canSave = false; }
+  try { answers = JSON.parse(localStorage.getItem("purpose-answers")) || {}; } catch { /* starts empty */ }
+  function save(slug, text) {
+    if (text.trim()) answers[slug] = text; else delete answers[slug];
+    let kept = true;
+    try { localStorage.setItem("purpose-answers", JSON.stringify(answers)); } catch { kept = false; }
+    return kept;
+  }
+  const answered = () => stories.filter(s => typeof answers[s.slug] === "string");
+  function notebook() {
+    $("notebook").hidden = !answered().length && !removed;
+    $("copy-all").hidden = !answered().length;
+    $("nb-list").innerHTML = stories.map(s => answers[s.slug] ? `<li><a href="#${esc(s.slug)}">${esc(s.ask || s.title)}</a><p>${esc(answers[s.slug])}</p><button type="button" data-delete="${esc(s.slug)}" aria-label="Delete my answer to: ${esc(s.ask || s.title)}">Delete</button></li>`
+      : removed?.slug === s.slug ? `<li><p>Answer deleted.</p><button type="button" data-undo>Undo</button></li>` : "").join("");
+  }
+  $("nb-list").onclick = e => {
+    const slug = e.target.dataset.delete;
+    if (slug) { removed = { slug, text: answers[slug] }; save(slug, ""); }
+    else if ("undo" in e.target.dataset && removed) { save(removed.slug, removed.text); removed = null; }
+    else return;
+    list(); notebook();
+    ($("nb-list").querySelector("[data-undo]") || $("nb-list").querySelector("button"))?.focus();
+  };
+  $("copy-all").onclick = async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(answered().map(s => `${s.ask || s.title}\n${answers[s.slug]}`).join("\n\n")); b.textContent = "Copied"; }
+    catch { b.textContent = "Couldn't copy. Select the text instead."; }
+    setTimeout(() => { b.textContent = "Copy my answers"; }, 2500);
+  };
+
+  /* ---------- The list ---------- */
+  let kind = "all";
+  const showing = () => [...stories.slice(1), ...stories.slice(0, 1)].filter(s => kind === "all" || s.kind === kind);
   const buttons = [...document.querySelectorAll(".filters button")];
-  function show(kind) {
-    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.show === kind)));
-    entries.forEach(e => { e.hidden = kind !== "all" && e.dataset.kind !== kind; });
-    const count = entries.filter(e => !e.hidden).length;
-    document.getElementById("empty").hidden = count > 0;
-    document.getElementById("empty-text").textContent = count > 0 ? "" : emptyText[kind];
-    document.getElementById("status").textContent = count > 0 ? `Showing ${count}` : emptyText[kind];
-    linkNext();
+  function list() {
+    const some = showing(), odd = some.length % 2;
+    $("grid").innerHTML = some.map((s, i) => `<a class="card${odd && i === some.length - 1 ? " wide full" : [0, 3, 4].includes(i % 6) ? " wide" : ""}" href="#${esc(s.slug)}" style="--hue:${esc(s.hue)}">
+      <div class="pic" aria-hidden="true">${draw(s)}</div>
+      <div class="words"><h3>${esc(s.title)}</h3><p>${esc(s.lead)}</p>
+      <div class="foot"><span>${[kinds.size > 1 && KIND[s.kind], esc(s.date || "")].filter(Boolean).join(", ")}</span>${answers[s.slug] ? "<span>You answered</span>" : ""}</div></div></a>`).join("");
+  }
+  function show(k) {
+    kind = k;
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.show === k)));
+    list();
+    $("status").textContent = `Showing ${showing().length}`;
   }
   buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.show)));
-  document.getElementById("show-blog").addEventListener("click", () => {
-    show("blog");
-    buttons.find(b => b.dataset.show === "blog").focus();
-  });
-  linkNext();
+  document.querySelector(".filters").hidden = kinds.size < 2;
+  buttons.forEach(b => { b.hidden = b.dataset.show !== "all" && !kinds.has(b.dataset.show); });
+  list(); notebook();
 
-  document.querySelectorAll(".open-featured").forEach(link => link.addEventListener("click", event => {
-    event.preventDefault();
-    show("all");
-    openEntry(document.getElementById("featured"));
-  }));
+  /* ---------- The reader ---------- */
+  const reader = $("reader"), box = $("r-in"), scroller = $("r-scroll"), rArt = $("r-art");
+  const narrow = matchMedia("(max-width: 52rem)");
+  // On a phone the picture scrolls away with the text. On a wide screen it stays beside it.
+  const placeArt = () => narrow.matches ? scroller.prepend(rArt) : reader.prepend(rArt);
+  narrow.addEventListener("change", placeArt); placeArt();
+
+  let open = null, voice = 0, opener = null, clicked = false;
+  const places = {};
+  const synth = window.speechSynthesis;
+  synth?.getVoices(); // starts loading the voices
+  $("r-aloud").hidden = !synth || !window.SpeechSynthesisUtterance;
+  function quiet() {
+    voice++; synth?.cancel();
+    box.querySelectorAll(".now").forEach(p => p.classList.remove("now"));
+    $("r-aloud").textContent = "Read aloud"; $("r-aloud").setAttribute("aria-pressed", "false");
+  }
+  $("r-aloud").onclick = () => {
+    if ($("r-aloud").getAttribute("aria-pressed") === "true") return quiet();
+    quiet();
+    if (!synth.getVoices().length) { $("r-aloud").textContent = "No voice on this device"; return; }
+    const run = voice, parts = [...box.querySelectorAll("h2, .text > p:not(.origin)")];
+    $("r-aloud").textContent = "Stop reading"; $("r-aloud").setAttribute("aria-pressed", "true");
+    (function speak(i) {
+      if (run !== voice) return;
+      box.querySelectorAll(".now").forEach(p => p.classList.remove("now"));
+      if (i >= parts.length) return quiet();
+      const u = new SpeechSynthesisUtterance(parts[i].textContent);
+      u.lang = "en"; u.rate = .95;
+      if (i) parts[i].classList.add("now");
+      parts[i].scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" });
+      u.onend = () => speak(i + 1);
+      u.onerror = () => { if (run === voice) { quiet(); $("r-aloud").textContent = "Couldn't read aloud"; } };
+      synth.speak(u);
+    })(0);
+  };
+
+  function progress() {
+    const max = scroller.scrollHeight - scroller.clientHeight, p = max > 4 ? scroller.scrollTop / max : 1, all = [...$("r-wave").children];
+    all.forEach((b, i) => b.classList.toggle("in", i < Math.max(1, Math.round(p * all.length))));
+  }
+  scroller.addEventListener("scroll", () => { progress(); if (open) places[open.slug] = scroller.scrollTop; }, { passive: true });
+
+  const COPY = { podcast: "Copy link to this episode", story: "Copy link to this story", blog: "Copy link to this post" };
+  const NOSAVE = "This browser won't keep your answer, so copy it before you leave. I can't see it.";
+  function openStory(s) {
+    quiet();
+    open = s;
+    reader.style.setProperty("--hue", s.hue);
+    rArt.innerHTML = draw(s);
+    $("r-wave").innerHTML = bars(s.title);
+    const pool = showing().includes(s) ? showing() : stories, next = pool[(pool.indexOf(s) + 1) % pool.length];
+    const text = s.el.cloneNode(true);
+    text.querySelector("h3").remove();
+    box.innerHTML = `<h2 id="r-title" tabindex="-1">${esc(s.title)}</h2><div class="text">${text.innerHTML}</div>
+      <div class="share"><p>I'm Aqeeb. I write about finding meaning in life, work and faith. <a href="#about">More about me</a></p><button class="btn" id="copy-link" type="button"></button></div>
+      <div class="turn"><label for="answer">${esc(s.ask || "What's your answer?")}</label><textarea id="answer" placeholder="Write your answer"></textarea><p id="kept" role="status">${canSave ? "Your answer stays in this browser. I can't see it." : NOSAVE}</p></div>
+      ${next === s ? "" : `<div class="go">Next question<a href="#${esc(next.slug)}">${esc(next.title)}</a></div>`}`;
+    $("r-aloud").hidden = !synth || !window.SpeechSynthesisUtterance || !!box.querySelector("audio, video");
+    $("copy-link").textContent = COPY[s.kind] || COPY.blog;
+    const field = $("answer");
+    field.value = answers[s.slug] || "";
+    field.oninput = () => { if (removed?.slug === s.slug) removed = null; $("kept").textContent = save(s.slug, field.value) ? "Saved in this browser. I can't see it." : NOSAVE; };
+    $("copy-link").onclick = async e => {
+      const b = e.currentTarget, link = `${HOME}#${s.slug}`;
+      try { await navigator.clipboard.writeText(link); b.textContent = "Link copied"; setTimeout(() => { b.textContent = COPY[s.kind] || COPY.blog; }, 2500); }
+      catch { // show the link so it can be copied by hand
+        const i = document.createElement("input"); i.readOnly = true; i.value = link; i.setAttribute("aria-label", "Link to this story");
+        b.replaceWith(i); i.focus(); i.select();
+      }
+    };
+    if (!reader.open) reader.showModal();
+    document.documentElement.style.overflow = "hidden";
+    // Going Back or Forward returns to the same line. Opening from a link starts at the top.
+    scroller.scrollTop = clicked ? 0 : places[s.slug] || 0;
+    clicked = false;
+    $("r-title").focus({ preventScroll: true });
+    progress();
+  }
+  reader.addEventListener("close", () => {
+    const s = open;
+    open = null; quiet();
+    box.querySelectorAll("audio, video").forEach(m => m.pause());
+    document.documentElement.style.overflow = "";
+    if (s && location.hash === "#" + s.slug) try { history.replaceState(null, "", "#library"); } catch { location.hash = "library"; }
+    list(); notebook();
+    // Go back to the link that opened the story. From a shared link, show that story's card.
+    const from = opener?.isConnected ? opener : document.querySelector(`.card[href="#${opener?.hash.slice(1) || s?.slug}"]`);
+    if (!opener) from?.scrollIntoView({ block: "center", behavior: "instant" });
+    from?.focus({ preventScroll: true });
+    opener = null;
+  });
+  $("r-close").onclick = () => reader.close();
+  addEventListener("click", e => {
+    const a = e.target.closest?.('a[href^="#"]');
+    if (!a || !stories.some(s => "#" + s.slug === a.getAttribute("href"))) return;
+    clicked = true;
+    if (!reader.contains(a)) opener = a;
+    else { e.preventDefault(); location.replace(a.getAttribute("href")); } // Back leaves the reader in one step
+  });
+  // Each story has its own link, so it can be shared and the Back button works.
+  function route() {
+    const name = location.hash.slice(1), s = name === "featured" ? stories[0] : stories.find(x => x.slug === name);
+    if (s) { if (s !== open) openStory(s); } else if (reader.open) {
+      reader.close();
+      // The close event settles focus first, then the page moves to the section that was asked for.
+      if (name && name !== "library") setTimeout(() => $(name)?.scrollIntoView(), 60);
+    }
+  }
+  addEventListener("hashchange", route);
+  route();
+}
 </script>
 </body>
 </html>
