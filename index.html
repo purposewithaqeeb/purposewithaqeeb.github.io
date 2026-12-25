@@ -472,15 +472,16 @@
     <p>Behind every desk is a choice, to build people or to break them. One day you'll leave that chair. The people you led will know whether they grew under you, or only survived you.</p>
     <p class="origin">A short version of <a href="https://aqee.substack.com/p/behind-the-desk">my June 2026 essay on Substack</a></p>
   </article>
-  <article data-slug="knocked-down" data-kind="blog" data-date="December 2018" data-art="rugby" data-hue="#f7b52c" data-ask="What knocked you down, and what did you do next?">
+  <article data-slug="knocked-down" data-watch="46 second video" data-kind="blog" data-date="December 2018" data-art="rugby" data-hue="#f7b52c" data-ask="What knocked you down, and what did you do next?">
     <h3>Knocked down. What now?</h3>
+    <video controls playsinline preload="none" poster="knocked-down.jpg" src="knocked-down.mp4" aria-label="Video: Knocked down. What now? The words are shown on screen."></video>
     <p class="lead">Fifty kilos. That's about what I weighed when I turned up for my first rugby practice.</p>
     <p>New players had to hold the tackle bags. I hid my face behind mine, shut my eyes and hoped. Eighty kilos came running.</p>
     <p>Then there was only sky. My chin was bleeding, and I was sent off the field. Many of the others laughed. A few cheered me on.</p>
     <p class="big">I had two choices: walk away or walk back.</p>
     <p>I walked back. I never reached the top level, but the player who flattened me that day became my training partner for two years.</p>
     <p>Fear had been knocking me down long before anyone on that field did. That was the first time I got up and went looking for it.</p>
-    <p class="origin">From <a href="https://aqeebimtiaz.medium.com/learn-the-art-of-discipline-through-sports-part-1-e108f57d4360">my December 2018 post on Medium</a></p>
+    <p class="origin">From <a href="https://aqeebimtiaz.medium.com/learn-the-art-of-discipline-through-sports-part-1-e108f57d4360">my December 2018 post on Medium</a>. The video uses an AI voice by <a href="https://elevenlabs.io">ElevenLabs</a>. Fear's words and the ending are imagined.</p>
   </article>
   <article data-slug="friends" data-kind="blog" data-date="April 2019" data-art="lunch" data-hue="#f58d70" data-ask="Who saw your heart first?">
     <h3>What did your friends see first?</h3>
@@ -552,6 +553,7 @@
   .r-in .script p { font-size: 1.08rem; }
   .script p:last-child { padding-bottom: 1.2rem; }
   .r-in audio, .r-in video { width: 100%; margin-top: 1.25rem; }
+  .r-in video { display: block; width: min(100%, 21rem); aspect-ratio: 9 / 16; background: #14071a; border-radius: 0.35rem; }
   .share { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; padding-block: 1.4rem; border-block: 2px solid var(--rule); }
   .r-in .share > p { flex: 1 1 15rem; margin: 0; font-size: 1.05rem; }
   .share input { flex: 1 1 100%; min-height: 44px; padding: 0.4rem 0.7rem; border: 2px solid var(--rule); background: transparent; font-size: 1rem; }
@@ -714,7 +716,7 @@
   for (const s of stories) {
     s.mins = Math.max(1, Math.round(s.el.textContent.trim().split(/\s+/).length / 200));
     s.go = s.kind === "podcast" ? "Listen" : `Read, ${s.mins} min`;
-    s.about = [KIND[s.kind], s.date, s.kind !== "podcast" && `${s.mins} minute read`].filter(Boolean).join(", ");
+    s.about = [KIND[s.kind], s.date, s.watch, s.kind !== "podcast" && `${s.mins} minute read`].filter(Boolean).join(", ");
   }
   const kinds = new Set(stories.map(s => s.kind));
 
@@ -890,6 +892,7 @@
     if ($("r-aloud").getAttribute("aria-pressed") === "true") return quiet();
     quiet();
     if (!synth.getVoices().length) { $("r-aloud").textContent = "No voice on this device"; return; }
+    box.querySelectorAll("video").forEach(v => v.pause());
     const run = voice, parts = [...box.querySelectorAll("h2, .text > p:not(.origin)")];
     $("r-aloud").textContent = "Stop reading"; $("r-aloud").setAttribute("aria-pressed", "true");
     (function speak(i) {
@@ -930,7 +933,8 @@
           <p id="send-note" role="status"></p></div></div>
       <div class="turn"><label for="answer">${esc(s.ask || "What's your answer?")}</label><textarea id="answer" placeholder="Write your answer"></textarea><p id="kept" role="status">${canSave ? "Your answer stays in this browser. I can't see it." : NOSAVE}</p></div>
       ${next === s ? "" : `<div class="go">Next question<a href="#${esc(next.slug)}">${esc(next.title)}</a><span>${esc(next.go)}</span></div><div class="also">Or try${also.map(x => `<a href="#${esc(x.slug)}"><strong>${esc(x.title)}</strong> <span>${esc(x.go)}</span></a>`).join("")}</div>`}`;
-    $("r-aloud").hidden = !synth || !window.SpeechSynthesisUtterance || !!box.querySelector("audio, video");
+    $("r-aloud").hidden = !synth || !window.SpeechSynthesisUtterance || !!box.querySelector("audio");
+    box.querySelectorAll("video").forEach(v => { v.onplay = quiet; }); // never two voices at once
     $("copy-link").textContent = COPY[s.kind] || COPY.blog;
     const field = $("answer");
     field.value = answers[s.slug] || "";
