@@ -27,7 +27,7 @@
   :root[data-theme="dark"] { color-scheme: dark; }
   * { box-sizing: border-box; min-width: 0; }
   [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.25rem; }
   body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 var(--body); overflow-wrap: break-word; overflow-x: clip; }
   h1, h2, h3, p, ol { margin: 0; padding: 0; }
   h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: -0.015em; text-wrap: balance; }
@@ -70,7 +70,7 @@
 
 <style>
   .hero { --hero: light-dark(var(--hue), #351440); --hero-title: light-dark(#351440, var(--hue)); --hero-text: light-dark(#351440, #f4ecf8); position: relative; background: var(--hero); color: var(--hero-text); transition: background 0.5s; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); overflow: hidden; }
-  .top { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding: 0.9rem 2rem 0 var(--edge); }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: 4.25rem; padding: 0.4rem var(--edge); background: var(--page); }
   .top a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .top nav, footer nav { display: flex; flex-wrap: wrap; gap: 0 1.1rem; font-weight: 600; }
   .name { font: 800 2rem/1 var(--display); text-decoration: none; letter-spacing: -0.02em; }
@@ -85,7 +85,7 @@
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 1.5rem; }
   .step { display: flex; gap: 0.6rem; }
   .hero .btn:focus-visible { outline-color: var(--hero-text); }
-  .art { grid-column: 2; grid-row: 1 / 3; position: relative; }
+  .art { grid-column: 2; grid-row: 1; position: relative; }
   .art svg, .art img { object-fit: cover; position: absolute; inset: 0; width: 100%; height: 100%; animation: arrive 0.6s cubic-bezier(.2,.8,.2,1); }
   @keyframes arrive { from { transform: scale(1.07); opacity: 0; } }
   #wave { position: absolute; inset: auto 0 0; height: clamp(6rem, 12vw, 10.5rem); padding-inline: 0.3em; color: var(--hero-title); }
@@ -93,9 +93,9 @@
   #wave i:nth-child(n+24) { background: var(--hue); }
   @media (max-width: 52rem) {
     .hero { grid-template-columns: minmax(0, 1fr); }
-    .top { padding-right: var(--edge); flex-wrap: nowrap; gap: 0.75rem; }
+    .top { gap: 0.75rem; }
     .top .name { font-size: 1.7rem; }
-    .top nav { flex-wrap: nowrap; gap: 0 0.85rem; font-size: clamp(0.9rem, 4vw, 1.05rem); }
+    .top nav { flex-wrap: nowrap; gap: 0 clamp(0.6rem, 3.6vw, 0.85rem); font-size: clamp(0.88rem, 4vw, 1.05rem); }
     .hero-text { padding: 1.5rem var(--edge) 1.6rem; }
     .hero h1 { font-size: clamp(2.9rem, 14.5vw, 5.8rem); }
     #wave { gap: 2px; height: 3.6rem; }
@@ -103,11 +103,11 @@
     .art { grid-column: 1; grid-row: auto; height: clamp(20rem, 82vw, 32rem); }
   }
 </style>
+<div class="top">
+  <a class="name" href="#top">Purpose</a>
+  <nav aria-label="Main"><a href="#library">Questions</a><a href="cartoons/">Cartoons</a><a href="#about">About</a></nav>
+</div>
 <header class="hero" id="top">
-  <div class="top">
-    <a class="name" href="#top">Purpose</a>
-    <nav aria-label="Main"><a href="#library">Questions</a><a href="cartoons/">Cartoons</a><a href="#about">About</a></nav>
-  </div>
   <div class="hero-text">
     <h1 id="question"><span>What if your desk could talk?</span></h1>
     <p><strong class="hello">Welcome. I'm glad you're here.</strong> I'm Aqeeb, and this is my home for podcasts, blogs and short stories about life, work and faith. Pick a question, stay for a story, and leave with an answer of your own.</p>
@@ -126,6 +126,19 @@
 
 <main>
 <style>
+  .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4vw, 4rem); padding: clamp(1.8rem, 4vw, 3.2rem) var(--edge); background: light-dark(#351440, #14071a); color: #fff; }
+  .doors a { display: block; padding-block: 0.6rem; text-decoration: none; }
+  .doors strong { display: block; color: var(--hue); font: 800 clamp(2.6rem, 5vw, 4.4rem)/1 var(--display); letter-spacing: -0.02em; }
+  .doors span { display: block; max-width: 22rem; margin-top: 0.4rem; font-size: 1.08rem; line-height: 1.45; }
+  .doors a:hover strong { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 0.12em; }
+  @media (max-width: 40rem) { .doors { grid-template-columns: minmax(0, 1fr); } .doors a { padding-block: 0.8rem; } .doors span { margin-top: 0.15rem; } }
+</style>
+  <nav class="doors" aria-label="Listen, read or watch">
+    <a href="#desk-talks" style="--hue:#f7b52c"><strong>Listen</strong><span>An office desk tells all, in four minutes.</span></a>
+    <a href="#library" data-door="story" style="--hue:#f5a3bb"><strong>Read</strong><span>Short stories you can finish before your tea goes cold.</span></a>
+    <a href="cartoons/" style="--hue:#83cbc0"><strong>Watch</strong><span>Three cartoons, each under a minute.</span></a>
+  </nav>
+<style>
   .library { padding: clamp(3.5rem, 7vw, 6rem) var(--edge); }
   .library-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.4rem 2rem; margin-bottom: 2rem; }
   .filters { display: flex; border: 2px solid var(--rule); border-radius: 0.35rem; overflow: hidden; }
@@ -143,6 +156,8 @@
   .card .words { display: flex; flex-direction: column; padding: 1.35rem 1.4rem 1.2rem; }
   .card h3 { font-size: 2.15rem; }
   .card p { margin-top: 0.7rem; }
+  .more { display: flex; margin: 2rem auto 0; }
+  .card .foot b { flex: none; text-decoration: underline; text-underline-offset: 0.2em; }
   .card .foot { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-top: auto; padding-top: 1.1rem; font-size: 0.94rem; font-weight: 600; }
   @media (min-width: 64.01rem) {
     .card.wide { grid-column: span 2; grid-template: 1fr / 1.15fr 1fr; min-height: 25rem; }
@@ -166,6 +181,7 @@
       </div>
     </div>
     <div class="grid" id="grid"></div>
+    <button class="btn more" id="more" type="button" hidden></button>
     <p class="unseen" id="status" role="status"></p>
   </section>
 
@@ -463,6 +479,7 @@
   .r-in p { margin-top: 1.15rem; font-size: 1.2rem; max-width: 36rem; }
   .r-in .lead { font-size: 1.42rem; line-height: 1.45; font-weight: 600; }
   .r-in .big { margin-block: 2rem 1.75rem; font: 800 clamp(2rem, 4.2vw, 3rem)/1.02 var(--display); letter-spacing: -0.015em; text-wrap: balance; color: light-dark(#351440, var(--hue)); }
+  .r-in .facts { margin-top: 0.9rem; color: var(--soft); font-size: 1rem; font-weight: 600; }
   .r-in .origin { color: var(--soft); font-size: 1rem; }
   .r-in .now { background: color-mix(in srgb, var(--hue) 40%, transparent); box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--hue) 40%, transparent); }
   .script { margin-top: 1.5rem; border-block: 2px solid var(--rule); }
@@ -484,6 +501,11 @@
   .turn textarea { display: block; width: 100%; min-height: 8rem; margin-top: 0.9rem; padding: 0.8rem 0.9rem; border: 2px solid #351440; border-radius: 0.25rem; background: #fff; color: #351440; resize: vertical; }
   .turn p { margin: 0.7rem 0 0; font-size: 1rem; }
   .r-in .go { margin-top: 2.5rem; }
+  .go span, .also span { color: var(--soft); font-weight: 600; white-space: nowrap; }
+  .also { margin-top: 1.8rem; }
+  .also a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 52px; padding-block: 0.6rem; border-bottom: 2px solid var(--rule); text-decoration: none; }
+  .also strong { font: 800 1.35rem/1.1 var(--display); }
+  .also a:hover strong { text-decoration: underline; }
   .go a { display: block; font: 800 clamp(1.7rem, 3.5vw, 2.4rem)/1.05 var(--display); padding-block: 0.4rem; text-decoration-thickness: 3px; }
   /* The title's sound wave fills as you read, like the bar on a podcast player. */
   #r-wave { grid-column: 1 / -1; height: 1.9rem; padding: 0.35rem 0.4rem 0; gap: 0.2em; background: light-dark(#351440, #14071a); color: #80608d; }
@@ -625,6 +647,12 @@
     ...el.dataset, hue: el.dataset.hue || "#f7b52c", el, title: el.querySelector("h3").textContent.trim(), lead: el.querySelector(".lead").textContent
   }));
   const KIND = { podcast: "Podcast", blog: "Blog", story: "Short story" };
+  // How long each piece takes, at about 200 words a minute. An episode gives its own length in data-date.
+  for (const s of stories) {
+    s.mins = Math.max(1, Math.round(s.el.textContent.trim().split(/\s+/).length / 200));
+    s.go = s.kind === "podcast" ? "Listen" : `Read, ${s.mins} min`;
+    s.about = [KIND[s.kind], s.date, s.kind !== "podcast" && `${s.mins} minute read`].filter(Boolean).join(", ");
+  }
   const kinds = new Set(stories.map(s => s.kind));
 
   /* ---------- The question at the top ---------- */
@@ -682,23 +710,29 @@
   };
 
   /* ---------- The list ---------- */
-  let kind = "all";
+  // Long lists start with six, so the rest of the page is easy to reach.
+  const FIRST = 6;
+  let kind = "all", whole = false;
   const showing = () => [...stories.slice(1), ...stories.slice(0, 1)].filter(s => kind === "all" || s.kind === kind);
   const buttons = [...document.querySelectorAll(".filters button")];
   function list() {
-    const some = showing(), odd = some.length % 2;
+    const every = showing(), cut = !whole && every.length > FIRST + 2, some = cut ? every.slice(0, FIRST) : every, odd = some.length % 2;
+    $("more").hidden = !cut;
+    $("more").textContent = `Show all ${every.length} questions`;
     $("grid").innerHTML = some.map((s, i) => `<a class="card${odd && i === some.length - 1 ? " wide full" : [0, 3, 4].includes(i % 6) ? " wide" : ""}" href="#${esc(s.slug)}" style="--hue:${esc(s.hue)}">
       <div class="pic" aria-hidden="true">${draw(s)}</div>
       <div class="words"><h3>${esc(s.title)}</h3><p>${esc(s.lead)}</p>
-      <div class="foot"><span>${[kinds.size > 1 && KIND[s.kind], esc(s.date || "")].filter(Boolean).join(", ")}</span>${answers[s.slug] ? "<span>You answered</span>" : ""}</div></div></a>`).join("");
+      <div class="foot"><span>${[kinds.size > 1 && KIND[s.kind], esc(s.date || "")].filter(Boolean).join(", ")}</span><b>${answers[s.slug] ? "You answered" : s.go}</b></div></div></a>`).join("");
   }
   function show(k) {
-    kind = k;
+    kind = k; whole = false;
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.show === k)));
     list();
     $("status").textContent = `Showing ${showing().length}`;
   }
   buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.show)));
+  $("more").onclick = () => { whole = true; list(); $("grid").children[FIRST].focus({ preventScroll: true }); $("status").textContent = `Showing ${showing().length}`; };
+  document.querySelector("[data-door]").addEventListener("click", e => show(e.currentTarget.dataset.door));
   document.querySelector(".filters").hidden = kinds.size < 2;
   buttons.forEach(b => { b.hidden = b.dataset.show !== "all" && !kinds.has(b.dataset.show); });
   list(); notebook();
@@ -754,16 +788,16 @@
     reader.style.setProperty("--hue", s.hue);
     rArt.innerHTML = draw(s);
     $("r-wave").innerHTML = bars(s.title);
-    const pool = showing().includes(s) ? showing() : stories, next = pool[(pool.indexOf(s) + 1) % pool.length];
+    const pool = showing().includes(s) ? showing() : stories, after = pool.map((_, i) => pool[(pool.indexOf(s) + 1 + i) % pool.length]).filter(x => x !== s), next = after[0] || s, also = [...after.slice(1), ...stories].filter((x, i, a) => x !== s && x !== next && a.indexOf(x) === i).sort((a, b) => (b.kind === s.kind) - (a.kind === s.kind)).slice(0, 2);
     const text = s.el.cloneNode(true);
     text.querySelector("h3").remove();
-    box.innerHTML = `<h2 id="r-title" tabindex="-1">${esc(s.title)}</h2><div class="text">${text.innerHTML}</div>
+    box.innerHTML = `<h2 id="r-title" tabindex="-1">${esc(s.title)}</h2><p class="facts">${esc(s.about)}</p><div class="text">${text.innerHTML}</div>
       <div class="share"><p>I'm Aqeeb. I write about finding meaning in life, work and faith. <a href="#about">More about me</a></p><button class="btn" id="copy-link" type="button"></button>
         <div class="send" role="group" aria-labelledby="send-title"><b id="send-title">Share with your friends</b>
           <a class="btn line" id="to-facebook" target="_blank" rel="noopener">Facebook</a><a class="btn line" id="to-linkedin" target="_blank" rel="noopener">LinkedIn</a><button class="btn line" type="button" data-paste="Instagram">Instagram</button><button class="btn line" type="button" data-paste="TikTok">TikTok</button><button class="btn line" id="to-more" type="button" hidden>More apps</button>
           <p id="send-note" role="status"></p></div></div>
       <div class="turn"><label for="answer">${esc(s.ask || "What's your answer?")}</label><textarea id="answer" placeholder="Write your answer"></textarea><p id="kept" role="status">${canSave ? "Your answer stays in this browser. I can't see it." : NOSAVE}</p></div>
-      ${next === s ? "" : `<div class="go">Next question<a href="#${esc(next.slug)}">${esc(next.title)}</a></div>`}`;
+      ${next === s ? "" : `<div class="go">Next question<a href="#${esc(next.slug)}">${esc(next.title)}</a><span>${esc(next.go)}</span></div><div class="also">Or try${also.map(x => `<a href="#${esc(x.slug)}"><strong>${esc(x.title)}</strong> <span>${esc(x.go)}</span></a>`).join("")}</div>`}`;
     $("r-aloud").hidden = !synth || !window.SpeechSynthesisUtterance || !!box.querySelector("audio, video");
     $("copy-link").textContent = COPY[s.kind] || COPY.blog;
     const field = $("answer");
@@ -807,6 +841,7 @@
     document.documentElement.style.overflow = "";
     if (s && location.hash === "#" + s.slug) try { history.replaceState(null, "", "#library"); } catch { location.hash = "library"; }
     list(); notebook();
+    if (!opener && s && !document.querySelector(`.card[href="#${s.slug}"]`)) { kind = "all"; whole = true; buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.show === "all"))); list(); }
     // Go back to the link that opened the story. From a shared link, show that story's card.
     const from = opener?.isConnected ? opener : document.querySelector(`.card[href="#${opener?.hash.slice(1) || s?.slug}"]`);
     if (!opener) from?.scrollIntoView({ block: "center", behavior: "instant" });
