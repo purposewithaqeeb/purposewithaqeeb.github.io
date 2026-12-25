@@ -27,7 +27,7 @@
   :root[data-theme="dark"] { color-scheme: dark; }
   * { box-sizing: border-box; min-width: 0; }
   [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; scroll-padding-top: 4.25rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 0; }
   body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 var(--body); overflow-wrap: break-word; overflow-x: clip; }
   h1, h2, h3, p, ol { margin: 0; padding: 0; }
   h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: -0.015em; text-wrap: balance; }
@@ -69,200 +69,264 @@
 </defs></svg>
 
 <style>
-  .hero { --hero: light-dark(var(--hue), #351440); --hero-title: light-dark(#351440, var(--hue)); --hero-text: light-dark(#351440, #f4ecf8); position: relative; background: var(--hero); color: var(--hero-text); transition: background 0.5s; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); overflow: hidden; }
-  .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: 4.25rem; padding: 0.4rem var(--edge); background: var(--page); }
-  .top a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
-  .top nav, footer nav { display: flex; flex-wrap: wrap; gap: 0 1.1rem; font-weight: 600; }
+  /* ---------- The colourful building ---------- */
+  body { background: var(--sky); transition: background 0.8s; }
+  :root { --sky: #1d0c25; --sky-ink: #f4ecf8; --steel: #7d4a92; --wall: #4c2459; --slab: #9a62b3; --paper: #fff6e3; }
+  :root[data-sky="day"] { --sky: #bfe6f0; --sky-ink: #351440; --steel: #6d3a80; }
+  .pic { position: relative; overflow: hidden; background: #1d0c25; }
+  .pic > :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .name { font: 800 2rem/1 var(--display); text-decoration: none; letter-spacing: -0.02em; }
-  .hero-text { grid-column: 1; padding: clamp(1.5rem, 3vw, 3rem) 2rem clamp(9rem, 15vw, 13rem) var(--edge); }
-  /* Every question sits invisibly in the same cell, so the page never jumps when the question changes. */
-  .hero h1 { display: grid; align-items: end; color: var(--hero-title); font-size: clamp(3rem, 6.8vw, 6.4rem); line-height: 0.88; letter-spacing: -0.03em; transition: color 0.5s; }
-  .hero h1 > span { grid-area: 1 / 1; }
-  .hero h1 .size { visibility: hidden; }
-  .word { display: inline-block; white-space: nowrap; }
-  .hello { display: block; margin-bottom: 0.3rem; font-size: 1.35rem; line-height: 1.25; }
-  .hero-text > p { max-width: 34rem; margin-top: 1.4rem; font-size: 1.15rem; }
-  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 1.5rem; }
-  .step { display: flex; gap: 0.6rem; }
-  .hero .btn:focus-visible { outline-color: var(--hero-text); }
-  .art { grid-column: 2; grid-row: 1; position: relative; }
-  .art svg, .art img { object-fit: cover; position: absolute; inset: 0; width: 100%; height: 100%; animation: arrive 0.6s cubic-bezier(.2,.8,.2,1); }
-  @keyframes arrive { from { transform: scale(1.07); opacity: 0; } }
-  #wave { position: absolute; inset: auto 0 0; height: clamp(6rem, 12vw, 10.5rem); padding-inline: 0.3em; color: var(--hero-title); }
-  /* Bars over the picture take the question's colour so they stand out. */
-  #wave i:nth-child(n+24) { background: var(--hue); }
-  @media (max-width: 52rem) {
-    .hero { grid-template-columns: minmax(0, 1fr); }
-    .top { gap: 0.75rem; }
-    .top .name { font-size: 1.7rem; }
-    .top nav { flex-wrap: nowrap; gap: 0 clamp(0.6rem, 3.6vw, 0.85rem); font-size: clamp(0.88rem, 4vw, 1.05rem); }
-    .hero-text { padding: 1.5rem var(--edge) 1.6rem; }
-    .hero h1 { font-size: clamp(2.9rem, 14.5vw, 5.8rem); }
-    #wave { gap: 2px; height: 3.6rem; }
-    #wave i { background: var(--hue); }
-    .art { grid-column: 1; grid-row: auto; height: clamp(20rem, 82vw, 32rem); }
-  }
-</style>
-<div class="top">
-  <a class="name" href="#top">Purpose</a>
-  <nav aria-label="Main"><a href="#library">Questions</a><a href="cartoons/">Cartoons</a><a href="#about">About</a></nav>
-</div>
-<header class="hero" id="top">
-  <div class="hero-text">
-    <h1 id="question"><span>What if your desk could talk?</span></h1>
-    <p><strong class="hello">Welcome. I'm glad you're here.</strong> I'm Aqeeb, and this is my home for podcasts, blogs and short stories about life, work and faith. Pick a question, stay for a story, and leave with an answer of your own.</p>
-    <div class="acts">
-      <a class="btn" id="read" href="#desk-talks">Listen to the episode</a>
-      <div class="step">
-      <button class="icon" id="prev" type="button" aria-label="Previous question"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 2l3 3-6 5 6 5-3 3-9-8z"/></svg></button>
-      <button class="icon" id="next" type="button" aria-label="Next question"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2L4 5l6 5-6 5 3 3 9-8z"/></svg></button>
-      </div>
-    </div>
-    <p class="unseen" id="said" role="status"></p>
-  </div>
-  <div class="art" id="art" aria-hidden="true"></div>
-  <div class="wave" id="wave" aria-hidden="true"></div>
-</header>
 
-<main>
-<style>
-  .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4vw, 4rem); padding: clamp(1.8rem, 4vw, 3.2rem) var(--edge); background: light-dark(#351440, #14071a); color: #fff; }
-  .doors a { display: block; padding-block: 0.6rem; text-decoration: none; }
-  .doors strong { display: block; color: var(--hue); font: 800 clamp(2.6rem, 5vw, 4.4rem)/1 var(--display); letter-spacing: -0.02em; }
-  .doors span { display: block; max-width: 22rem; margin-top: 0.4rem; font-size: 1.08rem; line-height: 1.45; }
-  .doors a:hover strong { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 0.12em; }
-  @media (max-width: 40rem) { .doors { grid-template-columns: minmax(0, 1fr); } .doors a { padding-block: 0.8rem; } .doors span { margin-top: 0.15rem; } }
-</style>
-  <nav class="doors" aria-label="Listen, read or watch">
-    <a href="#desk-talks" style="--hue:#f7b52c"><strong>Listen</strong><span>An office desk tells all, in three minutes.</span></a>
-    <a href="#library" data-door="story" style="--hue:#f5a3bb"><strong>Read</strong><span>Short stories you can finish before your tea goes cold.</span></a>
-    <a href="cartoons/" style="--hue:#83cbc0"><strong>Watch</strong><span>Three cartoons, each under a minute.</span></a>
-  </nav>
-<style>
-  .library { padding: clamp(3.5rem, 7vw, 6rem) var(--edge); }
-  .library-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.4rem 2rem; margin-bottom: 2rem; }
-  .filters { display: flex; border: 2px solid var(--rule); border-radius: 0.35rem; overflow: hidden; }
-  .filters button { flex: 1 1 auto; min-height: 46px; padding: 0.4rem 1.1rem; border: 0; background: transparent; font-weight: 700; line-height: 1.2; }
-  .filters button:hover { text-decoration: underline; }
-  .filters button[aria-pressed="true"] { background: var(--button); color: var(--button-text); }
-  .filters button:focus-visible { outline-offset: -5px; }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-  .card { display: grid; grid-template-rows: 17rem 1fr; background: var(--hue); color: #351440; text-decoration: none; border-radius: 0.35rem; overflow: hidden; }
-  .card .pic { overflow: hidden; position: relative; }
-  .card .pic svg, .card .pic img { object-fit: cover; position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
-  .card:hover .pic > * { transform: scale(1.05); }
-  .card:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
-  .card:focus-visible { outline-color: var(--ink); }
-  .card .words { display: flex; flex-direction: column; padding: 1.35rem 1.4rem 1.2rem; }
-  .card h3 { font-size: 2.15rem; }
-  .card p { margin-top: 0.7rem; }
-  .more { display: flex; margin: 2rem auto 0; }
-  .card .foot b { flex: none; text-decoration: underline; text-underline-offset: 0.2em; }
-  .card .foot { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-top: auto; padding-top: 1.1rem; font-size: 0.94rem; font-weight: 600; }
-  @media (min-width: 64.01rem) {
-    .card.wide { grid-column: span 2; grid-template: 1fr / 1.15fr 1fr; min-height: 25rem; }
-    .card.wide h3 { font-size: clamp(2.6rem, 4vw, 3.9rem); }
-    .card.wide .words { padding: 1.9rem 1.8rem 1.4rem; }
-    .card.wide p { font-size: 1.3rem; line-height: 1.45; }
-    .card.full { grid-column: 1 / -1; }
-  }
-  @media (max-width: 64rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 40rem) { .grid { grid-template-columns: minmax(0, 1fr); } .card { grid-template-rows: 12.5rem 1fr; } .filters { width: 100%; } .filters button { padding-inline: 0.35rem; font-size: 0.97rem; } }
-</style>
-  <section class="library" id="library" aria-labelledby="library-title">
-    <div class="library-head">
-      <h2 id="library-title">Pick a question</h2>
-      <!-- Shown by itself as soon as there is more than one kind of writing below. -->
-      <div class="filters" role="group" aria-label="Choose what to show">
-        <button type="button" data-show="all" aria-pressed="true">All</button>
-        <button type="button" data-show="podcast" aria-pressed="false">Podcast</button>
-        <button type="button" data-show="blog" aria-pressed="false">Blog</button>
-        <button type="button" data-show="story" aria-pressed="false">Short stories</button>
-      </div>
-    </div>
-    <div class="grid" id="grid"></div>
-    <button class="btn more" id="more" type="button" hidden></button>
-    <p class="unseen" id="status" role="status"></p>
-  </section>
+  .hero { position: relative; padding: 1.1rem var(--edge) 0; color: var(--sky-ink); overflow: hidden; }
+  .hero > * { position: relative; }
+  .stars { position: absolute !important; left: 0; top: 0; width: 100%; height: 40rem; transition: opacity 0.8s; }
+  [data-sky="day"] .stars { opacity: 0; }
+  /* The menu floats at the bottom, like the buttons in a lift, and lights up the floor you are on. */
+  .panel { position: fixed; z-index: 6; left: 50%; bottom: max(0.9rem, env(safe-area-inset-bottom)); translate: -50% 0; display: flex; gap: 0.15rem; max-width: calc(100vw - 1rem); padding: 0.3rem; border-radius: 0.6rem; background: #351440; color: #fff6e3; box-shadow: 0 0 0 2px #9a62b3, 0 0.6rem 2rem #0008; }
+  .panel a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 clamp(0.5rem, 2.3vw, 1.25rem); border-radius: 0.4rem; font-weight: 700; font-size: clamp(0.84rem, 3.7vw, 1.05rem); white-space: nowrap; text-decoration: none; transition: background 0.3s, color 0.3s; }
+  .panel a:hover { background: #532a61; }
+  .panel a[aria-current] { background: #f7b52c; color: #351440; }
+  /* A name plate hanging from the sign. */
+  .plate { position: relative; display: inline-block; margin: 1.5rem 0 1.5rem; padding: 0.45rem 1.1rem 0.5rem; border-radius: 0.25rem; background: #f7b52c; color: #351440; font: 800 1.5rem/1.1 var(--display); }
+  .plate::before, .plate::after { content: ""; position: absolute; bottom: 100%; width: 3px; height: 5rem; background: var(--steel); }
+  .plate::before { left: 1rem; } .plate::after { right: 1rem; }
+  .sign { display: flex; justify-content: space-between; margin: 0; padding-top: 0.12em; font: 800 clamp(4rem, 18.4vw, 19.5rem)/0.8 var(--display); letter-spacing: 0; }
+  .sign span { color: var(--c); text-shadow: 0 0 0.17em color-mix(in srgb, var(--c) 53%, transparent); transition: color 0.8s; animation: flick 0.9s both; animation-delay: calc(var(--i) * 0.13s); }
+  [data-sky="day"] .sign span { color: #351440; text-shadow: none; }
+  @keyframes flick { 0%, 18%, 30% { opacity: 0.15; } 12%, 24%, 100% { opacity: 1; } }
+  .frame { display: block; width: 100%; height: 3.6rem; color: var(--steel); }
+  .roof { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; }
+  .roof > div:first-child { flex: 1 1 26rem; max-width: 39rem; padding: 0 0 2.7rem; }
+  .roof h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
+  .roof p { margin-top: 0.8rem;  font-size: 1.2rem; }
+  .top-side { flex: 1 1 20rem; max-width: 35rem; display: flex; align-items: flex-end; justify-content: flex-end; gap: 1.7rem; }
+  .top-side > svg { flex: 1 1 0; height: 150px; }
+  #theme { flex: none; display: flex; flex-direction: column; align-items: center; margin-top: -3.7rem; padding: 0 0.5rem 1.6rem; border: 0; background: none; color: inherit; font-weight: 700; transform-origin: 50% 0; animation: sway 3s ease-in-out infinite; }
+  #theme::before { content: ""; width: 4px; height: 6.9rem; background: var(--steel); }
+  #theme::after { content: ""; order: 1; width: 2.1rem; height: 2.6rem; border-radius: 1.05rem 1.05rem 0.5rem 0.5rem; background: #ee6a4d; }
+  #theme span { order: 2; margin-top: 0.5rem; }
+  @keyframes sway { 50% { transform: rotate(3deg); } }
 
-<style>
-  .four { padding: clamp(3.5rem, 7vw, 6rem) var(--edge); background: var(--panel); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2rem 4rem; align-items: center; }
-  .four-intro p { margin-top: 1.1rem; max-width: 30rem; font-size: 1.15rem; }
-  /* Four boxes, and the place in the middle where they meet. */
-  .boxes { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-  .boxes a { color: #351440; text-decoration: none; }
-  .boxes strong { display: block; font: 800 clamp(1.45rem, 2.6vw, 2.2rem)/1 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
-  .boxes a:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
-  .boxes a:focus-visible { outline-color: var(--ink); z-index: 1; }
-  .box { display: flex; flex-direction: column; gap: 0.45rem; min-height: clamp(14rem, 25vw, 18rem); padding: clamp(0.9rem, 2vw, 1.5rem); background: var(--hue); border-radius: 0.35rem; }
-  .box.low { justify-content: flex-end; }
-  .boxes .meet { position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; display: grid; place-content: center; width: clamp(7.6rem, 16vw, 11rem); aspect-ratio: 1; padding: 0.7rem; border: 0.5rem solid var(--panel); border-radius: 50%; background: #351440; color: #fff; text-align: center; }
-  .meet strong { font-size: clamp(1.25rem, 2vw, 1.7rem); }
-  @media (max-width: 64rem) { .four { grid-template-columns: minmax(0, 1fr); } }
-</style>
-  <section class="four" id="four-boxes" aria-labelledby="four-title">
-    <div class="four-intro">
-      <h2 id="four-title">The Four Boxes</h2>
-      <p>Five short stories about one street. Four neighbours have one box each. In the last story, the boxes meet.</p>
-    </div>
-    <div class="boxes">
-      <a class="box" href="#malinis-birds" style="--hue:#f5a3bb"><strong>What I love</strong><span>Malini and the terrible birds</span></a>
-      <a class="box" href="#nothing-much" style="--hue:#83cbc0"><strong>What I'm good at</strong><span>Sunil, who does nothing much</span></a>
-      <a class="box low" href="#the-chair" style="--hue:#bda6ea"><strong>What the world needs</strong><span>Fathima and the red chair</span></a>
-      <a class="box low" href="#four-tins" style="--hue:#f7b52c"><strong>What I can be paid for</strong><span>Kumar and the fourth tin</span></a>
-      <a class="meet" href="#thursdays"><strong>Where they meet</strong></a>
-    </div>
-  </section>
+  .building { position: relative; margin-inline: var(--edge); padding-right: 7.75rem; background: var(--wall); color: var(--paper); border-block: 1.4rem solid var(--slab); }
+  .floor { padding: 2.5rem clamp(0.9rem, 2vw, 1.75rem) 1.75rem; }
+  .library-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.1rem 2.5rem; margin-bottom: 1.75rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .filters button { min-height: 46px; padding: 0.35rem 1.1rem; border: 2px solid #f7b52c; border-radius: 0.35rem; background: none; color: #f7b52c; font-weight: 700; }
+  .filters button[aria-pressed="true"] { background: #f7b52c; color: #351440; }
+  .storey { display: flex; gap: 0.85rem; padding-bottom: 0.85rem; border-bottom: 1rem solid var(--slab); }
+  .storey + .storey { margin-top: 1rem; }
+  .room { position: relative; flex: 1 1 0; height: 29.4rem; display: flex; flex-direction: column; background: var(--hue); color: #351440; overflow: hidden; transition: flex-grow 0.55s cubic-bezier(.3,1.2,.5,1), background 0.4s; }
+  .room.open { flex-grow: 3.2; }
+  .room .duo { position: relative; flex: 1 1 0; min-height: 0; width: 100%; padding: 0; border: 0; background: #1d0c25; overflow: hidden; }
+  .room .duo > :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.4s, transform 0.6s; }
+  .room .duo:hover > :is(img, svg) { transform: scale(1.05); }
+  .room .duo:focus-visible { outline: 4px solid #fff; outline-offset: -6px; }
+  .room .label { flex: none; min-height: 7.25rem; padding: 0.75rem 0.75rem 0.9rem; font: 800 1.38rem/1.02 var(--display); pointer-events: none; }
+  .room.dark { background: #a792b2; }
+  .room.dark .duo > :is(img, svg) { opacity: 0.18; }
+  .room .words { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; padding: 1.1rem 1.35rem 1.25rem; --button: #351440; --button-text: #fff; --ink: #351440; }
+  .room .words > :is(h3, p) { flex: 1 1 100%; }
+  .room h3 { font-size: clamp(1.9rem, 2.8vw, 2.6rem); }
+  .room .words p { line-height: 1.4; }
+  .room .kind { font-weight: 600; }
+  @media (min-width: 52.01rem) { .room:not(.open) .duo > :is(img, svg) { width: 29.5rem; inset: 0 auto auto calc(50% - var(--at, 0.5) * 29.5rem); } }
+  @media (max-width: 68rem) and (min-width: 52.01rem) { .room { height: 34rem; } .room .label { font-size: 1.15rem; } .room:not(.open) .duo > :is(img, svg) { width: 36rem; left: calc(50% - var(--at, 0.5) * 36rem); } }
 
-<style>
-  .notebook { padding: clamp(3rem, 6vw, 5rem) var(--edge); background: light-dark(#351440, #532a61); color: #fff; --button: #f7b52c; --button-text: #351440; --ink: #fff; }
-  .notebook .library-head { margin-bottom: 1.5rem; }
+  .desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); margin: 0 clamp(0.9rem, 2vw, 1.75rem); padding: 0; background: linear-gradient(#2a2460 0 83.33%, #191547 83.33%); }
+  .desk > div:first-child { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.35rem; padding: 2.5rem clamp(1.25rem, 3vw, 2.75rem); }
+  .desk h2 { font-size: clamp(2.6rem, 4.4vw, 4rem); color: #f7b52c; }
+  .bubble { position: relative; display: flex; align-items: center; width: 100%; min-height: 9.4rem; padding: 1.35rem 1.5rem; border-radius: 1.35rem; background: var(--paper); color: #351440; font: 800 clamp(1.6rem, 2.3vw, 2.05rem)/1.08 var(--display); }
+  .bubble::after { content: ""; position: absolute; right: -2.1rem; bottom: 1.9rem; width: 2.9rem; height: 2.4rem; background: var(--paper); clip-path: polygon(0 0, 100% 75%, 0 85%); }
+  .desk .btns { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .desk .btn { min-height: 50px; border-color: #f7b52c; background: #f7b52c; color: #351440; }
+  .desk .btn.line { background: none; color: #f7b52c; }
+  .stage { position: relative; aspect-ratio: 4 / 3; transition: transform 0.25s; }
+  .stage > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stage svg { pointer-events: none; }
+
+  .cinema { position: relative; margin: 0.9rem clamp(0.9rem, 2vw, 1.75rem); padding: 2.75rem clamp(1.5rem, 7vw, 7rem) 0; background: #160718; overflow: hidden; }
+  .cinema > svg { z-index: 1; }
+  .cinema h2 { position: relative; max-width: 47rem; margin: 0 auto; text-align: center; font-size: clamp(2.5rem, 4.8vw, 4.25rem); color: #f58d70; }
+  .films { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; margin-top: 2.1rem; }
+  .films a { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.6rem; text-decoration: none; }
+  .films strong { font: 800 1.75rem/1 var(--display); }
+  .films img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; box-shadow: 0 0 3.75rem color-mix(in srgb, var(--hue) 53%, transparent); }
+  .films a:hover strong { text-decoration: underline; }
+
+  .shaft { position: absolute; inset: 0 0 0 auto; width: 6.9rem; border-left: 0.9rem solid var(--slab); background: #1a0b22; overflow: hidden; }
+  .shaft::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 3px; background: #6d3a80; }
+  .car { position: absolute; top: 0; left: calc(50% - 42px); width: 84px; height: 132px; }
+
+  .street { position: relative; padding: clamp(3.5rem, 6vw, 5.5rem) var(--edge) 0; background: #efe6f4; color: #351440; --button: #351440; --button-text: #fff; --ink: #351440; transition: background 0.6s; overflow: hidden; }
+  .street.off { background: #1f1450; color: #f4ecf8; --button: #f7b52c; --button-text: #351440; --ink: #f4ecf8; }
+  .street-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; }
+  .street-head p { max-width: 38rem; margin-top: 1.1rem; font-size: 1.2rem; }
+  .street-head .btn { min-height: 56px; font-size: 1.15rem; }
+  .doorsteps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 1rem; min-height: 33rem; padding-top: 2.5rem; }
+  .house { display: block; text-decoration: none; color: #351440; }
+  .house::before { content: ""; display: block; height: var(--roof); margin-inline: var(--eave, 0); background: #351440; clip-path: var(--shape, none); }
+  .house > div { display: flex; flex-direction: column; gap: 0.85rem; padding: 0 1.35rem; background: var(--hue); }
+  .house .pic { aspect-ratio: 4 / 3; border: 6px solid var(--paper); border-bottom-width: 12px; }
+  .house strong { font: 800 2.1rem/0.95 var(--display); }
+  .house:hover strong { text-decoration: underline; text-decoration-thickness: 3px; }
+  .last-story { position: absolute; inset: 2.5rem 0; display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; visibility: hidden; }
+  .last-story .pic { height: 100%; }
+  .last-story h3 { font-size: clamp(2.5rem, 4.6vw, 4rem); color: #f58d70; }
+  .last-story p { margin: 1.1rem 0; font-size: 1.2rem; }
+  .street.off .house { visibility: hidden; }
+  .street.off .last-story { visibility: visible; }
+  .road { position: relative; height: 10.6rem; margin-inline: calc(-1 * var(--edge)); background: repeating-linear-gradient(90deg, #a48ad8 0 5rem, transparent 5rem 12rem) 0 8.6rem / 100% 7px no-repeat, linear-gradient(#a48ad8 0 12px, #351440 12px); }
+  .tuk { position: absolute; left: 56%; top: -18px; width: 200px; height: 143px; animation: drive 16s linear infinite; }
+  @keyframes drive { from { transform: translateX(-75vw); } to { transform: translateX(50vw); } }
+
+  .yours { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2.5rem 4rem; align-items: center; padding: clamp(3.5rem, 7vw, 6.5rem) var(--edge); background: #ffe7ae; color: #351440; }
+  .yours h2 { font-size: clamp(3rem, 6vw, 5.25rem); }
+  .yours label { display: block; margin-top: 1.1rem; font-size: 1.3rem; font-weight: 700; }
+  .yours textarea { display: block; width: 100%; min-height: 7rem; margin-top: 0.8rem; padding: 0.85rem 1rem; border: 2px solid #351440; border-radius: 0.35rem; background: #fff; color: #351440; resize: vertical; }
+  .yours p { margin-top: 0.8rem; }
+  .pane { display: grid; place-items: center; min-height: 27.5rem; padding: 2.25rem; border: 18px solid #351440; border-bottom-width: 38px; background: #1f1450; color: #cbbcf0; text-align: center; font: 800 clamp(2.75rem, 5.4vw, 5rem)/0.96 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; transition: background 0.5s, color 0.5s; }
+  .pane.lit { background: #ffd24d; color: #351440; }
+  .pane.long { font-size: clamp(1.5rem, 2.6vw, 2.4rem); line-height: 1.1; }
+
+  .notebook { padding: clamp(3rem, 6vw, 5rem) var(--edge); background: #351440; color: #fff; --button: #f7b52c; --button-text: #351440; --ink: #fff; }
   .notebook ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 2.5rem; }
   .notebook li { border-top: 2px solid #a582b3; padding-top: 0.9rem; }
   .notebook a { font: 800 1.5rem/1.1 var(--display); }
   .notebook li button { min-height: 44px; margin-top: 0.3rem; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
   .notebook li p { margin-top: 0.5rem; white-space: pre-wrap; }
+
+  .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3.5rem 4.5rem; align-items: end; padding: clamp(3.5rem, 7vw, 6.5rem) var(--edge); background: #f7b52c; color: #351440; --button: #351440; --button-text: #fff; --ink: #351440; }
+  .about h2 { font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
+  .lines { margin-top: 1.75rem; font: 800 clamp(3.6rem, 8.6vw, 7.75rem)/0.86 var(--display); letter-spacing: -0.035em; }
+  .lines span { display: block; width: fit-content; }
+  .lines .fall { transform: rotate(9deg); transform-origin: 0 50%; padding: 0.24em 0 0.42em; color: #a82a20; }
+  .about .text p { margin-top: 1.4rem; font-size: 1.2rem; }
+  .about .pic { aspect-ratio: 4 / 3; border: 12px solid #351440; border-bottom-width: 24px; }
+  .about .btn { margin-top: 1.5rem; }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; padding: 1.5rem var(--edge) 6rem; background: #351440; color: #fff; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  footer .name { font-weight: 800; }
+
+  @media (max-width: 52rem) {
+    .building { margin-inline: 0; padding-right: 0; } .shaft { display: none; }
+    .floor { padding-inline: var(--edge); } .desk, .cinema { margin-inline: var(--edge); }
+    .top-side { flex-basis: 100%; } .stars { height: 11rem; }
+    /* On a phone the rooms stack, and a closed room is one line you can tap. */
+    .storey { flex-direction: column; gap: 0.6rem; }
+    .room { flex: none; height: auto; }
+    .room:not(.open) { height: 5.6rem; }
+    .room:not(.open) .duo { position: absolute; inset: 0; width: 100%; height: 100%; background: none; }
+    .room:not(.open) .duo > :is(img, svg) { inset: 0 0 0 auto; width: 7.5rem; }
+    .room .label { display: flex; align-items: center; min-height: 0; height: 100%; margin-right: 7.5rem; padding: 0 1rem; position: relative; }
+    .room.open .duo { flex: none; height: 15rem; }
+    .desk { grid-template-columns: minmax(0, 1fr); background: #2a2460; } .bubble { min-height: 8rem; } .bubble::after { display: none; }
+    .films { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem; } .films a { flex: 0 0 82%; scroll-snap-align: center; }
+    .doorsteps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.8rem; } .house > div { padding-inline: 0.8rem; } .house strong { font-size: 1.5rem; }
+    .last-story { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.5rem; } .last-story .pic { height: 17rem; }
+    .yours, .about { grid-template-columns: minmax(0, 1fr); } .pane { min-height: 19rem; }
+  }
+  
 </style>
+<nav class="panel" aria-label="Main"><a href="#library">Questions</a><a href="#listen">Desk</a><a href="#watch">Cartoons</a><a href="#four-boxes">Street</a><a href="#about">About</a></nav>
+<header class="hero" id="top">
+  <svg class="stars" aria-hidden="true" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMin slice"><g fill="#fff6d3"><circle cx="40" cy="120" r="2"/><circle cx="180" cy="60" r="2.5"/><circle cx="330" cy="104" r="1.5"/><circle cx="470" cy="40" r="2"/><circle cx="610" cy="96" r="2.5"/><circle cx="780" cy="110" r="1.5"/><circle cx="22" cy="400" r="2"/><circle cx="1420" cy="330" r="2"/><circle cx="1400" cy="150" r="2.5"/><circle cx="1010" cy="420" r="2"/></g></svg>
+  <h1 class="sign" aria-label="Purpose"><span aria-hidden="true" style="--c:#f7b52c;--i:0">P</span><span aria-hidden="true" style="--c:#f5a3bb;--i:1">U</span><span aria-hidden="true" style="--c:#83cbc0;--i:2">R</span><span aria-hidden="true" style="--c:#f58d70;--i:3">P</span><span aria-hidden="true" style="--c:#bda6ea;--i:4">O</span><span aria-hidden="true" style="--c:#f7b52c;--i:5">S</span><span aria-hidden="true" style="--c:#f5a3bb;--i:6">E</span></h1>
+  <svg class="frame" aria-hidden="true" viewBox="0 0 1296 60" preserveAspectRatio="none"><g stroke="currentColor" stroke-width="5" fill="none"><path d="M0 4H1296M60 4V60M250 4V60M440 4V60M630 4V60M820 4V60M1010 4V60M1236 4V60"/><path stroke-width="3" d="M60 60L250 4M250 60L440 4M440 60L630 4M630 60L820 4M820 60L1010 4M1010 60L1236 4"/></g></svg>
+  <div class="roof">
+    <div><span class="plate">by Aqeeb</span><h2>Welcome. I'm glad you're here.</h2><p>This is my home for podcasts, blogs and short stories about life, work and faith. Pick a question, stay for a story, and leave with an answer of your own.</p></div>
+    <div class="top-side"><svg aria-hidden="true" viewBox="0 0 360 150"><g fill="#6d3a80"><path d="M10 50h90v62H10zM2 52L55 20 108 52zM20 112h8v38h-8zM82 112h8v38h-8z"/></g><path d="M108 80Q170 108 228 76" fill="none" stroke="#a582b3" stroke-width="3"/><path d="M124 90l26 5-3 32-26-5z" fill="#f5a3bb"/><path d="M160 95h24v30h-24z" fill="#83cbc0"/><path d="M194 92l22-6 5 30-22 5z" fill="#f7b52c"/><path d="M226 74h5v76h-5z" fill="#6d3a80"/><path d="M280 150v-44q0-14 14-14h16q14 0 14 14v44z" fill="#f58d70"/><circle cx="302" cy="68" r="19" fill="#a8683f"/><path d="M282 68q0-25 21-25t19 20q-18 2-25-8-5 10-15 13z" fill="#8a7be0"/><path d="M322 112l24-18" stroke="#a8683f" stroke-width="10" stroke-linecap="round"/></svg><button id="theme" type="button"><span></span></button></div>
+  </div>
+</header>
+
+<main>
+  <div class="building" id="building">
+    <section class="floor" id="library" aria-labelledby="library-title">
+      <div class="library-head">
+        <h2 id="library-title">Every room is a question.</h2>
+        <!-- Turns the lights off in the rooms you didn't ask for. -->
+        <div class="filters" role="group" aria-label="Choose which rooms are lit">
+          <button type="button" data-show="all" aria-pressed="true">Everything</button>
+          <button type="button" data-show="podcast" aria-pressed="false">Podcast</button>
+          <button type="button" data-show="story" aria-pressed="false">Short stories</button>
+          <button type="button" data-show="blog" aria-pressed="false">Blog</button>
+        </div>
+      </div>
+      <div id="grid"></div>
+      <p class="unseen" id="status" role="status"></p>
+    </section>
+
+    <section class="desk" id="listen" aria-labelledby="listen-title">
+      <div>
+        <h2 id="listen-title">Nobody ever asks the desk.</h2>
+        <p class="bubble" id="says" aria-live="polite"></p>
+        <div class="btns"><button class="btn line" id="ask-desk" type="button">Ask it again</button><button class="btn" id="play" type="button">Play episode 1</button></div>
+        <audio id="episode" preload="none" src="episode-1-new.mp3"></audio>
+      </div>
+      <div class="stage" id="stage"><img src="art/desk.jpg" alt="A wooden desk with a face, talking into a microphone in a dark office"><svg id="eyes" aria-hidden="true" viewBox="0 0 1200 900"><circle cx="529.500" cy="596" r="46" fill="#fffaf0"/><circle cx="670.500" cy="596" r="46" fill="#fffaf0"/><g data-pupils="1"><circle cx="521" cy="600" r="22" fill="#351440"/><circle cx="662" cy="600" r="22" fill="#351440"/><circle cx="514" cy="592" r="7" fill="#fff"/><circle cx="655" cy="592" r="7" fill="#fff"/></g></svg></div>
+    </section>
+
+    <section class="cinema" id="watch" aria-labelledby="watch-title">
+      <svg aria-hidden="true" viewBox="0 0 80 100" preserveAspectRatio="none" style="position: absolute; left: 0; top: 0; width: clamp(14px, 5.4vw, 80px); height: 100%"><path d="M0 0h80Q62 60 70 100H0z" fill="#d8432b"/><path d="M14 0h12Q24 60 18 100H8zM44 0h12Q48 60 48 100H34z" fill="#a82a20"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 80 100" preserveAspectRatio="none" style="position: absolute; right: 0; top: 0; width: clamp(14px, 5.4vw, 80px); height: 100%; transform: scaleX(-1)"><path d="M0 0h80Q62 60 70 100H0z" fill="#d8432b"/><path d="M14 0h12Q24 60 18 100H8zM44 0h12Q48 60 48 100H34z" fill="#a82a20"/></svg>
+      <h2 id="watch-title">Three cartoons, each under a minute.</h2>
+      <div class="films">
+        <a href="cartoons/index.html#desk" style="--hue:#f7b52c"><strong>I've had six bosses</strong><img src="cartoons/desk.jpg" alt=""></a>
+        <a href="cartoons/index.html#stairs" style="--hue:#f58d70"><strong>Nimal takes the stairs</strong><img src="cartoons/stairs.jpg" alt=""></a>
+        <a href="cartoons/index.html#night" style="--hue:#6d62b8"><strong>9:48 p.m.</strong><img src="cartoons/night.jpg" alt=""></a>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" style="position: relative; display: block; width: calc(100% + 2 * clamp(24px, 7vw, 112px)); margin: 24px calc(-1 * clamp(24px, 7vw, 112px)) 0; height: 170px"><g fill="#7a1f2a"><rect x="20" y="86" width="150" height="100" rx="18"/><rect x="190" y="86" width="150" height="100" rx="18"/><rect x="360" y="86" width="150" height="100" rx="18"/><rect x="530" y="86" width="150" height="100" rx="18"/><rect x="700" y="86" width="150" height="100" rx="18"/><rect x="870" y="86" width="150" height="100" rx="18"/><rect x="1040" y="86" width="150" height="100" rx="18"/></g><g fill="#4c2459"><circle cx="265" cy="58" r="38"/><circle cx="435" cy="64" r="34"/><circle cx="435" cy="24" r="14"/><circle cx="775" cy="58" r="38"/><path d="M735 58q-4-46 40-46t40 46v50h-80z"/><circle cx="945" cy="66" r="32"/><path d="M912 56h66l12 8h-78z"/></g></svg>
+    </section>
+    <div class="shaft" aria-hidden="true"><div class="car" id="car"><svg viewBox="0 0 84 132" width="84" height="132"><path d="M30 0h24v14H30z" fill="#ee6a4d"/><path d="M0 12h84v120H0z" fill="#f7b52c"/><path d="M6 18h72v108H6z" fill="#fff1bd"/><path d="M12 126V84q0-10 10-10h10q10 0 10 10v42z" fill="#f7b52c"/><circle cx="27" cy="56" r="14" fill="#8a5232"/><path d="M12 56q-2-19 15-19t15 17q-14 0-18-6-3 6-12 8z" fill="#1a0b22"/><path d="M44 126V84q0-10 10-10h10q10 0 10 10v42z" fill="#351440"/><circle cx="59" cy="56" r="14" fill="#a8683f"/><path d="M45 54q-2-17 14-17t14 17q-6-8-14-8t-14 8z" fill="#8d8797"/><path d="M22 62q5 5 10 0M54 62q5 5 10 0" fill="none" stroke="#351440" stroke-width="2.500" stroke-linecap="round"/><circle cx="22" cy="55" r="1.800" fill="#351440"/><circle cx="32" cy="55" r="1.800" fill="#351440"/><circle cx="54" cy="55" r="1.800" fill="#351440"/><circle cx="64" cy="55" r="1.800" fill="#351440"/></svg></div></div>
+  </div>
+
+  <section class="street" id="four-boxes" aria-labelledby="four-title">
+    <div class="street-head">
+      <div><h2 id="four-title">The Four Boxes</h2><p>Five short stories about one street. Four neighbours have one box each. In the last story, the boxes meet.</p></div>
+      <button class="btn" id="power" type="button" aria-pressed="false">It's Thursday, seven o'clock. Cut the power</button>
+    </div>
+    <div class="doorsteps">
+      <a class="house" href="#malinis-birds" style="--hue:#f5a3bb;--roof:4.4rem;--shape:polygon(0 100%,50% 0,100% 100%)"><div style="padding-block:1.35rem 2.5rem"><div class="pic" data-draw="malinis-birds"></div><strong>What I love</strong><span>Malini and the terrible birds</span></div></a>
+      <a class="house" href="#nothing-much" style="--hue:#83cbc0;--roof:1.25rem;--eave:-6px"><div style="padding-block:3.75rem 4.6rem"><div class="pic" data-draw="nothing-much"></div><strong>What I'm good at</strong><span>Sunil, who does nothing much</span></div></a>
+      <a class="house" href="#the-chair" style="--hue:#bda6ea;--roof:5.6rem;--shape:polygon(0 100%,50% 0,100% 100%)"><div style="padding-block:1.35rem 2.1rem"><div class="pic" data-draw="the-chair"></div><strong>What the world needs</strong><span>Fathima and the red chair</span></div></a>
+      <a class="house" href="#four-tins" style="--hue:#f7b52c;--roof:1.25rem;--eave:-6px"><div style="padding-block:2.25rem 3rem"><div class="pic" data-draw="four-tins"></div><strong>What I can be paid for</strong><span>Kumar and the fourth tin</span></div></a>
+      <div class="last-story"><div class="pic" data-draw="thursdays"></div><div><h3>What if the boxes touched?</h3><p>On Thursday at seven the power goes out, and the whole street comes outside to check that it's everybody.</p><a class="btn" href="#thursdays">Read the last story</a></div></div>
+    </div>
+    <div class="road" aria-hidden="true"><svg class="tuk" viewBox="0 0 210 150" style="position: absolute; left: 56%; top: -18px; width: 200px; height: 143px"><path d="M14 58Q14 12 52 8h70q22 0 40 46z" fill="#1d0c25"/><path d="M14 56h150l22 34v28H14z" fill="#d8432b"/><path d="M14 92h172v14H14z" fill="#f7b52c"/><path d="M34 40h50v46H34z" fill="#5a1420"/><circle cx="60" cy="52" r="11" fill="#a8683f"/><path d="M46 86V74q0-10 14-10t14 10v12z" fill="#f5a3bb"/><path d="M104 38h40l16 34h-56z" fill="#bfe6f0"/><circle cx="126" cy="54" r="10" fill="#7d4a2c"/><path d="M114 72q0-10 12-10t12 10z" fill="#fffaf0"/><circle cx="184" cy="86" r="8" fill="#fff6d3"/><g><circle cx="46" cy="122" r="21" fill="#160718"/><circle cx="46" cy="122" r="9" fill="#d6dbe6"/><circle cx="154" cy="122" r="21" fill="#160718"/><circle cx="154" cy="122" r="9" fill="#d6dbe6"/></g></svg></div>
+  </section>
+
+  <section class="yours" id="yours" aria-labelledby="yours-title">
+    <div><h2 id="yours-title">Now light your own window.</h2><label for="mine" id="mine-ask"></label><textarea id="mine" placeholder="Write your answer"></textarea><p id="mine-kept" role="status"></p></div>
+    <div class="pane" id="pane" aria-hidden="true"></div>
+  </section>
+
   <!-- Appears once a visitor has written an answer. It is kept only in their own browser. -->
   <section class="notebook" id="notebook" aria-labelledby="nb-title" hidden>
-    <div class="library-head">
-      <div><h2 id="nb-title">Your answers</h2><p>Kept in this browser. Only someone using it can see them.</p></div>
-      <button class="btn" id="copy-all" type="button">Copy my answers</button>
-    </div>
+    <div class="library-head"><div><h2 id="nb-title">Your answers</h2><p>Kept in this browser. Only someone using it can see them.</p></div><button class="btn" id="copy-all" type="button">Copy my answers</button></div>
     <ul id="nb-list"></ul>
   </section>
 
-<style>
-  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.5rem 4rem; align-items: start; padding: clamp(3.5rem, 7vw, 6rem) var(--edge); background: light-dark(#f7b52c, #351440); }
-  .about h2 { font-size: clamp(3.4rem, 9vw, 7rem); line-height: 0.88; color: light-dark(#351440, #f7b52c); }
-  .about p { max-width: 38rem; font-size: 1.15rem; }
-  .about p + p { margin-top: 1.1rem; }
-  .about p:first-child { font: 800 clamp(1.8rem, 3.4vw, 2.6rem)/1.08 var(--display); text-wrap: balance; }
-  .about .btn { margin-top: 1.7rem; }
-  footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; padding: 1.5rem var(--edge); background: light-dark(#351440, #14071a); color: #fff; }
-  @media (max-width: 52rem) { .about { grid-template-columns: minmax(0, 1fr); } }
-</style>
   <section class="about" id="about" aria-labelledby="about-title">
-    <h2 id="about-title">I'm Aqeeb</h2>
-    <div>
-      <p>I&nbsp;sell. I&nbsp;train. I&nbsp;speak. I&nbsp;write. I&nbsp;fall&nbsp;over. I&nbsp;get&nbsp;up.</p>
-      <p>The falling over started at rugby practice, when eighty kilos ran straight at my fifty. <a href="#knocked-down">I got up</a>, and I've been trying things ever since.</p>
+    <div><h2 id="about-title">I'm Aqeeb</h2><p class="lines"><span>I sell.</span> <span>I train.</span> <span>I speak.</span> <span>I write.</span> <span class="fall">I fall over.</span> <span>I get up.</span></p></div>
+    <div class="text">
+      <div class="pic" data-draw="knocked-down"></div>
+      <p>The falling over started at rugby practice, when eighty kilos ran straight at my fifty. <a href="#knocked-down">I&nbsp;got&nbsp;up</a>, and I've been trying things ever since.</p>
       <p>I learned about friendship from <a href="#friends">one rice parcel</a>, ten hungry friends and four faiths.</p>
       <p>Purpose is where I share what I'm still learning, usually before I've finished learning it.</p>
       <a class="btn" href="https://aqeebimtiaz.medium.com/">Read my earlier posts on Medium</a>
     </div>
   </section>
 </main>
-<footer><a class="name" href="#top">Purpose</a><nav aria-label="Footer"><a href="#library">Questions</a><a href="cartoons/">Cartoons</a><a href="#about">About</a><a href="#top">Back to the top</a></nav></footer>
+<footer><a class="name" href="#top">Purpose</a><a href="#top">Take the lift back to the roof</a></footer>
 
 <!-- THE WRITING
      To add something new, copy one <article> and change its text.
-     The first one opens the page at the top, so it comes last in the list.
+     Each one becomes a room in the building, five to a floor.
      data-slug  the end of its link, such as #my-new-post (letters, digits and hyphens)
      data-kind  "podcast", "blog" or "story": sets which button shows it
      data-art   a drawing from the script below. Leave it out and the title's sound wave becomes the picture.
      data-pic   or a picture file, such as art/desk.jpg, in place of a drawing
      data-hue   its colour (keep it light enough for dark text)
+     data-at    how far across the picture its subject sits, from 0 to 1 (0.5 if left out)
      data-date  shown on its card
      data-ask   the question put to the reader at the end
      For an episode, put <audio controls src="episode-1.mp3"></audio> or a <video> in the body. -->
@@ -287,10 +351,10 @@
       <p><strong>The desk:</strong> It was never the furniture.</p>
       <p><strong>Aqeeb:</strong> So here's my question for you. If your desk had a microphone tomorrow, what would it say about you? I'm Aqeeb. This is Purpose.</p>
     </details>
-    <p class="origin">Fiction. The desk and the chair are computer voices. The question at the end is in my own voice. Based on <a href="https://aqee.substack.com/p/behind-the-desk">my June 2026 essay on Substack</a>. <a href="cartoons/#desk">Watch the cartoon</a></p>
+    <p class="origin">Fiction. The desk and the chair are computer voices. The question at the end is in my own voice. Based on <a href="https://aqee.substack.com/p/behind-the-desk">my June 2026 essay on Substack</a>. <a href="cartoons/index.html#desk">Watch the cartoon</a></p>
   </article>
   <!-- The Four Boxes: five stories that belong together. The boxes section above links to each one. -->
-  <article data-slug="malinis-birds" data-kind="story" data-date="The Four Boxes, 1 of 5" data-art="birds" data-hue="#f5a3bb" data-ask="What do you love enough to do badly?">
+  <article data-slug="malinis-birds" data-at="0.52" data-kind="story" data-date="The Four Boxes, 1 of 5" data-art="birds" data-hue="#f5a3bb" data-ask="What do you love enough to do badly?">
     <h3>What would you do badly, forever?</h3>
     <p class="lead">Malini paints birds. They are not good birds.</p>
     <p>Her crow looks like an umbrella. Her owl looks like a man who has just been told the price of something. Her nephew once guessed "potato", and it was a flamingo.</p>
@@ -318,7 +382,7 @@
     <p class="big">"Yes, Seeya. But you're the one who knows which."</p>
     <p class="origin">Fiction. The second of five stories in The Four Boxes. This box is <a href="#four-boxes">what I'm good at</a>. Seeya means grandfather in Sinhala.</p>
   </article>
-  <article data-slug="the-chair" data-kind="story" data-date="The Four Boxes, 3 of 5" data-art="chair" data-hue="#bda6ea" data-ask="What small thing is missing where you live?">
+  <article data-slug="the-chair" data-at="0.46" data-kind="story" data-date="The Four Boxes, 3 of 5" data-art="chair" data-hue="#bda6ea" data-ask="What small thing is missing where you live?">
     <h3>What's missing from your street?</h3>
     <p class="lead">There is no seat at the bus stop. Everybody on the street knows this. They have known it for nineteen years.</p>
     <p>Fathima knows it from her kitchen window. She watches the old man from number 9 lean on the pole. She watches a woman with two bags and a baby put down one bag, then pick it up, then put down the other.</p>
@@ -332,7 +396,7 @@
     <p>The bus is late. For the first time in nineteen years, nobody minds.</p>
     <p class="origin">Fiction. The third of five stories in The Four Boxes. This box is <a href="#four-boxes">what the world needs</a>.</p>
   </article>
-  <article data-slug="four-tins" data-kind="story" data-date="The Four Boxes, 4 of 5" data-art="tins" data-hue="#f7b52c" data-ask="What would you write on the fourth tin?">
+  <article data-slug="four-tins" data-at="0.8" data-kind="story" data-date="The Four Boxes, 4 of 5" data-art="tins" data-hue="#f7b52c" data-ask="What would you write on the fourth tin?">
     <h3>What is your work worth?</h3>
     <p class="lead">Kumar drives a three-wheeler and keeps his money in four tins. Rent. School. Fuel. The fourth tin has no label.</p>
     <p>He is not ashamed of the tins. A man on the radio said to follow your dreams, and Kumar laughed so hard he missed a turning. His dreams don't take passengers at five in the morning. He does.</p>
@@ -346,7 +410,7 @@
     <p>He drops it in the fourth tin. Then he looks for a pen.</p>
     <p class="origin">Fiction. The fourth of five stories in The Four Boxes. This box is <a href="#four-boxes">what I can be paid for</a>.</p>
   </article>
-  <article data-slug="thursdays" data-kind="story" data-date="The Four Boxes, 5 of 5" data-art="lane" data-hue="#f58d70" data-ask="Who on your street has the box you're missing?">
+  <article data-slug="thursdays" data-at="0.6" data-kind="story" data-date="The Four Boxes, 5 of 5" data-art="lane" data-hue="#f58d70" data-ask="Who on your street has the box you're missing?">
     <h3>What if the boxes touched?</h3>
     <p class="lead">On Thursday at seven the power goes out, and the whole street comes outside to check that it's everybody.</p>
     <p>It's everybody.</p>
@@ -364,7 +428,7 @@
     <p class="big">They would tell you it was Thursday.</p>
     <p class="origin">Fiction. The last of five stories in <a href="#four-boxes">The Four Boxes</a>. They grew out of an exercise in my May 2020 post, Create Your Purpose, which drew on Jay Shetty's Find Your Purpose program and the model many people call ikigai.</p>
   </article>
-  <article data-slug="stairs" data-kind="story" data-date="December 2026" data-pic="art/stairs.jpg" data-hue="#f58d70" data-ask="Who do you know who takes the stairs?">
+  <article data-slug="stairs" data-at="0.38" data-kind="story" data-date="December 2026" data-pic="art/stairs.jpg" data-hue="#f58d70" data-ask="Who do you know who takes the stairs?">
     <h3>Who takes the stairs?</h3>
     <p class="lead">Nimal takes the stairs. Not for his health. The lift is always full by the time he gets there.</p>
     <p>He comes in before the cleaners leave. They nod at each other, the only people who know what the floor looks like when it's clean.</p>
@@ -378,9 +442,9 @@
     <p>Four months later there is a letter on the boss's desk, and everybody is shocked. He never said anything! In the exit interview they ask him when he first thought about leaving.</p>
     <p>Nimal thinks about it.</p>
     <p>"What day was the cake?" he says.</p>
-    <p class="origin">Fiction, from the world of <a href="https://aqee.substack.com/p/behind-the-desk">my essay Behind the Desk</a>. <a href="cartoons/#stairs">Watch the cartoon</a></p>
+    <p class="origin">Fiction, from the world of <a href="https://aqee.substack.com/p/behind-the-desk">my essay Behind the Desk</a>. <a href="cartoons/index.html#stairs">Watch the cartoon</a></p>
   </article>
-  <article data-slug="nine-forty-eight" data-kind="story" data-date="December 2026" data-pic="art/night.jpg" data-hue="#bda6ea" data-ask="Who would you pull your chair over for?">
+  <article data-slug="nine-forty-eight" data-at="0.46" data-kind="story" data-date="December 2026" data-pic="art/night.jpg" data-hue="#bda6ea" data-ask="Who would you pull your chair over for?">
     <h3>Who's awake at 9:48?</h3>
     <p class="lead">At 9:48 p.m. her phone lights up. "Still awake?" It's her manager.</p>
     <p>She looks at it the way you look at a spider. If neither of you moves, perhaps nothing has happened.</p>
@@ -395,7 +459,7 @@
     <p>It takes longer than it should. There are forms. There are people who study the carpet. But there are two chairs on her side of the table, and by the end of the month there are five.</p>
     <p>One night at 9:48 her phone lights up. She watches it for a second. It's Priya. "We're with you. Also, did you eat?"</p>
     <p>In the morning she wears the green shirt.</p>
-    <p class="origin">Fiction, from the world of <a href="https://aqee.substack.com/p/behind-the-desk">my essay Behind the Desk</a>. If this is happening to you, it isn't your fault. Keep the messages and tell someone you trust. <a href="cartoons/#night">Watch the cartoon</a></p>
+    <p class="origin">Fiction, from the world of <a href="https://aqee.substack.com/p/behind-the-desk">my essay Behind the Desk</a>. If this is happening to you, it isn't your fault. Keep the messages and tell someone you trust. <a href="cartoons/index.html#night">Watch the cartoon</a></p>
   </article>
   <article data-slug="behind-the-desk" data-kind="blog" data-date="June 2026" data-pic="art/bosses.jpg" data-hue="#83cbc0" data-ask="Are you silent because you are wise, or because you are afraid?">
     <h3>Who's really behind the desk?</h3>
@@ -427,7 +491,7 @@
     <p class="big">At school, we had learned to see the heart first.</p>
     <p class="origin">From a post I wrote in April 2019</p>
   </article>
-  <article data-slug="cant-quit" data-kind="blog" data-date="August 2022" data-art="door" data-hue="#bda6ea" data-ask="What one thing could you learn where you stand?">
+  <article data-slug="cant-quit" data-at="0.72" data-kind="blog" data-date="August 2022" data-art="door" data-hue="#bda6ea" data-ask="What one thing could you learn where you stand?">
     <h3>What if you can't quit yet?</h3>
     <p class="lead">There was a time when I worked in sales and wanted something different. I also had bills to pay, so walking out wasn't an option.</p>
     <p>I looked for a side door instead. I studied for a trainer qualification and joined a Toastmasters club. Before long I was training people and speaking in public.</p>
@@ -436,7 +500,7 @@
     <p>You never know which door it will open.</p>
     <p class="origin">From <a href="https://aqeebimtiaz.medium.com/create-your-purpose-quadrants-of-potentials-9c24c7c38664">my August 2022 post on Medium</a>, which draws on Jay Shetty's book Think Like a Monk</p>
   </article>
-  <article data-slug="slow-start" data-kind="blog" data-date="July 2019" data-art="cricket" data-hue="#83cbc0" data-ask="What are you building in your middle overs?">
+  <article data-slug="slow-start" data-at="0.55" data-kind="blog" data-date="July 2019" data-art="cricket" data-hue="#83cbc0" data-ask="What are you building in your middle overs?">
     <h3>Does a slow start matter?</h3>
     <p class="lead">Imagine your life is 50 overs of cricket.</p>
     <p>At the 2019 World Cup, Sri Lanka came out swinging, then lost wickets in the middle. New Zealand began so quietly you could have looked away, and kept building. England started well and kept their heads.</p>
@@ -454,7 +518,7 @@
     <p class="big">It takes strength to lose an argument and keep a friend.</p>
     <p class="origin">From <a href="https://aqeebimtiaz.medium.com/the-mystery-of-e-in-ego-and-the-beauty-to-let-go-9d34c527fa56">my December 2018 post on Medium</a></p>
   </article>
-  <article data-slug="everything-stops" data-kind="blog" data-date="April 2020" data-art="night" data-hue="#a9b8f0" data-ask="What was worth more to you then, and is it still?">
+  <article data-slug="everything-stops" data-at="0.64" data-kind="blog" data-date="April 2020" data-art="night" data-hue="#a9b8f0" data-ask="What was worth more to you then, and is it still?">
     <h3>What matters when everything stops?</h3>
     <p class="lead">In April 2020 the world shut its doors. Factories stopped. The air cleared. Rich or poor, we stayed home.</p>
     <p>In the quiet, the price tags changed. A nurse was worth more than a football star. A farmer was worth more than an entertainer. Family was worth more than money.</p>
@@ -654,28 +718,64 @@
   }
   const kinds = new Set(stories.map(s => s.kind));
 
-  /* ---------- The question at the top ---------- */
-  const N = 44, wave = $("wave");
-  let at = 0;
-  wave.innerHTML = bars(stories[0].title, N);
-  // Words never break in the middle.
-  const words = t => t.split(" ").map(w => `<span class="word">${esc(w)}</span>`).join(" ");
-  const letterAt = i => Math.floor(i * stories[at].title.length / N);
-  const setBars = () => [...wave.children].forEach((b, i) => { b.style.transform = `scaleY(${level(stories[at].title[letterAt(i)]) / 100})`; });
-  function ask(i, say) {
-    at = (i + stories.length) % stories.length;
-    const s = stories[at];
-    document.querySelector(".hero").style.setProperty("--hue", s.hue);
-    $("question").innerHTML = `<span>${words(s.title)}</span>` + stories.map(x => `<span class="size" aria-hidden="true">${words(x.title)}</span>`).join("");
-    $("art").innerHTML = draw(s);
-    $("read").href = "#" + s.slug;
-    $("read").textContent = { podcast: "Listen to the episode", story: "Read the story" }[s.kind] || "Read my answer";
-    setBars();
-    if (say) $("said").textContent = s.title;
+  /* ---------- The cord on the roof: night and morning ---------- */
+  const root = document.documentElement;
+  const setSky = day => {
+    if (day) root.dataset.sky = "day"; else delete root.dataset.sky;
+    $("theme").firstElementChild.textContent = day ? "Pull for night" : "Pull for morning";
+  };
+  $("theme").onclick = () => {
+    const day = root.dataset.sky !== "day";
+    setSky(day); root.dataset.theme = day ? "light" : "dark"; // stories open in the same light
+    try { localStorage.setItem("purpose-sky", day ? "day" : "night"); } catch { /* lasts for this visit */ }
+  };
+  let kept = null;
+  try { kept = localStorage.getItem("purpose-sky"); } catch { /* starts at night */ }
+  setSky(kept === "day");
+  if (kept) root.dataset.theme = kept === "day" ? "light" : "dark";
+  document.querySelectorAll("[data-draw]").forEach(el => { const s = stories.find(x => x.slug === el.dataset.draw); if (s) el.innerHTML = draw(s); });
+
+  /* ---------- The lift follows you down ---------- */
+  const building = $("building"), car = $("car");
+  const stops = [...document.querySelectorAll(".panel a")].map(link => ({ link, at: $(link.hash.slice(1)) }));
+  let waiting = false;
+  function lift() {
+    waiting = false;
+    const b = building.getBoundingClientRect();
+    // Light up the floor you are on in the menu.
+    const on = stops.filter(x => x.at.getBoundingClientRect().top < innerHeight * 0.45).pop();
+    stops.forEach(x => { if (x === on) x.link.setAttribute("aria-current", "true"); else x.link.removeAttribute("aria-current"); });
+    car.style.transform = `translateY(${Math.max(20, Math.min(b.height - 200, innerHeight * 0.45 - b.top))}px)`;
   }
-  ask(0);
-  $("prev").onclick = () => ask(at - 1, true);
-  $("next").onclick = () => ask(at + 1, true);
+  const soon = () => { if (!waiting) { waiting = true; requestAnimationFrame(lift); } };
+  addEventListener("scroll", soon, { passive: true }); addEventListener("resize", soon);
+
+  /* ---------- The desk: lines from episode 1 ---------- */
+  const SAYS = ["Somebody in this office lied. I know who.", "Eleven years. Six bosses. Four dead plants.", "And then he thumped me. Me! I hadn't said a word.", "He clapped longer than anyone.", "A boss, listening.", "It was never the furniture."];
+  let line = 0;
+  $("says").textContent = SAYS[0];
+  $("ask-desk").onclick = () => {
+    line = (line + 1) % SAYS.length;
+    $("says").textContent = SAYS[line];
+    if (!root.classList.contains("grownup")) $("stage").style.transform = `rotate(${line ? (line % 2 ? -1.2 : 1.2) : 0}deg)`;
+  };
+  const episode = $("episode");
+  $("play").onclick = () => { if (episode.paused) episode.play().catch(() => { $("play").textContent = "Couldn't play. Try again"; }); else episode.pause(); };
+  for (const name of ["play", "pause", "ended"]) episode.addEventListener(name, () => { $("play").textContent = episode.paused ? (episode.currentTime && !episode.ended ? "Carry on listening" : "Play episode 1") : "Pause episode 1"; });
+  // Its eyes follow the pointer.
+  addEventListener("pointermove", e => {
+    if (calm.matches) return;
+    const r = $("eyes").getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.66), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) * 20;
+    $("eyes").querySelector("[data-pupils]").setAttribute("transform", `translate(${(8 + dx / d * k).toFixed(1)} ${(-4 + dy / d * k).toFixed(1)})`);
+  }, { passive: true });
+
+  /* ---------- The power cut ---------- */
+  $("power").onclick = () => {
+    const off = $("four-boxes").classList.toggle("off");
+    $("power").setAttribute("aria-pressed", String(off));
+    $("power").textContent = off ? "Bring the lights back" : "It's Thursday, seven o'clock. Cut the power";
+  };
+
   /* ---------- Answers, kept in this browser only ---------- */
   let answers = {}, removed = null, canSave = true;
   try { localStorage.setItem("purpose-test", "1"); localStorage.removeItem("purpose-test"); } catch { canSave = false; }
@@ -708,33 +808,66 @@
     setTimeout(() => { b.textContent = "Copy my answers"; }, 2500);
   };
 
-  /* ---------- The list ---------- */
-  // Long lists start with six, so the rest of the page is easy to reach.
-  const FIRST = 6;
-  let kind = "all", whole = false;
-  const showing = () => [...stories.slice(1), ...stories.slice(0, 1)].filter(s => kind === "all" || s.kind === kind);
+  /* ---------- The rooms: five to a floor, one open on each ---------- */
+  const PER = 5;
+  let kind = "all", chosen = stories[0];
+  const storeys = times(Math.ceil(stories.length / PER), i => i + ",").split(",").slice(0, -1).map(i => stories.slice(i * PER, i * PER + PER));
+  const opened = storeys.map((row, i) => row[[0, 2, 3][i % 3]] || row[0]);
+  const showing = () => stories.filter(s => kind === "all" || s.kind === kind);
   const buttons = [...document.querySelectorAll(".filters button")];
+  $("grid").innerHTML = storeys.map(row => `<div class="storey">${row.map(s => `<article class="room" data-room="${esc(s.slug)}" style="--hue:${esc(s.hue)};--at:${esc(s.at || .5)}"><button class="duo" type="button" aria-label="${esc(s.title)}">${draw(s)}</button><div class="label" aria-hidden="true">${esc(s.title)}</div><div class="words"></div></article>`).join("")}</div>`).join("");
+  const room = s => document.querySelector(`[data-room="${s.slug}"]`);
   function list() {
-    const every = showing(), cut = !whole && every.length > FIRST + 2, some = cut ? every.slice(0, FIRST) : every, odd = some.length % 2;
-    $("more").hidden = !cut;
-    $("more").textContent = `Show all ${every.length} questions`;
-    $("grid").innerHTML = some.map((s, i) => `<a class="card${odd && i === some.length - 1 ? " wide full" : [0, 3, 4].includes(i % 6) ? " wide" : ""}" href="#${esc(s.slug)}" style="--hue:${esc(s.hue)}">
-      <div class="pic" aria-hidden="true">${draw(s)}</div>
-      <div class="words"><h3>${esc(s.title)}</h3><p>${esc(s.lead)}</p>
-      <div class="foot"><span>${[kinds.size > 1 && KIND[s.kind], esc(s.date || "")].filter(Boolean).join(", ")}</span><b>${answers[s.slug] ? "You answered" : s.go}</b></div></div></a>`).join("");
+    for (const s of stories) {
+      const el = room(s), on = opened.includes(s), was = el.classList.contains("open");
+      el.classList.toggle("open", on);
+      el.classList.toggle("dark", kind !== "all" && s.kind !== kind);
+      el.querySelector("button").setAttribute("aria-expanded", String(on));
+      el.querySelector(".label").hidden = on;
+      const words = el.querySelector(".words");
+      words.hidden = !on;
+      if (!on) words.innerHTML = "";
+      else if (!was || !words.innerHTML) words.innerHTML = `<h3>${esc(s.title)}</h3><p>${esc(s.lead)}</p><a class="btn card" href="#${esc(s.slug)}">${s.kind === "podcast" ? "Listen" : "Read"}</a><div class="kind"></div>`;
+      if (on) words.querySelector(".kind").textContent = [KIND[s.kind], s.kind === "podcast" ? (s.date || "").split(", ").pop() : `${s.mins} minute read`, answers[s.slug] && "you answered"].filter(Boolean).join(", ");
+    }
+    mine();
   }
+  function enter(s) { opened[storeys.findIndex(r => r.includes(s))] = s; chosen = s; }
+  $("grid").addEventListener("click", e => {
+    const el = e.target.closest("button")?.closest(".room"); if (!el) return;
+    const s = stories.find(x => x.slug === el.dataset.room);
+    if (el.classList.contains("open")) { el.querySelector(".card").click(); return; }
+    if (kind !== "all" && s.kind !== kind) { kind = "all"; press(); }
+    enter(s); list();
+  });
+  const press = () => buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.show === kind)));
   function show(k) {
-    kind = k; whole = false;
-    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.show === k)));
+    kind = k; press();
+    // Open a lit room on each floor that has one.
+    storeys.forEach((row, i) => { if (k !== "all" && opened[i].kind !== k) opened[i] = row.find(s => s.kind === k) || opened[i]; });
     list();
-    $("status").textContent = `Showing ${showing().length}`;
+    $("status").textContent = `${showing().length} rooms lit`;
   }
   buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.show)));
-  $("more").onclick = () => { whole = true; list(); $("grid").children[FIRST].focus({ preventScroll: true }); $("status").textContent = `Showing ${showing().length}`; };
-  document.querySelector("[data-door]").addEventListener("click", e => show(e.currentTarget.dataset.door));
-  document.querySelector(".filters").hidden = kinds.size < 2;
   buttons.forEach(b => { b.hidden = b.dataset.show !== "all" && !kinds.has(b.dataset.show); });
-  list(); notebook();
+
+  /* ---------- A window for the visitor's own answer ---------- */
+  function mine() {
+    const text = answers[chosen.slug] || "", q = chosen.ask || "What's your answer?";
+    $("mine-ask").textContent = q;
+    if ($("mine").value !== text) $("mine").value = text;
+    $("pane").textContent = text.trim() || q;
+    $("pane").classList.toggle("lit", !!text.trim());
+    $("pane").classList.toggle("long", text.length > 110);
+    if (!text) $("mine-kept").textContent = canSave ? "Your answer stays in this browser. I can't see it." : "This browser won't keep your answer, so copy it before you leave. I can't see it.";
+  }
+  $("mine").oninput = () => {
+    if (removed?.slug === chosen.slug) removed = null;
+    const kept = save(chosen.slug, $("mine").value);
+    mine(); notebook();
+    if ($("mine").value.trim()) $("mine-kept").textContent = kept ? "Saved in this browser. I can't see it." : "This browser won't keep your answer, so copy it before you leave. I can't see it.";
+  };
+  list(); notebook(); lift();
 
   /* ---------- The reader ---------- */
   const reader = $("reader"), box = $("r-in"), scroller = $("r-scroll"), rArt = $("r-art");
@@ -785,7 +918,7 @@
     quiet();
     open = s;
     reader.style.setProperty("--hue", s.hue);
-    rArt.innerHTML = draw(s);
+    rArt.innerHTML = draw(s); episode.pause();
     $("r-wave").innerHTML = bars(s.title);
     const pool = showing().includes(s) ? showing() : stories, after = pool.map((_, i) => pool[(pool.indexOf(s) + 1 + i) % pool.length]).filter(x => x !== s), next = after[0] || s, also = [...after.slice(1), ...stories].filter((x, i, a) => x !== s && x !== next && a.indexOf(x) === i).sort((a, b) => (b.kind === s.kind) - (a.kind === s.kind)).slice(0, 2);
     const text = s.el.cloneNode(true);
@@ -839,10 +972,10 @@
     box.querySelectorAll("audio, video").forEach(m => m.pause());
     document.documentElement.style.overflow = "";
     if (s && location.hash === "#" + s.slug) try { history.replaceState(null, "", "#library"); } catch { location.hash = "library"; }
+    if (s) { if (kind !== "all" && s.kind !== kind) { kind = "all"; press(); } enter(s); }
     list(); notebook();
-    if (!opener && s && !document.querySelector(`.card[href="#${s.slug}"]`)) { kind = "all"; whole = true; buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.show === "all"))); list(); }
-    // Go back to the link that opened the story. From a shared link, show that story's card.
-    const from = opener?.isConnected ? opener : document.querySelector(`.card[href="#${opener?.hash.slice(1) || s?.slug}"]`);
+    // Go back to the link that opened the story. From a shared link, show that story's room.
+    const from = opener?.isConnected ? opener : document.querySelector(`.card[href="#${s?.slug}"]`);
     if (!opener) from?.scrollIntoView({ block: "center", behavior: "instant" });
     from?.focus({ preventScroll: true });
     opener = null;
