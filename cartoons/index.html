@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behind the desk cartoons</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Rokkitt:wght@800&display=swap">
+<style>
+  :root { color-scheme: dark; --edge: max(1.15rem, 5vw, calc((100vw - 74rem) / 2)); --display: Rokkitt, Rockwell, "Roboto Slab", Georgia, serif; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #351440; color: #fff6e3; font: 1.0625rem/1.55 "Hanken Grotesk", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: .95; letter-spacing: -.02em; text-wrap: balance; }
+  a { color: inherit; text-underline-offset: .2em; }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid #f7b52c; outline-offset: 3px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem var(--edge) 0; }
+  header a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  .name { font: 800 1.7rem/1 var(--display); text-decoration: none; }
+  .intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; padding: 1.4rem var(--edge) 1.8rem; }
+  h1 { font-size: clamp(3.3rem, 10vw, 7rem); line-height: .85; color: #f7b52c; }
+  .intro p { flex: 0 1 25rem; font-size: 1.2rem; }
+  /* On a phone the cartoons sit in a row you swipe. On a wide screen all three show. */
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 0; padding: 0 var(--edge) 1rem; list-style: none; }
+  video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: .9rem; background: #1d0c25; object-fit: cover; }
+  .row h2 { margin-top: 1rem; font-size: 1.9rem; }
+  .row p { margin-top: .45rem; }
+  .acts { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .3rem; }
+  .acts button, .acts a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #f7b52c; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  details { margin-top: .2rem; }
+  summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+  details p { color: #dccbe4; }
+  .step { display: none; gap: .6rem; padding: 0 var(--edge); }
+  .step button { width: 48px; height: 48px; border: 2px solid currentColor; border-radius: 50%; background: none; color: inherit; display: grid; place-items: center; }
+  .step svg { width: 1.1em; fill: currentColor; }
+  .cast { margin-top: clamp(2.5rem, 6vw, 4.5rem); padding: clamp(3rem, 6vw, 5rem) var(--edge); background: #f7b52c; color: #351440; }
+  .cast > h2 { font-size: clamp(2.6rem, 6.5vw, 4.6rem); }
+  .cast ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: 2rem; list-style: none; }
+  .cast img { display: block; width: 100%; aspect-ratio: 1; border-radius: .4rem; }
+  .cast h3 { margin: .9rem 0 .35rem; font-size: 1.75rem; }
+  .last { padding: clamp(3rem, 6vw, 5rem) var(--edge); background: #ee6a4c; color: #351440; }
+  .last p:first-child { max-width: 20ch; font: 800 clamp(2.4rem, 6.5vw, 4.6rem)/.95 var(--display); letter-spacing: -.02em; }
+  .btns { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.7rem; }
+  .btns a { display: inline-flex; align-items: center; min-height: 48px; padding: .5rem 1.25rem; border: 2px solid #351440; border-radius: .35rem; font-weight: 700; text-decoration: none; }
+  .btns a:first-child { background: #351440; color: #fff; }
+  .btns a:hover { text-decoration: underline; }
+  .cast :focus-visible, .last :focus-visible { outline-color: #351440; }
+  footer { padding: 1.4rem var(--edge); background: #1d0c25; font-size: .97rem; }
+  .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 52rem) {
+    .row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); gap: 1rem; scrollbar-width: none; }
+    .row > li { flex: 0 0 min(76vw, 21rem); scroll-snap-align: start; }
+    .step { display: flex; }
+    .cast ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1rem; }
+    .cast h3 { font-size: 1.45rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header><a class="name" href="../">Purpose</a><a href="../#desk-talks">Hear the podcast</a></header>
+<main>
+  <div class="intro">
+    <h1>Behind the desk</h1>
+    <p>Three cartoons about power at work, inspired by one desk that has seen six bosses come and go. Turn the sound on.</p>
+  </div>
+  <ul class="row" id="row">
+    <li id="desk"><video controls playsinline preload="metadata" poster="desk.jpg" src="desk.mp4" aria-label="Cartoon: I've had six bosses"></video>
+      <h2>I've had six bosses</h2><p>A desk tells you everything it wasn't supposed to say.</p>
+      <div class="acts"><button type="button" data-copy="desk">Copy link</button><a href="../#desk-talks">Hear the full episode</a></div>
+      <details><summary>Read the words</summary><p>I'm a desk. I've had six bosses. The first one shouted. Handle the pressure! The second had two faces. We win as a team! Blame the team. The third had a favourite. The fourth just rubbed people out. The fifth said, Don't tell anyone. So I told everyone. The sixth came round to my side and asked What do you think? Same desk. Same chair. So which one are you?</p></details></li>
+    <li id="stairs"><video controls playsinline preload="metadata" poster="stairs.jpg" src="stairs.mp4" aria-label="Cartoon: Nimal takes the stairs"></video>
+      <h2>Nimal takes the stairs</h2><p>Dev takes the lift. Then there's cake.</p>
+      <div class="acts"><button type="button" data-copy="stairs">Copy link</button><a href="../#stairs">Read the story</a></div>
+      <details><summary>Read the words</summary><p>This is Nimal. Nimal takes the stairs. In early. Work finished. No gossip. This is Dev. Dev takes the lift. The boss holds the door. There was cake. Nimal clapped. He clapped the longest. At five o'clock he switched off his lamp. He'd never done that before. The company says it lost him the day he resigned. No. It lost him the day of the cake. Who's on your stairs?</p></details></li>
+    <li id="night"><video controls playsinline preload="metadata" poster="night.jpg" src="night.mp4" aria-label="Cartoon: 9:48 p.m."></video>
+      <h2>9:48 p.m.</h2><p>Her manager sends a message. This one is about harassment, and about what happens when she isn't quiet.</p>
+      <div class="acts"><button type="button" data-copy="night">Copy link</button><a href="../#nine-forty-eight">Read the story</a></div>
+      <details><summary>Read the words</summary><p>9:48 p.m. My phone lights up. Message: “Still awake?” It's my manager. Message: “You looked nice today.” The next day I changed what I wore. Where I sat. How loudly I laughed. Then he wrote this. Message: “Don’t tell the others.” And I understood. It only works if I'm quiet. So I kept every message. And I told someone. Then she stood beside me while I told someone else. 9:48 p.m. My phone lights up. Message: “We’re with you.” It was never what I wore. It was never my fault. If this is you, tell someone you trust.</p></details></li>
+  </ul>
+  <div class="step"><button type="button" id="prev" aria-label="Previous cartoon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 2l3 3-6 5 6 5-3 3-9-8z"/></svg></button><button type="button" id="next" aria-label="Next cartoon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2L4 5l6 5-6 5 3 3 9-8z"/></svg></button></div>
+
+  <section class="cast" aria-labelledby="cast-title">
+    <h2 id="cast-title">Which one sat behind yours?</h2>
+    <ul>
+      <li><img src="tyrant.jpg" alt="" loading="lazy"><h3>The Tyrant</h3><p>Rules by fear, and mistakes silence for respect.</p></li>
+      <li><img src="politician.jpg" alt="" loading="lazy"><h3>The Politician</h3><p>Says one thing in the room and another in the corridor.</p></li>
+      <li><img src="favourite.jpg" alt="" loading="lazy"><h3>The Favourite Maker</h3><p>Holds the umbrella over one person. Everyone else gets wet.</p></li>
+      <li><img src="silent.jpg" alt="" loading="lazy"><h3>The Silent Killer</h3><p>Never shouts. Just leaves you out until you disappear.</p></li>
+      <li><img src="predator.jpg" alt="" loading="lazy"><h3>The Predator</h3><p>Crosses a line, then asks you to keep it quiet.</p></li>
+      <li><img src="leader.jpg" alt="" loading="lazy"><h3>The True Leader</h3><p>Comes round to your side of the desk, and listens.</p></li>
+    </ul>
+  </section>
+  <section class="last">
+    <p>If your desk could talk, what would it say about you?</p>
+    <div class="btns"><a href="../">Read, listen and answer</a><a href="https://aqee.substack.com/p/behind-the-desk">Read the essay on Substack</a></div>
+  </section>
+</main>
+<footer>By Aqeeb. The characters are invented, and the voices are computer voices. If someone at work makes you feel unsafe, keep a record and tell someone you trust. It isn't your fault.</footer>
+<p class="unseen" id="said" role="status"></p>
+<script>
+{
+  // The address people share. Change it if the page moves.
+  const HOME = "https://purposewithaqeeb.github.io/cartoons/";
+  const row = document.getElementById("row"), items = [...row.children], videos = [...document.querySelectorAll("video")];
+  videos.forEach(v => v.addEventListener("play", () => videos.forEach(o => { if (o !== v) o.pause(); })));
+  const now = () => items.reduce((b, el, i) => Math.abs(el.getBoundingClientRect().left - 20) < Math.abs(items[b].getBoundingClientRect().left - 20) ? i : b, 0);
+  const go = i => items[Math.max(0, Math.min(items.length - 1, i))].scrollIntoView({ block: "nearest", inline: "start" });
+  document.getElementById("prev").onclick = () => go(now() - 1);
+  document.getElementById("next").onclick = () => go(now() + 1);
+  document.querySelectorAll("[data-copy]").forEach(b => { b.onclick = async () => {
+    const link = `${HOME}#${b.dataset.copy}`;
+    try { await navigator.clipboard.writeText(link); b.textContent = "Link copied"; document.getElementById("said").textContent = "Link copied"; setTimeout(() => { b.textContent = "Copy link"; }, 2500); }
+    catch { const s = document.createElement("span"); s.textContent = link; s.style.overflowWrap = "anywhere"; b.replaceWith(s); }
+  }; });
+}
+</script>
+</body>
+</html>
