@@ -560,7 +560,9 @@
   .send { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
   .send b { flex: 1 1 100%; }
   .r-in .send p { flex: 1 1 100%; max-width: none; margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
-  .send p:empty { display: none; }
+  .send p:empty, .clip p:empty { display: none; }
+  .clip { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+  .r-in .clip p { flex: 1 1 100%; margin: 0; font-size: 1.05rem; }
   .turn { margin-top: 2.5rem; padding: 1.5rem; background: var(--hue); color: #351440; border-radius: 0.35rem; --button: #351440; --button-text: #fff; --ink: #351440; }
   .turn label { display: block; font: 800 1.9rem/1.05 var(--display); }
   .turn textarea { display: block; width: 100%; min-height: 8rem; margin-top: 0.9rem; padding: 0.8rem 0.9rem; border: 2px solid #351440; border-radius: 0.25rem; background: #fff; color: #351440; resize: vertical; }
@@ -604,7 +606,6 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const times = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
   // The address people share. Change it if the site moves.
-  const HOME = "https://purposewithaqeeb.github.io/";
   // Social posts always point to the public site. "?story=" is used because some networks drop the part after "#".
   const PUBLIC = "https://purposewithaqeeb.github.io/";
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -917,6 +918,38 @@
 
   const COPY = { podcast: "Copy link to this episode", story: "Copy link to this story", blog: "Copy link to this post" };
   const NOSAVE = "This browser won't keep your answer, so copy it before you leave. I can't see it.";
+  // A story with a video can send or save the video itself, not only a link to it.
+  function clip(s) {
+    const v = box.querySelector("video");
+    if (!v) return;
+    const src = v.getAttribute("src"), name = `${s.slug}.mp4`;
+    if (self !== top) { // shown inside another page, which blocks saving and sharing
+      v.insertAdjacentHTML("afterend", `<div class="clip"><a class="btn" id="send-clip" href="${PUBLIC}?story=${esc(s.slug)}" target="_blank" rel="noopener">Share or save on the website</a></div>`);
+      return;
+    }
+    v.insertAdjacentHTML("afterend", `<div class="clip"><button class="btn" id="send-clip" type="button" hidden>Share video</button><a class="btn line" id="save-clip" href="${esc(src)}" download="${esc(name)}">Save video</a><p id="clip-note" role="status"></p></div>`);
+    const b = $("send-clip"), note = $("clip-note");
+    let file = null;
+    try { b.hidden = !navigator.canShare?.({ files: [new File(["x"], name, { type: "video/mp4" })] }); } catch { /* stays hidden */ }
+    b.onclick = async () => {
+      if (!file) {
+        b.disabled = true; b.textContent = "Getting the video ready"; note.textContent = "";
+        try {
+          const r = await fetch(src);
+          if (!r.ok) throw new Error(r.status);
+          file = new File([await r.blob()], name, { type: "video/mp4" });
+        } catch { note.textContent = "The video didn't load. Check your connection and try again, or use Save video."; }
+        b.disabled = false; b.textContent = "Share video";
+        if (!file) return;
+      }
+      try { await navigator.share({ files: [file] }); note.textContent = ""; }
+      catch (err) {
+        if (err.name === "AbortError") return;
+        // Phones only open the share menu straight after a tap, so a slow download needs a second one.
+        note.textContent = err.name === "NotAllowedError" ? "The video is ready. Press Share video again." : "Your browser couldn't share the video. Use Save video, then upload it in your app.";
+      }
+    };
+  }
   function openStory(s) {
     quiet();
     open = s;
@@ -935,12 +968,13 @@
       ${next === s ? "" : `<div class="go">Next question<a href="#${esc(next.slug)}">${esc(next.title)}</a><span>${esc(next.go)}</span></div><div class="also">Or try${also.map(x => `<a href="#${esc(x.slug)}"><strong>${esc(x.title)}</strong> <span>${esc(x.go)}</span></a>`).join("")}</div>`}`;
     $("r-aloud").hidden = !synth || !window.SpeechSynthesisUtterance || !!box.querySelector("audio");
     box.querySelectorAll("video").forEach(v => { v.onplay = quiet; }); // never two voices at once
+    clip(s);
     $("copy-link").textContent = COPY[s.kind] || COPY.blog;
     const field = $("answer");
     field.value = answers[s.slug] || "";
     field.oninput = () => { if (removed?.slug === s.slug) removed = null; $("kept").textContent = save(s.slug, field.value) ? "Saved in this browser. I can't see it." : NOSAVE; };
     $("copy-link").onclick = async e => {
-      const b = e.currentTarget, link = `${HOME}#${s.slug}`;
+      const b = e.currentTarget, link = post;
       try { await navigator.clipboard.writeText(link); b.textContent = "Link copied"; setTimeout(() => { b.textContent = COPY[s.kind] || COPY.blog; }, 2500); }
       catch { // show the link so it can be copied by hand
         const i = document.createElement("input"); i.readOnly = true; i.value = link; i.setAttribute("aria-label", "Link to this story");
@@ -953,7 +987,7 @@
     // Instagram and TikTok have no share link for websites, so copy the link and offer to open the app.
     const PASTE = { Instagram: ["https://www.instagram.com/", "paste it in a message or a story link sticker"], TikTok: ["https://www.tiktok.com/", "paste it in a message"] };
     box.querySelectorAll("[data-paste]").forEach(b => b.onclick = async () => {
-      const app = b.dataset.paste, [url, how] = PASTE[app], go = `<a href="${url}" target="_blank" rel="noopener">Open ${app}</a> and ${how}.`;
+      const app = b.dataset.paste, [url, how] = PASTE[app], go = `<a href="${url}" target="_blank" rel="noopener">Open ${app}</a> and ${how}.${s.watch ? ` To post the video itself, use the button under the video, then upload it in ${app}.` : ""}`;
       try { await navigator.clipboard.writeText(post); note.innerHTML = `Link copied. ${go}`; }
       catch { note.innerHTML = `Copy this link: ${esc(post)} ${go}`; }
     });
