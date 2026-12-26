@@ -331,6 +331,32 @@
      data-ask   the question put to the reader at the end
      For an episode, put <audio controls src="episode-1.mp3"></audio> or a <video> in the body. -->
 <div id="writing" hidden>
+  <article data-slug="still-warm" data-at="0.5" data-watch="67 second video" data-kind="podcast" data-date="Episode 2, 1 minute" data-pic="art/still-warm.jpg" data-hue="#f58d70" data-ask="Which of your boxes is still warm?">
+    <h3>Which box is still warm?</h3>
+    <video controls playsinline preload="none" poster="still-warm.jpg" src="still-warm.mp4" aria-label="Video: Which box is still warm? The words are shown on screen."></video>
+    <p class="lead">Regret runs the lost property office. Regret only ever looks back.</p>
+    <p>Watch it above, or just listen:</p>
+    <audio controls preload="metadata" src="episode-2.mp3" aria-label="Episode 2: Which box is still warm?"></audio>
+    <p>A one-minute audio story about the chances we leave on the shelf, and the one that isn't lost yet.</p>
+    <p class="big">"I was waiting until I was ready."</p>
+    <details class="script"><summary>Read the episode</summary>
+      <p><strong>The storyteller:</strong> Regret runs the lost property office. Regret only ever looks back.</p>
+      <p><strong>Regret:</strong> Name?</p>
+      <p><strong>The storyteller:</strong> I gave my name.</p>
+      <p><strong>Regret:</strong> Ah. You have your own aisle.</p>
+      <p><strong>The storyteller:</strong> It was all in boxes. Every chance I didn't take. The call I didn't make. The job I didn't ask for. One box just said "Monday". I was always going to start on Monday.</p>
+      <p><strong>Regret:</strong> Reason for loss?</p>
+      <p><strong>The storyteller:</strong> I was waiting until I was ready.</p>
+      <p><strong>Regret:</strong> That's what everybody writes.</p>
+      <p><strong>The storyteller:</strong> And the ones I tried, and got wrong? Where are those?</p>
+      <p><strong>Regret:</strong> We don't keep those. People take those home.</p>
+      <p><strong>The storyteller:</strong> Then I saw one more box, on the desk. I put my hand on it. It was still warm.</p>
+      <p><strong>Regret:</strong> That's today's. It isn't lost yet. We close at midnight.</p>
+      <p><strong>The storyteller:</strong> I didn't wait until I was ready. I ran.</p>
+      <p><strong>The storyteller:</strong> Which of your boxes is still warm?</p>
+    </details>
+    <p class="origin">Fiction. All the voices are AI voices by <a href="https://elevenlabs.io">ElevenLabs</a>.</p>
+  </article>
   <article data-slug="desk-talks" data-kind="podcast" data-date="Episode 1, 3 minutes" data-pic="art/desk.jpg" data-hue="#f7b52c" data-ask="What would your desk say about you?">
     <h3>What if your desk could talk?</h3>
     <p class="lead">Eleven years, four dying plants and six bosses. I waited until everyone had gone home, and gave the desk a microphone.</p>
@@ -967,7 +993,7 @@
       <div class="turn"><label for="answer">${esc(s.ask || "What's your answer?")}</label><textarea id="answer" placeholder="Write your answer"></textarea><p id="kept" role="status">${canSave ? "Your answer stays in this browser. I can't see it." : NOSAVE}</p></div>
       ${next === s ? "" : `<div class="go">Next question<a href="#${esc(next.slug)}">${esc(next.title)}</a><span>${esc(next.go)}</span></div><div class="also">Or try${also.map(x => `<a href="#${esc(x.slug)}"><strong>${esc(x.title)}</strong> <span>${esc(x.go)}</span></a>`).join("")}</div>`}`;
     $("r-aloud").hidden = !synth || !window.SpeechSynthesisUtterance || !!box.querySelector("audio");
-    box.querySelectorAll("video").forEach(v => { v.onplay = quiet; }); // never two voices at once
+    const media = box.querySelectorAll("audio, video"); media.forEach(m => { m.onplay = () => { quiet(); media.forEach(x => { if (x !== m) x.pause(); }); }; }); // never two voices at once
     clip(s);
     $("copy-link").textContent = COPY[s.kind] || COPY.blog;
     const field = $("answer");
