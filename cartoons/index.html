@@ -4,67 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Behind the desk cartoons</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Rokkitt:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
 <style>
-  :root { color-scheme: dark; --edge: max(1.15rem, 5vw, calc((100vw - 74rem) / 2)); --display: Rokkitt, Rockwell, "Roboto Slab", Georgia, serif; }
+  /* The same type, colours and bar as the homepage. */
+  :root {
+    color-scheme: light dark; --edge: max(1.15rem, 5vw, calc((100vw - 77rem) / 2));
+    --page: light-dark(#ffffff, #000000); --ink: light-dark(#1d1d1f, #f5f5f7); --soft: light-dark(#6e6e73, #a1a1a6);
+    --quiet: light-dark(#f5f5f7, #0e0e10); --panel: light-dark(#f5f5f7, #1d1d1f);
+    --button: light-dark(#351440, #f7b52c); --button-text: light-dark(#ffffff, #000000); --link: light-dark(#7a2f96, #f7b52c);
+    --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Tight", "Segoe UI", system-ui, sans-serif;
+    --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter Tight", "Segoe UI", system-ui, sans-serif;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
   * { box-sizing: border-box; min-width: 0; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: #351440; color: #fff6e3; font: 1.0625rem/1.55 "Hanken Grotesk", "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.25rem; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.55 var(--body); overflow-x: clip; }
   h1, h2, h3, p, ul { margin: 0; padding: 0; }
-  h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: .95; letter-spacing: -.02em; text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
   a { color: inherit; text-underline-offset: .2em; }
-  button { font: inherit; cursor: pointer; }
-  :focus-visible { outline: 3px solid #f7b52c; outline-offset: 3px; }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem var(--edge) 0; }
-  header a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-  .name { font: 800 1.7rem/1 var(--display); text-decoration: none; }
-  .intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; padding: 1.4rem var(--edge) 1.8rem; }
-  h1 { font-size: clamp(3.3rem, 10vw, 7rem); line-height: .85; color: #f7b52c; }
-  .intro p { flex: 0 1 25rem; font-size: 1.2rem; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  svg { display: block; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+  .bar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: .25rem; height: 3.25rem; padding-inline: var(--edge); background: color-mix(in srgb, var(--page) 78%, transparent); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); }
+  .name { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; font: 600 1.05rem/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
+  .panel { display: flex; }
+  .panel a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: clamp(.6rem, 2vw, 1.1rem); color: var(--soft); font-size: .95rem; font-weight: 500; text-decoration: none; transition: color .2s; }
+  .panel a:hover, .panel a[aria-current] { color: var(--ink); }
+  .panel a[aria-current] { font-weight: 600; }
+  #theme { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -.7rem; padding: 0; border: 0; border-radius: 50%; background: none; }
+  #theme svg { width: 20px; height: 20px; fill: currentColor; }
+
+  .intro { padding: clamp(3rem, 6vw, 5.5rem) var(--edge) clamp(2rem, 4vw, 3.25rem); }
+  .head { max-width: 60rem; font: 600 clamp(2rem, 4.4vw, 3.6rem)/1.08 var(--display); letter-spacing: -.045em; text-wrap: pretty; }
+  .head :is(h1, h2) { display: inline; font: inherit; letter-spacing: inherit; }
+  .head h1::after { content: "."; }
+  .head p { display: inline; color: var(--soft); }
+
   /* On a phone the cartoons sit in a row you swipe. On a wide screen all three show. */
-  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 0; padding: 0 var(--edge) 1rem; list-style: none; }
-  video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: .9rem; background: #1d0c25; object-fit: cover; }
-  .row h2 { margin-top: 1rem; font-size: 1.9rem; }
-  .row p { margin-top: .45rem; }
-  .acts { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .3rem; }
-  .acts button, .acts a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #f7b52c; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
-  details { margin-top: .2rem; }
-  summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
-  details p { color: #dccbe4; }
-  .step { display: none; gap: .6rem; padding: 0 var(--edge); }
-  .step button { width: 48px; height: 48px; border: 2px solid currentColor; border-radius: 50%; background: none; color: inherit; display: grid; place-items: center; }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0 var(--edge) 1rem; list-style: none; }
+  video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 1.5rem; background: #000; object-fit: cover; }
+  .row h2 { margin-top: 1.2rem; font-size: 1.45rem; }
+  .row p { margin-top: .4rem; color: var(--soft); }
+  .acts { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: .3rem; }
+  .acts button, .acts a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--link); font-weight: 500; text-decoration: none; }
+  .acts :is(button, a):hover { text-decoration: underline; }
+  summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 500; }
+  summary::before { content: "+"; width: 1.3rem; font-size: 1.3rem; }
+  details[open] summary::before { content: "\2212"; }
+  .step { display: none; gap: .6rem; padding: .5rem var(--edge) 0; }
+  .step button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--panel); display: grid; place-items: center; }
   .step svg { width: 1.1em; fill: currentColor; }
-  .cast { margin-top: clamp(2.5rem, 6vw, 4.5rem); padding: clamp(3rem, 6vw, 5rem) var(--edge); background: #f7b52c; color: #351440; }
-  .cast > h2 { font-size: clamp(2.6rem, 6.5vw, 4.6rem); }
-  .cast ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: 2rem; list-style: none; }
-  .cast img { display: block; width: 100%; aspect-ratio: 1; border-radius: .4rem; }
-  .cast h3 { margin: .9rem 0 .35rem; font-size: 1.75rem; }
-  .last { padding: clamp(3rem, 6vw, 5rem) var(--edge); background: #ee6a4c; color: #351440; }
-  .last p:first-child { max-width: 20ch; font: 800 clamp(2.4rem, 6.5vw, 4.6rem)/.95 var(--display); letter-spacing: -.02em; }
-  .btns { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.7rem; }
-  .btns a { display: inline-flex; align-items: center; min-height: 48px; padding: .5rem 1.25rem; border: 2px solid #351440; border-radius: .35rem; font-weight: 700; text-decoration: none; }
-  .btns a:first-child { background: #351440; color: #fff; }
+
+  .cast { margin-top: clamp(4rem, 8vw, 7rem); padding: clamp(4rem, 9vw, 8rem) var(--edge); background: var(--quiet); }
+  .cast ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 1.25rem; margin-top: clamp(2.5rem, 5vw, 4rem); list-style: none; }
+  .cast img { display: block; width: 100%; aspect-ratio: 1; border-radius: 1.5rem; }
+  .cast h3 { margin: 1.1rem 0 .3rem; font-size: 1.35rem; }
+  .cast li p { color: var(--soft); }
+  .last { padding: clamp(5rem, 11vw, 10rem) var(--edge); text-align: center; }
+  .last p:first-child { max-width: 17ch; margin-inline: auto; font: 600 clamp(2.6rem, 7vw, 6rem)/1 var(--display); letter-spacing: -.055em; text-wrap: balance; }
+  .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 2.25rem; }
+  .btns a { display: inline-flex; align-items: center; min-height: 48px; padding: .5rem 1.45rem; border: 1px solid currentColor; border-radius: 2rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
+  .btns a:first-child { background: var(--button); border-color: var(--button); color: var(--button-text); }
+  .btns a:first-child:focus-visible { outline-color: var(--ink); }
   .btns a:hover { text-decoration: underline; }
-  .cast :focus-visible, .last :focus-visible { outline-color: #351440; }
-  footer { padding: 1.4rem var(--edge); background: #1d0c25; font-size: .97rem; }
+  footer { padding: 1.75rem var(--edge) 2.25rem; background: var(--quiet); color: var(--soft); font-size: .97rem; }
   .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   @media (max-width: 52rem) {
-    .row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); gap: 1rem; scrollbar-width: none; }
+    .row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); gap: .9rem; scrollbar-width: none; }
+    .row::-webkit-scrollbar { display: none; }
     .row > li { flex: 0 0 min(76vw, 21rem); scroll-snap-align: start; }
     .step { display: flex; }
-    .cast ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1rem; }
-    .cast h3 { font-size: 1.45rem; }
+    .cast ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem .9rem; }
+    .cast img { border-radius: 1.1rem; } .cast h3 { font-size: 1.15rem; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (max-width: 36rem) { .bar { padding-inline: .65rem; } .bar .name { display: none; } .panel { flex: 1; justify-content: space-between; } #theme { margin: 0; } }
+  @media (prefers-contrast: more) { :root { --soft: var(--ink); } }
+  @media (prefers-reduced-transparency: reduce) { .bar { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
-<header><a class="name" href="../index.html">Purpose</a><a href="../index.html#desk-talks">Hear the podcast</a></header>
+<header class="bar"><a class="name" href="../index.html">Purpose, by Aqeeb</a><nav class="panel" aria-label="Main"><a href="../index.html#watch" aria-current="true">Watch</a><a href="../index.html#listen">Listen</a><a href="../index.html#library">Read</a><a href="../index.html#about">About</a></nav><button id="theme" type="button"></button></header>
 <main>
-  <div class="intro">
+  <div class="intro"><div class="head">
     <h1>Behind the desk</h1>
     <p>Three cartoons about power at work, inspired by one desk that has seen six bosses come and go. Turn the sound on.</p>
-  </div>
+  </div></div>
   <ul class="row" id="row">
     <li id="desk"><video controls playsinline preload="metadata" poster="desk.jpg" src="desk.mp4" aria-label="Cartoon: I've had six bosses"></video>
       <h2>I've had six bosses</h2><p>A desk tells you everything it wasn't supposed to say.</p>
@@ -82,7 +109,7 @@
   <div class="step"><button type="button" id="prev" aria-label="Previous cartoon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 2l3 3-6 5 6 5-3 3-9-8z"/></svg></button><button type="button" id="next" aria-label="Next cartoon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2L4 5l6 5-6 5 3 3 9-8z"/></svg></button></div>
 
   <section class="cast" aria-labelledby="cast-title">
-    <h2 id="cast-title">Which one sat behind yours?</h2>
+    <div class="head"><h2 id="cast-title">Which one sat behind yours?</h2></div>
     <ul>
       <li><img src="tyrant.jpg" alt="" loading="lazy"><h3>The Tyrant</h3><p>Rules by fear, and mistakes silence for respect.</p></li>
       <li><img src="politician.jpg" alt="" loading="lazy"><h3>The Politician</h3><p>Says one thing in the room and another in the corridor.</p></li>
@@ -101,6 +128,21 @@
 <p class="unseen" id="said" role="status"></p>
 <script>
 {
+  /* Light and dark, remembered together with the homepage. */
+  const theme = document.getElementById("theme"), SUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.800"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`, MOON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.300A9 9 0 0 1 9.700 3.500a9 9 0 1 0 10.800 10.800z"/></svg>`;
+  const setSky = day => {
+    document.documentElement.dataset.theme = day ? "light" : "dark";
+    theme.innerHTML = day ? MOON : SUN;
+    theme.setAttribute("aria-label", day ? "Switch to dark" : "Switch to light");
+  };
+  theme.onclick = () => {
+    const day = document.documentElement.dataset.theme !== "light";
+    setSky(day);
+    try { localStorage.setItem("purpose-sky", day ? "day" : "night"); } catch { /* lasts for this visit */ }
+  };
+  let kept = null;
+  try { kept = localStorage.getItem("purpose-sky"); } catch { /* starts dark */ }
+  setSky(kept === "day");
   // The address people share. Change it if the page moves.
   const HOME = "https://purposewithaqeeb.github.io/cartoons/";
   const row = document.getElementById("row"), items = [...row.children], videos = [...document.querySelectorAll("video")];
