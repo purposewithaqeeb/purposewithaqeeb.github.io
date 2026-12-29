@@ -28,7 +28,9 @@
   :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
   .bar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: .25rem; height: 3.25rem; padding-inline: var(--edge); background: color-mix(in srgb, var(--page) 78%, transparent); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); }
-  .name { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; font: 600 1.05rem/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
+  .name { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; margin-right: auto; font: 600 1.05rem/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
+  .face { display: block; flex: none; width: 2rem; height: 2rem; border-radius: 50%; }
+  .last .face { width: 6rem; height: 6rem; margin: 0 auto 1.75rem; }
   .panel { display: flex; }
   .panel a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: clamp(.6rem, 2vw, 1.1rem); color: var(--soft); font-size: .95rem; font-weight: 500; text-decoration: none; transition: color .2s; }
   .panel a:hover, .panel a[aria-current] { color: var(--ink); }
@@ -63,7 +65,7 @@
   .cast h3 { margin: 1.1rem 0 .3rem; font-size: 1.35rem; }
   .cast li p { color: var(--soft); }
   .last { padding: clamp(5rem, 11vw, 10rem) var(--edge); text-align: center; }
-  .last p:first-child { max-width: 17ch; margin-inline: auto; font: 600 clamp(2.6rem, 7vw, 6rem)/1 var(--display); letter-spacing: -.055em; text-wrap: balance; }
+  .last p { max-width: 17ch; margin-inline: auto; font: 600 clamp(2.6rem, 7vw, 6rem)/1 var(--display); letter-spacing: -.055em; text-wrap: balance; }
   .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 2.25rem; }
   .btns a { display: inline-flex; align-items: center; min-height: 48px; padding: .5rem 1.45rem; border: 1px solid currentColor; border-radius: 2rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
   .btns a:first-child { background: var(--button); border-color: var(--button); color: var(--button-text); }
@@ -79,14 +81,14 @@
     .cast ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem .9rem; }
     .cast img { border-radius: 1.1rem; } .cast h3 { font-size: 1.15rem; }
   }
-  @media (max-width: 36rem) { .bar { padding-inline: .65rem; } .bar .name { display: none; } .panel { flex: 1; justify-content: space-between; } #theme { margin: 0; } }
+  @media (max-width: 36rem) { .bar { padding-inline: .65rem; } .bar .name { justify-content: center; min-width: 44px; margin: 0; } .bar .name span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .panel { flex: 1; justify-content: space-between; } #theme { margin: 0; } }
   @media (prefers-contrast: more) { :root { --soft: var(--ink); } }
   @media (prefers-reduced-transparency: reduce) { .bar { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
-<header class="bar"><a class="name" href="../index.html">Purpose, by Aqeeb</a><nav class="panel" aria-label="Main"><a href="../index.html#watch" aria-current="true">Watch</a><a href="../index.html#listen">Listen</a><a href="../index.html#library">Read</a><a href="../index.html#about">About</a></nav><button id="theme" type="button"></button></header>
+<header class="bar"><a class="name" href="../index.html"><img class="face" src="../art/aqeeb-cartoon.jpg" alt="" width="192" height="192"><span>Purpose, by Aqeeb</span></a><nav class="panel" aria-label="Main"><a href="../index.html#watch" aria-current="true">Watch</a><a href="../index.html#listen">Listen</a><a href="../index.html#library">Read</a><a href="../index.html#about">About</a></nav><button id="theme" type="button"></button></header>
 <main>
   <div class="intro"><div class="head">
     <h1>Behind the desk</h1>
@@ -120,6 +122,7 @@
     </ul>
   </section>
   <section class="last">
+    <img class="face" src="../art/aqeeb-cartoon.jpg" alt="Cartoon of Aqeeb in a cap and sunglasses, smiling" width="192" height="192">
     <p>If your desk could talk, what would it say about you?</p>
     <div class="btns"><a href="../index.html">Read, listen and answer</a><a href="https://aqee.substack.com/p/behind-the-desk">Read the essay on Substack</a></div>
   </section>
