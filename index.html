@@ -76,7 +76,8 @@
   .name { font: 600 1.05rem/1 var(--display); text-decoration: none; letter-spacing: -0.02em; }
 
   .bar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 0.25rem; height: 3.25rem; padding-inline: var(--edge); background: color-mix(in srgb, var(--page) 78%, transparent); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); }
-  .bar .name { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; }
+  .bar .name { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; margin-right: auto; }
+  .face { display: block; flex: none; width: 2rem; height: 2rem; border-radius: 50%; }
   .panel { display: flex; }
   .panel a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: clamp(0.6rem, 2vw, 1.1rem); color: var(--soft); font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: color 0.2s; }
   .panel a:hover, .panel a[aria-current] { color: var(--ink); }
@@ -204,7 +205,7 @@
     .last-story { grid-template-columns: minmax(0, 1fr); } .last-story .pic { min-height: 0; height: auto; aspect-ratio: 16 / 10; }
   }
   @media (max-width: 36rem) {
-    .bar { padding-inline: 0.65rem; } .bar .name { display: none; } .panel { flex: 1; justify-content: space-between; } #theme { margin: 0; }
+    .bar { padding-inline: 0.65rem; } .bar .name { justify-content: center; min-width: 44px; margin: 0; } .bar .name span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .panel { flex: 1; justify-content: space-between; } #theme { margin: 0; }
     .books { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
     .book { display: grid; grid-template-columns: minmax(0, 1fr) 7.75rem; border-radius: 1.35rem; } .book .pic { order: 1; aspect-ratio: auto; } .book p { display: none; }
     .book > div:last-child { gap: 0.6rem; min-height: 7rem; padding: 1.1rem 1.2rem; } .book strong { font-size: 1.2rem; }
@@ -212,7 +213,7 @@
     .tracks li { gap: 0 1rem; }
   }
 </style>
-<div class="bar"><a class="name" href="#top">Purpose, by Aqeeb</a><nav class="panel" aria-label="Main"><a href="#watch">Watch</a><a href="#listen">Listen</a><a href="#library">Read</a><a href="#about">About</a></nav><button id="theme" type="button"></button></div>
+<div class="bar"><a class="name" href="#top"><img class="face" src="art/aqeeb-cartoon.jpg" alt="" width="192" height="192"><span>Purpose, by Aqeeb</span></a><nav class="panel" aria-label="Main"><a href="#watch">Watch</a><a href="#listen">Listen</a><a href="#library">Read</a><a href="#about">About</a></nav><button id="theme" type="button"></button></div>
 <header class="hero" id="top">
   <h1 class="sign">Purpose</h1>
   <div class="hello"><h2>Welcome. I'm glad you're here.</h2><p>This is my home for podcasts, blogs and short stories about life, work and faith. Pick a question, stay for a story, and leave with an answer of your own.</p></div>
@@ -612,6 +613,7 @@
   .go a { font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.1 var(--display); letter-spacing: -0.035em; text-decoration: none; } .go a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
   .also strong { font: 600 1.15rem/1.2 var(--display); letter-spacing: -0.02em; } .go span, .also span { font-weight: 500; }
   #r-wave { background: var(--page); color: var(--line); } #r-wave i { border-radius: 1px; } #r-wave i.in { background: var(--link); }
+  .hi { display: flex; flex: 1 1 20rem; align-items: center; gap: 1.1rem; } .hi .face { width: 5rem; height: 5rem; } .r-in .hi p { margin: 0; font-size: 1.05rem; }
   .r-bar .name, .r-bar .btn { white-space: nowrap; }
   @media (max-width: 30rem) { .r-bar { gap: 0.5rem; } .r-bar .name { font-size: 1.15rem; } .r-bar .btn { padding-inline: 0.8rem; } }
   @media (max-height: 32rem) { .r-bar { position: static; } #r-wave { height: 0.8rem; padding-top: 0.15rem; } #r-scroll { max-height: calc(100vh - 0.8rem); } }
@@ -953,7 +955,7 @@
     const text = s.el.cloneNode(true);
     text.querySelector("h3").remove();
     box.innerHTML = `<h2 id="r-title" tabindex="-1">${esc(s.title)}</h2><p class="facts">${esc(s.about)}</p><div class="text">${text.innerHTML}</div>
-      <div class="share"><p>I'm Aqeeb. I write about finding meaning in life, work and faith. <a href="#about">More about me</a></p><button class="btn" id="copy-link" type="button"></button>
+      <div class="share"><div class="hi"><img class="face" src="art/aqeeb-cartoon.jpg" alt="Cartoon of Aqeeb in a cap and sunglasses, smiling" width="192" height="192"><p>I'm Aqeeb. I write about finding meaning in life, work and faith. <a href="#about">More about me</a></p></div><button class="btn" id="copy-link" type="button"></button>
         <div class="send" role="group" aria-labelledby="send-title"><b id="send-title">Share with your friends</b>
           <a class="btn line" id="to-facebook" target="_blank" rel="noopener">Facebook</a><a class="btn line" id="to-linkedin" target="_blank" rel="noopener">LinkedIn</a><button class="btn line" type="button" data-paste="Instagram">Instagram</button><button class="btn line" type="button" data-paste="TikTok">TikTok</button><button class="btn line" id="to-more" type="button" hidden>More apps</button>
           <p id="send-note" role="status"></p></div></div>
