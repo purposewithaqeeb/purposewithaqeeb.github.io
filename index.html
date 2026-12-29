@@ -172,15 +172,17 @@
   .notebook li button { min-height: 44px; margin-top: 0.3rem; padding: 0; border: 0; background: none; color: var(--link); font-weight: 500; }
   .notebook li p { margin-top: 0.5rem; white-space: pre-wrap; }
 
-  .about { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3.5rem clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(4rem, 9vw, 8rem) var(--edge); }
+  .about { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(4rem, 9vw, 8rem) var(--edge); }
   .about h2 { color: var(--soft); font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
   .lines { margin-top: 1rem; font: 600 clamp(3.4rem, 8.2vw, 7.25rem)/0.98 var(--display); letter-spacing: -0.06em; }
   .lines span { display: block; width: fit-content; }
   .lines .fall { transform: rotate(5deg); transform-origin: 0 50%; padding: 0.1em 0 0.16em; color: var(--fall); }
-  .about .text p { margin-top: 1.2rem; color: var(--soft); font-size: 1.15rem; }
+  .about .text { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem clamp(1.5rem, 3vw, 3rem); }
+  .about .text p { color: var(--soft); font-size: 1.15rem; }
   .about .text p a { color: var(--link); }
-  .about .pic { aspect-ratio: 4 / 3; border-radius: 1.75rem; margin-bottom: 1.75rem; }
-  .about .btn { margin-top: 1.75rem; }
+  .me { margin: 0; } .me .pic { aspect-ratio: 4 / 5; border-radius: 1.75rem; }
+  .me figcaption { margin-top: 0.8rem; color: var(--soft); font-size: 0.95rem; }
+  .about .btn { grid-column: 1 / -1; justify-self: start; margin-top: 0.75rem; }
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; padding: 1.25rem var(--edge) 2rem; background: var(--quiet); color: var(--soft); }
   footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
@@ -198,7 +200,7 @@
     .shelf { display: flex; overflow-x: auto; scroll-snap-type: x proximity; gap: 0.9rem; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); scroll-padding-inline: var(--edge); scrollbar-width: none; }
     .shelf::-webkit-scrollbar { display: none; }
     .film { flex: 0 0 min(76%, 20rem); scroll-snap-align: start; } .small .film { flex-basis: min(44%, 12rem); }
-    .desk, .about { grid-template-columns: minmax(0, 1fr); } .stage { aspect-ratio: 4 / 3; border-radius: 1.35rem; }
+    .desk, .about, .about .text { grid-template-columns: minmax(0, 1fr); } .stage { aspect-ratio: 4 / 3; border-radius: 1.35rem; }
     .last-story { grid-template-columns: minmax(0, 1fr); } .last-story .pic { min-height: 0; height: auto; aspect-ratio: 16 / 10; }
   }
   @media (max-width: 36rem) {
@@ -270,8 +272,8 @@
 
   <section class="about" id="about" aria-labelledby="about-title">
     <div><h2 id="about-title">I'm Aqeeb</h2><p class="lines"><span>I sell.</span> <span>I train.</span> <span>I speak.</span> <span>I write.</span> <span class="fall">I fall over.</span> <span>I get up.</span></p></div>
+    <figure class="me"><div class="pic"><img src="art/aqeeb.jpg" alt="Aqeeb, smiling, at a desk with a laptop and city lights behind" width="941" height="1176" loading="lazy"></div><figcaption>Portrait made with AI</figcaption></figure>
     <div class="text">
-      <div class="pic" data-draw="knocked-down"></div>
       <p>The falling over started at rugby practice, when eighty kilos ran straight at my fifty. <a href="#knocked-down">I&nbsp;got&nbsp;up</a>, and I've been trying things ever since.</p>
       <p>I learned about friendship from <a href="#friends">one rice parcel</a>, ten hungry friends and four faiths.</p>
       <p>Purpose is where I share what I'm still learning, usually before I've finished learning it.</p>
