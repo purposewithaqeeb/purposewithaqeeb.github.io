@@ -637,7 +637,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const times = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
   // The address people share. Change it if the site moves.
-  // Social posts always point to the public site. "?story=" is used because some networks drop the part after "#".
+  // Social posts always point to the public site. Each post has a small page in s/ with its own title and picture, because social apps read only that.
   const PUBLIC = "https://purposewithaqeeb.github.io/";
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -976,7 +976,7 @@
         b.replaceWith(i); i.focus(); i.select();
       }
     };
-    const post = `${PUBLIC}?story=${s.slug}`, note = $("send-note");
+    const post = `${PUBLIC}s/${s.slug}`, note = $("send-note");
     $("to-facebook").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(post);
     $("to-linkedin").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(post);
     // Instagram and TikTok have no share link for websites, so copy the link and offer to open the app.
